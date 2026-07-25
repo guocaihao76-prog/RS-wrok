@@ -1,0 +1,126 @@
+# general settings for image SR training
+name: MambaIR_SR_x2
+model_type: MambaIRModel
+scale: 2
+num_gpu: 1
+manual_seed: 10
+
+# dataset and data loader settings
+datasets:
+  train:
+    task: SR
+    name: AID
+    type: PairedImageDataset
+    dataroot_gt:
+      - /mnt/sdb/train_val_data_20250212_final/AID/train/HR
+    dataroot_lq:
+      - /mnt/sdb/train_val_data_20250212_final/AID/train/LQx2
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+    gt_size: 128
+    use_hflip: true
+    use_rot: true
+
+    # data loader
+    use_shuffle: true
+    num_worker_per_gpu: 8
+    batch_size_per_gpu: 4
+    dataset_enlarge_ratio: 100
+    prefetch_mode: ~
+
+  val:
+    name: AID
+    type: PairedImageDataset
+    dataroot_gt: /mnt/sdb/train_val_data_20250212_final/AID/val/HR
+    dataroot_lq: /mnt/sdb/train_val_data_20250212_final/AID/val/LQx2
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+# network structures
+network_g:
+  type: MambaIR
+  upscale: 2
+  in_chans: 3
+  img_size: 64
+  img_range: 1.
+  d_state: 16
+  depths: [6, 6, 6, 6, 6, 6]
+  embed_dim: 180
+  mlp_ratio: 2
+  upsampler: 'pixelshuffle'
+  resi_connection: '1conv'
+
+# path
+path:
+  pretrain_network_g: /mnt/sdb/train_val_data_20250212_final/guocaihao/MambaIR-main3_old/pre_model/classicSRx2.pth
+  strict_load_g: false
+  resume_state: ~
+
+# training settings
+train:
+  optim_g:
+    type: Adam
+    #lr: !!float 2e-4
+    lr: !!float 1e-4
+    weight_decay: 0
+    betas: [0.9, 0.99]
+
+  scheduler:
+    type: MultiStepLR
+    milestones: [25000, 40000, 45000, 47500] 
+    #milestones: [5000, 10000, 15000, 20000，25000，30000，35000]
+    gamma: 0.5
+
+  total_iter: 50000
+  warmup_iter: -1  # no warm up
+
+  # losses
+  pixel_opt:
+    type: L1Loss
+    loss_weight: 1.0
+    reduction: mean
+# validation settings
+val:
+  val_freq: !!float 2.5e3
+  save_img: true
+
+  metrics:
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 4
+      test_y_channel: true
+    ssim:
+      type: calculate_ssim
+      crop_border: 4
+      test_y_channel: true
+
+    # [新增] 添加 RMSE
+    rmse:
+      type: calculate_rmse
+      crop_border: 4
+      test_y_channel: true
+
+    lpips: 
+      type: calculate_lpips
+      crop_border: 4          # 保持和上面 psnr 的 crop_border 一致（如果是 X4 任务就改成 4）
+      test_y_channel: false   # 【极其重要】LPIPS 是用来评估色彩感知的，必须在 RGB 三通道上算，绝对不能设为 true！
+      better: lower 
+
+
+
+# logging settings
+logger:
+  print_freq: 200
+  save_checkpoint_freq: !!float 5e3
+  use_tb_logger: true
+  wandb:
+    project: ~
+    resume_id: ~
+
+# dist training settings
+dist_params:
+  backend: nccl
+  port: 29500

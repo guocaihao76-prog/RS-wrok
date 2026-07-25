@@ -1,0 +1,24 @@
+{
+  "requested_metrics": [
+    "niqe",
+    "clipiqa",
+    "maniqa"
+  ],
+  "requested_device": "cuda",
+  "available_metrics": [
+    "niqe",
+    "clipiqa",
+    "maniqa"
+  ],
+  "missing_metrics": [],
+  "metric_devices": {
+    "niqe": "cpu",
+    "clipiqa": "cuda",
+    "maniqa": "cuda"
+  },
+  "failed_evaluations": [],
+  "device_used": "cuda",
+  "pyiqa_available": true,
+  "torch_available": true,
+  "notes": []
+}

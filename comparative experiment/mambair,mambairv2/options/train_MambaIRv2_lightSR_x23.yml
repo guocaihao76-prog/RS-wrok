@@ -1,0 +1,117 @@
+# general settings
+name: MambaIRv2LightModel_SR_x2
+model_type: MambaIRv2LightModel
+scale: 2 # [修改]
+num_gpu: 1
+manual_seed: 10
+
+# dataset and data loader settings
+datasets:
+  train:
+    task: SR
+    name: DF2K
+    type: PairedImageDataset
+    dataroot_gt:
+      - /mnt/sdb/train_val_data_20250212_final/train/pan
+    # [修改] 指向 x2 数据集
+    dataroot_lq:
+      - /mnt/sdb/train_val_data_20250212_final/train/pan_x2
+    # [修改] 模板
+    filename_tmpl: '{}x2'
+    io_backend:
+      type: disk
+
+    # [建议] x2 任务输入较大，128 是标准，192 会更好
+    gt_size: 128 
+    use_hflip: true
+    use_rot: true
+
+    use_shuffle: true
+    num_worker_per_gpu: 8
+    batch_size_per_gpu: 16
+    dataset_enlarge_ratio: 100
+    prefetch_mode: ~
+
+  val:
+    name: Set14
+    type: PairedImageDataset
+    dataroot_gt: /mnt/sdb/train_val_data_20250212_final/val/pan
+    # [修改] 验证集路径
+    dataroot_lq: /mnt/sdb/train_val_data_20250212_final/val/pan_x2
+    filename_tmpl: '{}x2'
+    io_backend:
+      type: disk
+
+network_g:
+  type: MambaIRv2Light
+  upscale: 2 # [修改]
+  in_chans: 3
+  img_size: 64
+  img_range: 1.
+  embed_dim: 48
+  d_state: 8
+  depths: [ 5, 5, 5, 5 ]
+  num_heads: [ 4, 4, 4, 4 ]
+  window_size: 16
+  inner_rank: 32
+  num_tokens: 64
+  convffn_kernel_size: 5
+  mlp_ratio: 1.5 
+  upsampler: 'pixelshuffledirect'
+  resi_connection: '1conv'
+
+# path
+path:
+  pretrain_network_g: ~
+  strict_load_g: false
+  resume_state: /mnt/sdb/train_val_data_20250212_final/guocaihao/MambaIR-main3_old/experiments/SpecDelta_Mamba_SR_x2/training_states/250000.state
+
+train:
+  optim_g:
+    type: Adam
+    lr: !!float 2e-4
+    weight_decay: 0 # [修改] 保持为0
+    betas: [0.9, 0.99]
+
+  scheduler:
+    type: MultiStepLR
+    # 保持优化的调度策略
+    milestones: [ 350000, 500000, 600000, 650000 ]
+    gamma: 0.5
+
+  total_iter: 700000
+  warmup_iter: 20000
+
+  # losses
+  pixel_opt:
+    type: L1Loss
+    loss_weight: 1.0
+    reduction: mean
+
+  aux_freq_opt:
+    type: FrequencyDecoupledLoss
+    loss_weight: 0.1
+    fft_weight: 0.05
+
+# validation settings
+val:
+  val_freq: !!float 5e3
+  save_img: true
+
+  metrics:
+    psnr:
+      type: calculate_psnr
+      crop_border: 2 # [修改] x2 任务裁剪 2 个像素
+      test_y_channel: true
+
+logger:
+  print_freq: 400
+  save_checkpoint_freq: !!float 1e4
+  use_tb_logger: true
+  wandb:
+    project: ~
+    resume_id: ~
+
+dist_params:
+  backend: nccl
+  port: 29500

@@ -1,0 +1,8 @@
+FAT Y-channel test summary
+model_path: checkpoints/best.pth
+test_dir: /mnt/sdb/train_val_data_20250212_final/AID/val
+save_dir: /mnt/sdb/train_val_data_20250212_final/guocaihao/FAT_test_results/best
+num_images: 900
+crop_border: 4
+mean_psnr_y: 29.3048
+mean_ssim_y: 0.761104

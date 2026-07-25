@@ -1,0 +1,79 @@
+# general settings
+name: test_MaIR_SR_x4
+model_type: MambaIRModel # MaIRPlusModel for MaIR+
+scale: 4
+num_gpu: 1
+manual_seed: 10
+
+datasets:
+  test_1:  # the 1st test dataset
+    name: AID
+    type: PairedImageDataset
+    dataroot_gt: /mnt/sdb/train_val_data_20250212_final/AID/val/HR
+    dataroot_lq: /mnt/sdb/train_val_data_20250212_final/AID/val/LQ
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+  test_2:  # the 2nd test dataset
+    name: DIOR
+    type: PairedImageDataset
+    dataroot_gt: /mnt/sdb/train_val_data_20250212_final/DIOR/HR
+    dataroot_lq: /mnt/sdb/train_val_data_20250212_final/DIOR/LQ
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+#
+  test_3:  # the 3rd test dataset
+    name: DOTA
+    type: PairedImageDataset
+    dataroot_gt: /mnt/sdb/train_val_data_20250212_final/DOTA/HR
+    dataroot_lq: /mnt/sdb/train_val_data_20250212_final/DOTA/LQ
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+network_g:
+  type: MaIR
+  upscale: 4
+  in_chans: 3
+  img_range: 1.
+  d_state: 16
+  depths: [6, 6, 6, 6, 6, 6]
+  embed_dim: 180
+  ssm_ratio: 2.0
+  mlp_ratio: 2.0
+  upsampler: 'pixelshuffle'
+  resi_connection: '1conv'
+  
+  img_size: 64
+  dynamic_ids: False
+  batch_size: 4
+  scan_len: 8
+
+# path
+path:
+  pretrain_network_g: /mnt/sdb/train_val_data_20250212_final/guocaihao1/MaIR/experiments/train_MaIR_SR_x4/models/net_g_300000.pth
+  strict_load_g: true
+  param_key: ~
+
+# validation settings
+val:
+  save_img: true
+  suffix: ~  # add suffix to saved images, if None, use exp name
+
+  metrics:
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 4
+      test_y_channel: true
+    ssim:
+      type: calculate_ssim
+      crop_border: 4
+      test_y_channel: true
+       # ================= 【新增】 LPIPS 计算 =================
+    lpips:
+      type: calculate_lpips
+      crop_border: 2
+      # test_y_channel: false  # LPIPS 必须用 RGB 原图算，我在代码里已经做了保护，写不写都会用 RGB 算
+      better: lower          # LPIPS 是距离指标，越低越好
