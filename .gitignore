@@ -1,0 +1,47 @@
+# Datasets are stored locally and are not published with the source archive.
+/data/*
+!/data/README.md
+
+# Model weights, optimizer states, checkpoints, and exported models.
+*.pth
+*.pt
+*.state
+*.ckpt
+*.onnx
+*.safetensors
+
+# Training and evaluation artifacts.
+**/experiments/
+**/results/
+**/tb_logger/
+events.out.tfevents.*
+*.log
+
+# Python caches and local environments.
+__pycache__/
+*.py[cod]
+*.so
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Editor and operating-system files.
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files.
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*
+
+# Files accidentally created by unquoted pip version constraints.
+**/=*

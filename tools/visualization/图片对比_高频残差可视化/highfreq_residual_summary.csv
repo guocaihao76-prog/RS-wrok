@@ -1,0 +1,2 @@
+﻿num_crops,baseline_residual_gap_to_hr_mean,dfm_residual_gap_to_hr_mean,baseline_sobel_error_mean,dfm_sobel_error_mean,sobel_error_reduction_percent_mean
+10,10.569088220596313,9.65602400302887,67.13847675323487,59.65827388763428,11.881982777267694

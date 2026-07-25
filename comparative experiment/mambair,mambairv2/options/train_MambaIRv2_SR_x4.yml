@@ -1,0 +1,130 @@
+# general settings for image SR training
+name: MambaIRv2_SR_x4_AID_SingleGPU
+model_type: MambaIRv2Model
+scale: 4
+num_gpu: 1  # [修改] 只有一张卡
+manual_seed: 10
+
+# dataset and data loader settings
+datasets:
+  train:
+    task: SR
+    name: AID  # [修改] 改为你的数据集名称
+    type: PairedImageDataset
+    
+    # [修改] 请确保这里指向你的 AID 训练集路径
+    dataroot_gt: 
+      - /home/guocaihao/guocaihao/dataset/AID/train/HR  
+    dataroot_lq: 
+      - /home/guocaihao/guocaihao/dataset/AID/train/LQ
+      
+    filename_tmpl: '{}' # 根据你的文件名修改，如果LQ没有_x4后缀，就用 '{}'
+    io_backend:
+      type: disk
+
+    gt_size: 192  # 保持原配置，192 (即LR 48x48) 对显存很友好
+    use_hflip: true
+    use_rot: true
+
+    # data loader
+    use_shuffle: true
+    num_worker_per_gpu: 8 # [修改] 单卡不需要32个进程，8-12个足够，太多会增加CPU负担
+    batch_size_per_gpu: 4 # [关键修改] 4090显存大，开到16，接近原配置的总BatchSize(32)
+    dataset_enlarge_ratio: 10 # [建议] AID数据量大(8000+)，不需要放大100倍，设为1或者10即可
+    prefetch_mode: ~
+
+  val:
+    name: AID_Test # [修改] 验证集名称
+    type: PairedImageDataset
+    # [修改] 请确保这里指向你的 AID 测试集路径
+    dataroot_gt: /home/guocaihao/guocaihao/dataset/AID/val/HR
+    dataroot_lq: /home/guocaihao/guocaihao/dataset/AID/val/LQ
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+
+# network structures
+network_g:
+  type: MambaIRv2
+  upscale: 4
+  in_chans: 3
+  img_size: 64
+  img_range: 1.
+  # [保持 Normal 版配置]
+  embed_dim: 174
+  d_state: 16
+  depths: [6, 6, 6, 6, 6, 6]
+  num_heads: [6, 6, 6, 6, 6, 6]
+  window_size: 16
+  inner_rank: 64
+  num_tokens: 128
+  convffn_kernel_size: 5
+  mlp_ratio: 2.
+  upsampler: 'pixelshuffle'
+  resi_connection: '1conv'
+
+
+# path
+path:
+  # [关键建议] 如果你是从头训练 AID，建议设为 ~ (None)。
+  # 如果你想利用 DF2K 预训练模型加速，请填入路径，并将 total_iter 减半。
+  # 鉴于你是为了发论文刷榜，建议从头训练。
+  pretrain_network_g: ~ 
+  strict_load_g: false
+  resume_state: /home/guocaihao/guocaihao/Code/MambaIR-main3_old/experiments/MambaIRv2_SR_x4_AID_SingleGPU/training_states/130000.state
+
+
+# training settings
+train:
+  optim_g:
+    type: Adam
+    # lr: !!float 2e-4 # [建议] 从头训练建议 2e-4，如果显存吃紧降了BS，可以改回 1e-4
+    lr: !!float 1e-4
+    
+    weight_decay: 0
+    betas: [0.9, 0.99]
+
+  # [关键修改] 开启自动混合精度，节省显存并加速训练 (4090核心优势)
+  use_amp: true 
+
+  scheduler:
+    type: MultiStepLR
+    # [修改] 适配 500,000 iter 的策略
+    milestones: [ 250000, 400000, 450000, 475000 ]
+    gamma: 0.5
+
+  total_iter: 500000 # [修改] 论文标准，跑满 50w iter 效果最好
+  warmup_iter: -1  # no warm up
+
+  # losses
+  pixel_opt:
+    type: L1Loss
+    loss_weight: 1.0
+    reduction: mean
+
+# validation settings
+val:
+  val_freq: !!float 5e3
+  save_img: false # [建议] 训练时不保存图片以节省I/O时间，只看PSNR
+
+  metrics:
+    psnr:
+      type: calculate_psnr
+      crop_border: 4
+      test_y_channel: true # 确保只在 Y 通道计算
+
+
+# logging settings
+logger:
+  print_freq: 200
+  save_checkpoint_freq: !!float 5e3
+  use_tb_logger: true
+  wandb:
+    project: ~
+    resume_id: ~
+
+# dist training settings
+dist_params:
+  backend: nccl
+  port: 29500

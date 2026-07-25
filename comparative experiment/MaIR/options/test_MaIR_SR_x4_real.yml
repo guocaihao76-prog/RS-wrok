@@ -1,0 +1,40 @@
+name: test_MaIR_SR_x4_NWPU_real
+model_type: MambaIRModel
+scale: 4
+num_gpu: 1
+manual_seed: 10
+
+datasets:
+  test_1:
+    name: NWPU_real
+    type: SingleImageDataset
+    dataroot_lq: /mnt/sdb/train_val_data_20250212_final/NWPU-RESISC45_360
+    io_backend:
+      type: disk
+
+network_g:
+  type: MaIR
+  upscale: 4
+  in_chans: 3
+  img_range: 1.
+  d_state: 16
+  depths: [6, 6, 6, 6, 6, 6]
+  embed_dim: 180
+  ssm_ratio: 2.0
+  mlp_ratio: 2.0
+  upsampler: 'pixelshuffle'
+  resi_connection: '1conv'
+
+  img_size: 64
+  dynamic_ids: False
+  batch_size: 4
+  scan_len: 8
+
+path:
+  pretrain_network_g: /mnt/sdb/train_val_data_20250212_final/guocaihao1/MaIR/experiments/train_MaIR_SR_x4/models/net_g_300000.pth
+  strict_load_g: true
+  param_key: ~
+
+val:
+  save_img: true
+  suffix: ~

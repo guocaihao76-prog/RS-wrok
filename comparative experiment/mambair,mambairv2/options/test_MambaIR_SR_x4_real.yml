@@ -1,0 +1,37 @@
+name: test_MambaIR_SR_x4_alldwt_NWPU_real
+model_type: MambaIRModel
+scale: 4
+num_gpu: 1
+manual_seed: 10
+
+datasets:
+  test_1:
+    name: NWPU_real
+    type: SingleImageDataset
+    dataroot_lq: /mnt/sdb/train_val_data_20250212_final/NWPU-RESISC45_360
+    io_backend:
+      type: disk
+
+network_g:
+  type: MambaIR
+  upscale: 4
+  in_chans: 3
+  img_size: 64
+  window_size: 8
+  img_range: 1.
+  d_state: 16
+  depths: [6, 6, 6, 6, 6, 6]
+  embed_dim: 180
+  mlp_ratio: 2
+  upsampler: 'pixelshuffle'
+  resi_connection: '1conv'
+  freq_mode: 'dwt'
+  freq_layers: 'all'
+
+path:
+  pretrain_network_g: /mnt/sdb/train_val_data_20250212_final/guocaihao/MambaIR-main3_old/experiments/MambaIR_SR_x4_old/models/net_g_295000.pth
+  strict_load_g: true
+
+val:
+  save_img: true
+  suffix: ~

@@ -1,0 +1,130 @@
+# general settings for image SR training
+name: Spec_MambaIRv2_lightSR_x4
+model_type: MambaIRv2LightModel
+scale: 4
+num_gpu: 1
+manual_seed: 10
+
+# dataset and data loader settings
+datasets:
+  train:
+    task: SR
+    name: DF2K
+    type: PairedImageDataset
+    dataroot_gt:
+      - /mnt/sdb/train_val_data_20250212_final/train/pan
+    dataroot_lq:
+      - /mnt/sdb/train_val_data_20250212_final/train/pan_x4
+    filename_tmpl: '{}x4'
+    io_backend:
+      type: disk
+
+    gt_size: 192
+    use_hflip: true
+    use_rot: true
+
+    # data loader
+    use_shuffle: true
+    num_worker_per_gpu: 0
+    batch_size_per_gpu: 16
+    dataset_enlarge_ratio: 100
+    prefetch_mode: ~
+
+  val:
+    name: Set14
+    type: PairedImageDataset
+    dataroot_gt: /mnt/sdb/train_val_data_20250212_final/val/pan
+    dataroot_lq: /mnt/sdb/train_val_data_20250212_final/val/pan_x4
+    filename_tmpl: '{}x4'
+    io_backend:
+      type: disk
+
+network_g:
+  type: MambaIRv2Light
+  upscale: 4
+  in_chans: 3
+  img_size: 64
+  img_range: 1.
+  embed_dim: 48
+  d_state: 8
+  depths: [ 5, 5, 5, 5 ]
+  num_heads: [ 4, 4, 4, 4 ]
+  window_size: 16
+  inner_rank: 32
+  num_tokens: 64
+  convffn_kernel_size: 5
+  mlp_ratio: 1.0
+  upsampler: 'pixelshuffledirect'
+  resi_connection: '1conv'
+
+# path
+path:
+  pretrain_network_g: ~
+  strict_load_g: false
+  resume_state: ~
+train:
+  optim_g:
+    type: Adam
+    lr: !!float 2e-4
+    #lr: !!float 1e-4
+    weight_decay: 0
+    betas: [0.9, 0.99]
+
+  scheduler:
+    type: MultiStepLR
+    milestones: [ 250000, 400000, 450000, 475000 ]
+    gamma: 0.5
+
+  total_iter: 500000
+  warmup_iter: 20000  # [强烈建议恢复：对 Mamba 模型收敛极其重要]
+  use_amp: true       # [混合精度，节省显存加速训练]
+
+  # losses
+  pixel_opt:
+    type: L1Loss
+    loss_weight: 1.0
+    reduction: mean
+
+  # [关键对齐] 恢复使用与基线完全相同的辅助频域 Loss
+  aux_freq_opt:
+    type: FrequencyDecoupledLoss
+    loss_weight: 0.1
+    fft_weight: 0.05
+# validation settings
+val:
+  val_freq: !!float 5e3
+  save_img: true
+
+  metrics:
+    psnr:
+      type: calculate_psnr
+      crop_border: 2 # [修改] x2 任务裁剪 2 个像素
+      test_y_channel: true
+
+          # [新增] 添加 SSIM
+    ssim:
+      type: calculate_ssim
+      crop_border: 2
+      test_y_channel: true
+
+    # [新增] 添加 RMSE
+    rmse:
+      type: calculate_rmse
+      crop_border: 2
+      test_y_channel: true
+
+
+
+# logging settings
+logger:
+  print_freq: 400
+  save_checkpoint_freq: !!float 1e4
+  use_tb_logger: true
+  wandb:
+    project: ~
+    resume_id: ~
+
+# dist training settings
+dist_params:
+  backend: nccl
+  port: 29500
