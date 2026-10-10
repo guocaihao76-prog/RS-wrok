@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "strategy": "git-worktree",
+  "source_path": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808",
+  "source_repo_root": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808",
+  "source_branch": "codex/20260808-paper-staging",
+  "workspace_path": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808-worktrees\\20260807-165101-paper-writing-evidence-hmepa-eg-sfb",
+  "project_path": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808-worktrees\\20260807-165101-paper-writing-evidence-hmepa-eg-sfb",
+  "task_slug": "paper-writing-evidence-hmepa-eg-sfb",
+  "created_at_utc": "2026-08-07T16:51:01Z",
+  "branch": "codex/20260807-165101-paper-writing-evidence-hmepa-eg-sfb",
+  "base_commit": "c6804d3c3e3c98b9c181322f1ba3cf2852f1d8da",
+  "rollback": {
+    "return_to_source": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808",
+    "inspect_worktrees": [
+      "git",
+      "-C",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808",
+      "worktree",
+      "list"
+    ],
+    "remove_worktree_requires_explicit_approval": [
+      "git",
+      "-C",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808",
+      "worktree",
+      "remove",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808-worktrees\\20260807-165101-paper-writing-evidence-hmepa-eg-sfb"
+    ],
+    "delete_branch_requires_explicit_approval": [
+      "git",
+      "-C",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808",
+      "branch",
+      "-d",
+      "codex/20260807-165101-paper-writing-evidence-hmepa-eg-sfb"
+    ]
+  }
+}

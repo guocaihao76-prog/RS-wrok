@@ -1,0 +1,86 @@
+{
+  "counting_rule": "sum(p.numel() for p in model.parameters())",
+  "architecture": {
+    "embed_dim": 180,
+    "depths": [
+      4,
+      4,
+      4,
+      6,
+      6,
+      6
+    ],
+    "number_of_pre_attention_units": 30,
+    "number_of_groups": 6,
+    "router_hidden": 22,
+    "expert_width": 22,
+    "expert_rank": 8
+  },
+  "paper_main_model": {
+    "content_progress_router": 14941563,
+    "content_progress_router_million": 14.941563,
+    "legacy_gap_router": 14800503,
+    "legacy_gap_router_million": 14.800503
+  },
+  "table_3": {
+    "A_stripped_PFA_ConvFFN_backbone": 11272899,
+    "B_homogeneous_MEPA_conv_tail": 12225759,
+    "C_RDEM_CPR_conv_tail": 12382239,
+    "D_RDEM_CPR_static_SFB": 14914299,
+    "E_RDEM_CPR_EBG": 14941563
+  },
+  "table_3_revised_fair_router": {
+    "A_stripped_PFA_ConvFFN_backbone": 11272899,
+    "B_homogeneous_experts_CPR_conv_tail": 12366819,
+    "C_RDEM_CPR_conv_tail": 12382239,
+    "D_RDEM_CPR_static_SFB": 14914299,
+    "E_RDEM_CPR_EBG": 14941563
+  },
+  "table_4": {
+    "without_DDE_fixed_three_logit_CPR": 14657643,
+    "without_LRCE_fixed_three_logit_CPR": 14686443,
+    "without_MSSE_fixed_three_logit_CPR": 14633883,
+    "complete_RDEM_CPR_EBG": 14941563
+  },
+  "table_5": {
+    "gate_only": 14941563,
+    "rho_only": 14941563,
+    "full_detach": 14941563,
+    "full": 14941563
+  },
+  "table_6": {
+    "static_SFB": 14914299,
+    "GEBD_only_pruned_controller": 14917671,
+    "group_residual_only_pruned_controller": 14939847,
+    "full_EB_SFCB": 14941563
+  },
+  "table_7": {
+    "content_only_legacy_GAP_implementation": 14800503,
+    "content_only_same_family_linear_CPR_derived": 14811303,
+    "content_cumulative_change_CPR": 14941563
+  },
+  "component_totals": {
+    "all_homogeneous_mixers": 952860,
+    "all_homogeneous_GAP_gates": 121530,
+    "all_DDE_branches": 283920,
+    "all_LRCE_branches": 255120,
+    "all_MSSE_branches": 307680,
+    "all_content_progress_routers": 262590,
+    "all_EBGC_residual_projections": 23892,
+    "all_EBGC_expert_projections": 1716,
+    "all_EBGC_outputs": 1656
+  },
+  "definitions": {
+    "table_4": "Counts remove the selected expert parameters while retaining the three-logit CPR. A two-logit router would be a different architecture.",
+    "table_6": "Single-source counts assume unused input projections are physically removed. The current controller class always instantiates both inputs.",
+    "table_7": "The repository implements legacy_gap and content_progress. The same-family content-only linear CPR is derived for diagnosis only."
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\64867\\Desktop\\实验结果最新\\真实对比\\efmsr\\ours\\net_g_180000.pth",
+    "sha256": "1ba86d5eb2f914c14914f37e0c454e10a9c90ded20c411122257a296f5ee0a25",
+    "parameter_key": "params_ema",
+    "strict_load": true,
+    "missing_keys": [],
+    "unexpected_keys": []
+  }
+}

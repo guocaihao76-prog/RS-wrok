@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "approved",
+  "approved_on": "2026-08-01",
+  "project": "EFMSRv2",
+  "task": "mepa-guided-sfb-aid-x4",
+  "objective": "从已验证的 SFB-only 提交出发，使 MEPA 专家使用、实际贡献和组残差共同指导轻量 SFB 分支融合。",
+  "base_commit": "9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5",
+  "selected_survivor_id": "MG-SFB-FULL",
+  "design_spec": "docs/superpowers/specs/2026-08-01-efmsrv2-mepa-guided-sfb-design.md",
+  "constraints": {
+    "mepa_count": 30,
+    "group_depths": [4, 4, 4, 6, 6, 6],
+    "sfb_count": 6,
+    "fdwa_count": 0,
+    "embed_dim": 180,
+    "channel_groups": 6,
+    "controller_reduction": 8,
+    "default_detach_guidance": false,
+    "preserve_mepa_routing_equation": true,
+    "preserve_existing_conv_and_sfb_modes": true,
+    "add_fft_operations": 0,
+    "add_runtime_dependencies": false
+  },
+  "training_protocol": {
+    "dataset": "AID",
+    "scale": 4,
+    "seed": 10,
+    "gt_size": 192,
+    "batch_size_per_gpu": 6,
+    "loss": "L1-only",
+    "total_iter": 420000,
+    "ema_decay": 0.999
+  },
+  "planning_time_budget": {
+    "gpu_count": 1,
+    "max_proxy_iterations": 2000,
+    "max_wall_minutes": 30,
+    "proxy_seed": 42,
+    "full_training_allowed_during_planning": false
+  },
+  "evidence_boundary": "所有质量收益和效率变化均为待实验验证的假设；设计评分不是 PSNR、SSIM 或 LPIPS 结果。"
+}

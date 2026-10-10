@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260729T163052Z-634761a5",
+  "created_at": "2026-07-29T16:45:00Z",
+  "source_fingerprints": {
+    "repository": "git:9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5:worktree:cbbdd270a15fe296",
+    "baseline_config": "sha256:0b429d3119cf13080185dfa277c158f2d35768dbd1046ab9acd20a489d156ef8",
+    "paper": "sha256:6ded849b6a056507726a4e3715a986cfefcc24ca8ca9cbec1a2083f5c32a4629"
+  },
+  "input_artifacts": ["swinir-directional-frequency-rfa-idea-brief.md", "basicsr/archs/efmsr_arch.py", "basicsr/archs/sfb.py"],
+  "output_artifacts": ["paper-code-map.json"],
+  "status": "approved",
+  "warnings": ["参考文档针对SwinIR stage；EFMSRv2适配是项目级结构假设。"],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "paper_anchor": "idea brief Section 2 and 4.2",
+      "claim": "聚合连续stage的residual increment而不是完整stage输出。",
+      "evidence_class": "paper_claim",
+      "code_locations": [{"path": "basicsr/archs/efmsr_arch.py", "symbol": "AllMEPAGroup.forward", "lines": "resolved-at-runtime"}],
+      "config_locations": [],
+      "match_status": "exact",
+      "difference": "EFMSRv2 group具有显式identity residual，可直接用Xi-X(i-1)得到增量。",
+      "metric_link": ["PSNR", "SSIM"],
+      "source": {"path": "swinir-directional-frequency-rfa-idea-brief.md", "verified": true}
+    },
+    {
+      "claim_id": "C02",
+      "paper_anchor": "idea brief Section 4.3-4.5",
+      "claim": "固定Haar方向频带能量可作为跨深度竞争式门控描述。",
+      "evidence_class": "paper_claim",
+      "code_locations": [{"path": "basicsr/archs/cross_group_aggregation.py", "symbol": "proposed DirectionalFrequencyCrossGroupAggregation", "lines": "absent"}],
+      "config_locations": [],
+      "match_status": "absent",
+      "difference": "SFB-only基线没有跨组DWT Gate；现有SFB只处理各group尾部特征。",
+      "metric_link": ["PSNR", "SSIM", "LPIPS"],
+      "source": {"path": "swinir-directional-frequency-rfa-idea-brief.md", "verified": true}
+    },
+    {
+      "claim_id": "C03",
+      "paper_anchor": "project experiment decision",
+      "claim": "正式第三阶段必须排除Spatial-MoE。",
+      "evidence_class": "analysis_hypothesis",
+      "code_locations": [{"path": "basicsr/archs/efmsr_arch.py", "symbol": "EFMSR.__init__/forward_features", "lines": "no Spatial-MoE symbols at baseline commit"}],
+      "config_locations": ["options/train/train_EFMSRv2_SFB_AID_x4.yml"],
+      "match_status": "exact",
+      "difference": "用户报告负面实验结果，但缺少仓库内日志，因此不提升为measured_result。",
+      "metric_link": ["PSNR", "SSIM", "LPIPS", "Params", "latency"],
+      "source": {"type": "user_reported_experiment", "verified": false}
+    }
+  ]
+}

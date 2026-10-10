@@ -1,0 +1,7 @@
+# Preserve exact bytes of historical snapshots for SHA-256 verification.
+* -text
+*.png binary
+*.PNG binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary

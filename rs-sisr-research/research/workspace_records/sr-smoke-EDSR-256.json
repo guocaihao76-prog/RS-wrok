@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-08-13T15:27:17.184558+00:00",
+  "project_root": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260804-191306-simplified-h-mepa-base-staging-worktrees\\20260804-111337-simplified-h-mepa-eg-sfb",
+  "git_commit": "c6804d3c3e3c98b9c181322f1ba3cf2852f1d8da",
+  "command": [
+    "C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe",
+    "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260804-191306-simplified-h-mepa-base-staging-worktrees\\20260804-111337-simplified-h-mepa-eg-sfb\\scripts\\model_complexity.py",
+    "--name",
+    "EDSR-M-smoke",
+    "--factory",
+    "sr_comparison_factories:build_edsr_m_x4",
+    "--python-path",
+    "C:\\Users\\64867\\Documents\\rs_work\\scripts",
+    "--scale",
+    "4",
+    "--input-height",
+    "64",
+    "--input-width",
+    "64",
+    "--warmups",
+    "1",
+    "--measurements",
+    "1",
+    "--device",
+    "cuda",
+    "--output-json",
+    "C:\\Users\\64867\\Documents\\rs_work\\sr-smoke-EDSR-256.json"
+  ],
+  "environment": {
+    "python": "3.10.16 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:19:12) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.5.1+cu121",
+    "cuda_build": "12.1",
+    "fvcore": "0.1.5.post20221221",
+    "thop": "2.1.6",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false
+  },
+  "result": {
+    "name": "EDSR-M-smoke",
+    "source": {
+      "loader": "python-factory",
+      "factory": "sr_comparison_factories:build_edsr_m_x4"
+    },
+    "checkpoint": null,
+    "protocol": {
+      "batch_size": 1,
+      "input_shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "scale": 4,
+      "expected_output_resolution": [
+        256,
+        256
+      ],
+      "actual_output_shape": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "output_resolution_matches": true,
+      "dtype": "torch.float32",
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "mode": "eval + inference_mode",
+      "seed": 10,
+      "smm_extension_directory": null,
+      "additional_python_paths": [
+        "C:\\Users\\64867\\Documents\\rs_work\\scripts"
+      ]
+    },
+    "parameters": {
+      "library": "fvcore",
+      "total": 1517571,
+      "trainable": 1517571,
+      "frozen": 0,
+      "million": 1.517571,
+      "table": "| name                   | #elements or shape   |\n|:-----------------------|:---------------------|\n| model                  | 1.5M                 |\n| conv_first             | 1.8K                 |\n| conv_first.weight      | (64, 3, 3, 3)        |\n| conv_first.bias        | (64,)                |\n| body                   | 1.2M                 |\n| body.0                 | 73.9K                |\n| body.0.conv1           | 36.9K                |\n| body.0.conv2           | 36.9K                |\n| body.1                 | 73.9K                |\n| body.1.conv1           | 36.9K                |\n| body.1.conv2           | 36.9K                |\n| body.2                 | 73.9K                |\n| body.2.conv1           | 36.9K                |\n| body.2.conv2           | 36.9K                |\n| body.3                 | 73.9K                |\n| body.3.conv1           | 36.9K                |\n| body.3.conv2           | 36.9K                |\n| body.4                 | 73.9K                |\n| body.4.conv1           | 36.9K                |\n| body.4.conv2           | 36.9K                |\n| body.5                 | 73.9K                |\n| body.5.conv1           | 36.9K                |\n| body.5.conv2           | 36.9K                |\n| body.6                 | 73.9K                |\n| body.6.conv1           | 36.9K                |\n| body.6.conv2           | 36.9K                |\n| body.7                 | 73.9K                |\n| body.7.conv1           | 36.9K                |\n| body.7.conv2           | 36.9K                |\n| body.8                 | 73.9K                |\n| body.8.conv1           | 36.9K                |\n| body.8.conv2           | 36.9K                |\n| body.9                 | 73.9K                |\n| body.9.conv1           | 36.9K                |\n| body.9.conv2           | 36.9K                |\n| body.10                | 73.9K                |\n| body.10.conv1          | 36.9K                |\n| body.10.conv2          | 36.9K                |\n| body.11                | 73.9K                |\n| body.11.conv1          | 36.9K                |\n| body.11.conv2          | 36.9K                |\n| body.12                | 73.9K                |\n| body.12.conv1          | 36.9K                |\n| body.12.conv2          | 36.9K                |\n| body.13                | 73.9K                |\n| body.13.conv1          | 36.9K                |\n| body.13.conv2          | 36.9K                |\n| body.14                | 73.9K                |\n| body.14.conv1          | 36.9K                |\n| body.14.conv2          | 36.9K                |\n| body.15                | 73.9K                |\n| body.15.conv1          | 36.9K                |\n| body.15.conv2          | 36.9K                |\n| conv_after_body        | 36.9K                |\n| conv_after_body.weight | (64, 64, 3, 3)       |\n| conv_after_body.bias   | (64,)                |\n| upsample               | 0.3M                 |\n| upsample.0             | 0.1M                 |\n| upsample.0.weight      | (256, 64, 3, 3)      |\n| upsample.0.bias        | (256,)               |\n| upsample.2             | 0.1M                 |\n| upsample.2.weight      | (256, 64, 3, 3)      |\n| upsample.2.bias        | (256,)               |\n| conv_last              | 1.7K                 |\n| conv_last.weight       | (3, 64, 3, 3)        |\n| conv_last.bias         | (3,)                 |"
+    },
+    "operations": {
+      "library": "ultralytics-thop",
+      "native_macs": 8123056128.0,
+      "native_gmacs": 8.123056128,
+      "native_flops_1mac_eq_2flops": 16246112256.0,
+      "native_gflops_1mac_eq_2flops": 16.246112256,
+      "thop_parameter_check": 1517571,
+      "missing_module_types": [
+        "<class 'sr_comparison_factories._EDSR'>",
+        "<class 'sr_comparison_factories._ResidualBlockNoBN'>"
+      ],
+      "custom_ops_factory": null,
+      "custom_op_module_types": [],
+      "efmsr_adjustments_enabled": false,
+      "pfa_smm_macs_added": 0.0,
+      "fft_flops_estimate_added": 0.0,
+      "adjusted_macs_equivalent": 8123056128.0,
+      "adjusted_gmacs_equivalent": 8.123056128,
+      "adjusted_flops": 16246112256.0,
+      "adjusted_gflops": 16.246112256,
+      "adjustment_events": {},
+      "fft_formula": "2.5*N*log2(N) real FLOPs per real forward/inverse FFT",
+      "flop_convention": "1 MAC = 2 FLOPs; elementwise operations are not comprehensively counted",
+      "raw_diagnostics": "[INFO] Register count_convNd() for <class 'torch.nn.modules.conv.Conv2d'>.\n[INFO] Register zero_ops() for <class 'torch.nn.modules.activation.ReLU'>.\n\u001b[91m[WARN] Cannot find rule for <class 'sr_comparison_factories._ResidualBlockNoBN'>. Treat it as zero Macs.\n\u001b[00m[INFO] Register zero_ops() for <class 'torch.nn.modules.container.Sequential'>.\n[INFO] Register zero_ops() for <class 'torch.nn.modules.pixelshuffle.PixelShuffle'>.\n[INFO] Register zero_ops() for <class 'sr_comparison_factories._Upsample'>.\n\u001b[91m[WARN] Cannot find rule for <class 'sr_comparison_factories._EDSR'>. Treat it as zero Macs.\n\u001b[00m"
+    },
+    "efficiency": {
+      "mode": "eval + inference_mode + FP32",
+      "warmups": 1,
+      "measurements": 1,
+      "cuda_synchronization": "after warmup and before/after every measured forward",
+      "latency_ms_mean": 5.198500002734363,
+      "latency_ms_median": 5.198500002734363,
+      "latency_ms_p95_nearest_rank": 5.198500002734363,
+      "throughput_images_per_second": 192.36318158584385,
+      "throughput_formula": "batch_size * measurements / sum(raw_intervals_seconds)",
+      "peak_memory_allocated_bytes": 41830400,
+      "peak_memory_allocated_mib": 39.892578125,
+      "peak_memory_reserved_bytes": 50331648,
+      "peak_memory_reserved_mib": 48.0,
+      "raw_intervals_ms": [
+        5.198500002734363
+      ],
+      "finite_output": true
+    }
+  }
+}

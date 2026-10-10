@@ -1,0 +1,63 @@
+name: Test_EFMSRv2_MGSFB_AID_x4
+model_type: EFMSRModel
+scale: 4
+num_gpu: 1
+manual_seed: 10
+
+datasets:
+  test:
+    name: AID
+    type: PairedImageDataset
+    dataroot_gt: /mnt/sdb/train_val_data_20250212_final/AID/val/HR
+    dataroot_lq: /mnt/sdb/train_val_data_20250212_final/AID/val/LR
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+network_g:
+  type: EFMSR
+  upscale: 4
+  img_size: 64
+  img_range: 1.0
+  in_chans: 3
+  embed_dim: 180
+  depths: [4, 4, 4, 6, 6, 6]
+  all_mepa: true
+  all_mepa_group_tail: mepa_guided_sfb
+  mepa_sfb_num_channel_groups: 6
+  mepa_sfb_guidance_mode: full
+  mepa_sfb_detach_guidance: false
+  resi_connection: '1conv'
+  upsampler: 'pixel_shuffle'
+  window_size: 16
+  num_heads: [6, 6, 6, 6, 6, 6]
+  num_topk: [
+    1024, 1024,
+    256, 256,
+    128, 128,
+    64, 64, 64,
+    32, 32, 32,
+    16, 16, 16,
+  ]
+  mlp_ratio: 2.0
+  conv_ffn_kernel_size: 7
+  compress_ratio: 12
+  squeeze_factor: 30
+
+path:
+  pretrain_network_g: experiments/pretrained_models/EFMSRv2_MGSFB_AID_x4.pth
+  param_key_g: params_ema
+  strict_load_g: true
+
+val:
+  save_img: false
+  suffix: ~
+  metrics:
+    psnr:
+      type: calculate_psnr
+      crop_border: 4
+      test_y_channel: true
+    ssim:
+      type: calculate_ssim
+      crop_border: 4
+      test_y_channel: true

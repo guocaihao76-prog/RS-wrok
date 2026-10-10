@@ -1,0 +1,688 @@
+{
+  "analysis_type": "exploratory candidate selection; not confirmatory evidence",
+  "selection_rule": "Within each pre-defined LR Sobel-complexity band, rank fixed-seed candidates by equal-weight Y-channel PSNR and behavior-contrast z-scores.",
+  "seed": 10,
+  "candidate_count_per_band": 1,
+  "checkpoint": "C:\\Users\\64867\\Desktop\\实验结果最新\\真实对比\\efmsr\\ours\\net_g_180000.pth",
+  "checkpoint_sha256": "1ba86d5eb2f914c14914f37e0c454e10a9c90ded20c411122257a296f5ee0a25",
+  "checkpoint_key": "params_ema",
+  "router_type": "content_progress",
+  "group_depths": [
+    4,
+    4,
+    4,
+    6,
+    6,
+    6
+  ],
+  "candidates": [
+    {
+      "band": "low",
+      "sample": "baseballfield_130.png",
+      "lr_path": "D:\\data\\AID_dataset\\val\\LR\\baseballfield_130.png",
+      "hr_path": "D:\\data\\AID_dataset\\val\\HR\\baseballfield_130.png",
+      "saved_lr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\low\\baseballfield_130_lr.png",
+      "saved_sr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\low\\baseballfield_130_sr.png",
+      "saved_hr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\low\\baseballfield_130_hr.png",
+      "sobel_energy": 0.2686426499310662,
+      "psnr_y_x4_shave4": 36.806149976389534,
+      "behavior_contrast": 0.5112525661290801,
+      "groups": [
+        {
+          "group": 1,
+          "blocks": 4,
+          "pi": [
+            0.2784017324447632,
+            0.3570304214954376,
+            0.3645678758621216
+          ],
+          "rho": [
+            0.2957518696784973,
+            0.31862133741378784,
+            0.38562673330307007
+          ],
+          "spatial_gain": 0.00331578659825027,
+          "frequency_gain": 0.01852324604988098
+        },
+        {
+          "group": 2,
+          "blocks": 4,
+          "pi": [
+            0.14329393208026886,
+            0.10110661387443542,
+            0.7555994391441345
+          ],
+          "rho": [
+            0.12608952820301056,
+            0.1482367068529129,
+            0.7256737947463989
+          ],
+          "spatial_gain": 0.002921720501035452,
+          "frequency_gain": 0.030288072302937508
+        },
+        {
+          "group": 3,
+          "blocks": 4,
+          "pi": [
+            0.07150401920080185,
+            0.46599045395851135,
+            0.4625055193901062
+          ],
+          "rho": [
+            0.10663217306137085,
+            0.42898765206336975,
+            0.464380145072937
+          ],
+          "spatial_gain": 0.002286761999130249,
+          "frequency_gain": 0.012295624241232872
+        },
+        {
+          "group": 4,
+          "blocks": 6,
+          "pi": [
+            0.325176864862442,
+            0.2511233985424042,
+            0.4236997365951538
+          ],
+          "rho": [
+            0.29885610938072205,
+            0.26767075061798096,
+            0.433473140001297
+          ],
+          "spatial_gain": 0.0054374439641833305,
+          "frequency_gain": 0.006607036106288433
+        },
+        {
+          "group": 5,
+          "blocks": 6,
+          "pi": [
+            0.1965746283531189,
+            0.4951893389225006,
+            0.3082360029220581
+          ],
+          "rho": [
+            0.15931102633476257,
+            0.553554356098175,
+            0.2871345579624176
+          ],
+          "spatial_gain": 0.00860392116010189,
+          "frequency_gain": 0.04357858747243881
+        },
+        {
+          "group": 6,
+          "blocks": 6,
+          "pi": [
+            0.288467139005661,
+            0.40995487570762634,
+            0.30157798528671265
+          ],
+          "rho": [
+            0.2127966731786728,
+            0.5544547438621521,
+            0.23274867236614227
+          ],
+          "spatial_gain": 0.03148885816335678,
+          "frequency_gain": 0.6130244135856628
+        }
+      ],
+      "exploratory_joint_score": 0.0
+    },
+    {
+      "band": "mid",
+      "sample": "industrial_102.png",
+      "lr_path": "D:\\data\\AID_dataset\\val\\LR\\industrial_102.png",
+      "hr_path": "D:\\data\\AID_dataset\\val\\HR\\industrial_102.png",
+      "saved_lr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\mid\\industrial_102_lr.png",
+      "saved_sr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\mid\\industrial_102_sr.png",
+      "saved_hr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\mid\\industrial_102_hr.png",
+      "sobel_energy": 0.3673644121955423,
+      "psnr_y_x4_shave4": 34.31677761030649,
+      "behavior_contrast": 0.42192401580421507,
+      "groups": [
+        {
+          "group": 1,
+          "blocks": 4,
+          "pi": [
+            0.3797208070755005,
+            0.36084774136543274,
+            0.2594314515590668
+          ],
+          "rho": [
+            0.38788872957229614,
+            0.3390218913555145,
+            0.27308937907218933
+          ],
+          "spatial_gain": 0.003640721319243312,
+          "frequency_gain": 0.019527992233633995
+        },
+        {
+          "group": 2,
+          "blocks": 4,
+          "pi": [
+            0.12297090888023376,
+            0.3679695129394531,
+            0.5090596079826355
+          ],
+          "rho": [
+            0.08358456939458847,
+            0.45204630494117737,
+            0.46436911821365356
+          ],
+          "spatial_gain": 0.00312003493309021,
+          "frequency_gain": 0.033258359879255295
+        },
+        {
+          "group": 3,
+          "blocks": 4,
+          "pi": [
+            0.1795591115951538,
+            0.4373999238014221,
+            0.38304102420806885
+          ],
+          "rho": [
+            0.21934573352336884,
+            0.38529396057128906,
+            0.3953603208065033
+          ],
+          "spatial_gain": 0.0020473997574299574,
+          "frequency_gain": 0.011307925917208195
+        },
+        {
+          "group": 4,
+          "blocks": 6,
+          "pi": [
+            0.33284860849380493,
+            0.24791324138641357,
+            0.4192381203174591
+          ],
+          "rho": [
+            0.30804866552352905,
+            0.2564629316329956,
+            0.43548837304115295
+          ],
+          "spatial_gain": 0.00528763746842742,
+          "frequency_gain": 0.006450682878494263
+        },
+        {
+          "group": 5,
+          "blocks": 6,
+          "pi": [
+            0.34047257900238037,
+            0.40677058696746826,
+            0.25275686383247375
+          ],
+          "rho": [
+            0.33980047702789307,
+            0.41441285610198975,
+            0.2457866668701172
+          ],
+          "spatial_gain": 0.009084483608603477,
+          "frequency_gain": 0.04590746760368347
+        },
+        {
+          "group": 6,
+          "blocks": 6,
+          "pi": [
+            0.28272125124931335,
+            0.417116641998291,
+            0.30016210675239563
+          ],
+          "rho": [
+            0.20139549672603607,
+            0.5746031403541565,
+            0.22400134801864624
+          ],
+          "spatial_gain": 0.029821395874023438,
+          "frequency_gain": 0.6112366318702698
+        }
+      ],
+      "exploratory_joint_score": 0.0
+    },
+    {
+      "band": "high",
+      "sample": "viaduct_119.png",
+      "lr_path": "D:\\data\\AID_dataset\\val\\LR\\viaduct_119.png",
+      "hr_path": "D:\\data\\AID_dataset\\val\\HR\\viaduct_119.png",
+      "saved_lr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\high\\viaduct_119_lr.png",
+      "saved_sr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\high\\viaduct_119_sr.png",
+      "saved_hr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\high\\viaduct_119_hr.png",
+      "sobel_energy": 0.6031975241268382,
+      "psnr_y_x4_shave4": 24.756591977377724,
+      "behavior_contrast": 0.5370965315108337,
+      "groups": [
+        {
+          "group": 1,
+          "blocks": 4,
+          "pi": [
+            0.28294113278388977,
+            0.35014262795448303,
+            0.3669162094593048
+          ],
+          "rho": [
+            0.30193912982940674,
+            0.31396475434303284,
+            0.3840961158275604
+          ],
+          "spatial_gain": 0.0032375059090554714,
+          "frequency_gain": 0.018272707238793373
+        },
+        {
+          "group": 2,
+          "blocks": 4,
+          "pi": [
+            0.13379038870334625,
+            0.5259329080581665,
+            0.34027671813964844
+          ],
+          "rho": [
+            0.07967884093523026,
+            0.5848775506019592,
+            0.33544355630874634
+          ],
+          "spatial_gain": 0.0042680106125772,
+          "frequency_gain": 0.04068800061941147
+        },
+        {
+          "group": 3,
+          "blocks": 4,
+          "pi": [
+            0.1362709403038025,
+            0.6127756237983704,
+            0.25095346570014954
+          ],
+          "rho": [
+            0.19494296610355377,
+            0.5348457098007202,
+            0.2702113091945648
+          ],
+          "spatial_gain": 0.0022653143387287855,
+          "frequency_gain": 0.012232553213834763
+        },
+        {
+          "group": 4,
+          "blocks": 6,
+          "pi": [
+            0.6431741714477539,
+            0.1581653505563736,
+            0.1986604481935501
+          ],
+          "rho": [
+            0.6146835684776306,
+            0.1605827957391739,
+            0.22473371028900146
+          ],
+          "spatial_gain": 0.006892979145050049,
+          "frequency_gain": 0.008821229450404644
+        },
+        {
+          "group": 5,
+          "blocks": 6,
+          "pi": [
+            0.18595550954341888,
+            0.5158593058586121,
+            0.29818516969680786
+          ],
+          "rho": [
+            0.16926531493663788,
+            0.5498533248901367,
+            0.2808813154697418
+          ],
+          "spatial_gain": 0.012679667212069035,
+          "frequency_gain": 0.0535891130566597
+        },
+        {
+          "group": 6,
+          "blocks": 6,
+          "pi": [
+            0.3010602593421936,
+            0.377168744802475,
+            0.3217710256576538
+          ],
+          "rho": [
+            0.22524629533290863,
+            0.5351327061653137,
+            0.23962104320526123
+          ],
+          "spatial_gain": 0.04130320996046066,
+          "frequency_gain": 0.6201682090759277
+        }
+      ],
+      "exploratory_joint_score": 0.0
+    }
+  ],
+  "selected": [
+    {
+      "band": "low",
+      "sample": "baseballfield_130.png",
+      "lr_path": "D:\\data\\AID_dataset\\val\\LR\\baseballfield_130.png",
+      "hr_path": "D:\\data\\AID_dataset\\val\\HR\\baseballfield_130.png",
+      "saved_lr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\low\\baseballfield_130_lr.png",
+      "saved_sr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\low\\baseballfield_130_sr.png",
+      "saved_hr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\low\\baseballfield_130_hr.png",
+      "sobel_energy": 0.2686426499310662,
+      "psnr_y_x4_shave4": 36.806149976389534,
+      "behavior_contrast": 0.5112525661290801,
+      "groups": [
+        {
+          "group": 1,
+          "blocks": 4,
+          "pi": [
+            0.2784017324447632,
+            0.3570304214954376,
+            0.3645678758621216
+          ],
+          "rho": [
+            0.2957518696784973,
+            0.31862133741378784,
+            0.38562673330307007
+          ],
+          "spatial_gain": 0.00331578659825027,
+          "frequency_gain": 0.01852324604988098
+        },
+        {
+          "group": 2,
+          "blocks": 4,
+          "pi": [
+            0.14329393208026886,
+            0.10110661387443542,
+            0.7555994391441345
+          ],
+          "rho": [
+            0.12608952820301056,
+            0.1482367068529129,
+            0.7256737947463989
+          ],
+          "spatial_gain": 0.002921720501035452,
+          "frequency_gain": 0.030288072302937508
+        },
+        {
+          "group": 3,
+          "blocks": 4,
+          "pi": [
+            0.07150401920080185,
+            0.46599045395851135,
+            0.4625055193901062
+          ],
+          "rho": [
+            0.10663217306137085,
+            0.42898765206336975,
+            0.464380145072937
+          ],
+          "spatial_gain": 0.002286761999130249,
+          "frequency_gain": 0.012295624241232872
+        },
+        {
+          "group": 4,
+          "blocks": 6,
+          "pi": [
+            0.325176864862442,
+            0.2511233985424042,
+            0.4236997365951538
+          ],
+          "rho": [
+            0.29885610938072205,
+            0.26767075061798096,
+            0.433473140001297
+          ],
+          "spatial_gain": 0.0054374439641833305,
+          "frequency_gain": 0.006607036106288433
+        },
+        {
+          "group": 5,
+          "blocks": 6,
+          "pi": [
+            0.1965746283531189,
+            0.4951893389225006,
+            0.3082360029220581
+          ],
+          "rho": [
+            0.15931102633476257,
+            0.553554356098175,
+            0.2871345579624176
+          ],
+          "spatial_gain": 0.00860392116010189,
+          "frequency_gain": 0.04357858747243881
+        },
+        {
+          "group": 6,
+          "blocks": 6,
+          "pi": [
+            0.288467139005661,
+            0.40995487570762634,
+            0.30157798528671265
+          ],
+          "rho": [
+            0.2127966731786728,
+            0.5544547438621521,
+            0.23274867236614227
+          ],
+          "spatial_gain": 0.03148885816335678,
+          "frequency_gain": 0.6130244135856628
+        }
+      ],
+      "exploratory_joint_score": 0.0
+    },
+    {
+      "band": "mid",
+      "sample": "industrial_102.png",
+      "lr_path": "D:\\data\\AID_dataset\\val\\LR\\industrial_102.png",
+      "hr_path": "D:\\data\\AID_dataset\\val\\HR\\industrial_102.png",
+      "saved_lr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\mid\\industrial_102_lr.png",
+      "saved_sr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\mid\\industrial_102_sr.png",
+      "saved_hr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\mid\\industrial_102_hr.png",
+      "sobel_energy": 0.3673644121955423,
+      "psnr_y_x4_shave4": 34.31677761030649,
+      "behavior_contrast": 0.42192401580421507,
+      "groups": [
+        {
+          "group": 1,
+          "blocks": 4,
+          "pi": [
+            0.3797208070755005,
+            0.36084774136543274,
+            0.2594314515590668
+          ],
+          "rho": [
+            0.38788872957229614,
+            0.3390218913555145,
+            0.27308937907218933
+          ],
+          "spatial_gain": 0.003640721319243312,
+          "frequency_gain": 0.019527992233633995
+        },
+        {
+          "group": 2,
+          "blocks": 4,
+          "pi": [
+            0.12297090888023376,
+            0.3679695129394531,
+            0.5090596079826355
+          ],
+          "rho": [
+            0.08358456939458847,
+            0.45204630494117737,
+            0.46436911821365356
+          ],
+          "spatial_gain": 0.00312003493309021,
+          "frequency_gain": 0.033258359879255295
+        },
+        {
+          "group": 3,
+          "blocks": 4,
+          "pi": [
+            0.1795591115951538,
+            0.4373999238014221,
+            0.38304102420806885
+          ],
+          "rho": [
+            0.21934573352336884,
+            0.38529396057128906,
+            0.3953603208065033
+          ],
+          "spatial_gain": 0.0020473997574299574,
+          "frequency_gain": 0.011307925917208195
+        },
+        {
+          "group": 4,
+          "blocks": 6,
+          "pi": [
+            0.33284860849380493,
+            0.24791324138641357,
+            0.4192381203174591
+          ],
+          "rho": [
+            0.30804866552352905,
+            0.2564629316329956,
+            0.43548837304115295
+          ],
+          "spatial_gain": 0.00528763746842742,
+          "frequency_gain": 0.006450682878494263
+        },
+        {
+          "group": 5,
+          "blocks": 6,
+          "pi": [
+            0.34047257900238037,
+            0.40677058696746826,
+            0.25275686383247375
+          ],
+          "rho": [
+            0.33980047702789307,
+            0.41441285610198975,
+            0.2457866668701172
+          ],
+          "spatial_gain": 0.009084483608603477,
+          "frequency_gain": 0.04590746760368347
+        },
+        {
+          "group": 6,
+          "blocks": 6,
+          "pi": [
+            0.28272125124931335,
+            0.417116641998291,
+            0.30016210675239563
+          ],
+          "rho": [
+            0.20139549672603607,
+            0.5746031403541565,
+            0.22400134801864624
+          ],
+          "spatial_gain": 0.029821395874023438,
+          "frequency_gain": 0.6112366318702698
+        }
+      ],
+      "exploratory_joint_score": 0.0
+    },
+    {
+      "band": "high",
+      "sample": "viaduct_119.png",
+      "lr_path": "D:\\data\\AID_dataset\\val\\LR\\viaduct_119.png",
+      "hr_path": "D:\\data\\AID_dataset\\val\\HR\\viaduct_119.png",
+      "saved_lr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\high\\viaduct_119_lr.png",
+      "saved_sr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\high\\viaduct_119_sr.png",
+      "saved_hr": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory_smoke\\candidates\\high\\viaduct_119_hr.png",
+      "sobel_energy": 0.6031975241268382,
+      "psnr_y_x4_shave4": 24.756591977377724,
+      "behavior_contrast": 0.5370965315108337,
+      "groups": [
+        {
+          "group": 1,
+          "blocks": 4,
+          "pi": [
+            0.28294113278388977,
+            0.35014262795448303,
+            0.3669162094593048
+          ],
+          "rho": [
+            0.30193912982940674,
+            0.31396475434303284,
+            0.3840961158275604
+          ],
+          "spatial_gain": 0.0032375059090554714,
+          "frequency_gain": 0.018272707238793373
+        },
+        {
+          "group": 2,
+          "blocks": 4,
+          "pi": [
+            0.13379038870334625,
+            0.5259329080581665,
+            0.34027671813964844
+          ],
+          "rho": [
+            0.07967884093523026,
+            0.5848775506019592,
+            0.33544355630874634
+          ],
+          "spatial_gain": 0.0042680106125772,
+          "frequency_gain": 0.04068800061941147
+        },
+        {
+          "group": 3,
+          "blocks": 4,
+          "pi": [
+            0.1362709403038025,
+            0.6127756237983704,
+            0.25095346570014954
+          ],
+          "rho": [
+            0.19494296610355377,
+            0.5348457098007202,
+            0.2702113091945648
+          ],
+          "spatial_gain": 0.0022653143387287855,
+          "frequency_gain": 0.012232553213834763
+        },
+        {
+          "group": 4,
+          "blocks": 6,
+          "pi": [
+            0.6431741714477539,
+            0.1581653505563736,
+            0.1986604481935501
+          ],
+          "rho": [
+            0.6146835684776306,
+            0.1605827957391739,
+            0.22473371028900146
+          ],
+          "spatial_gain": 0.006892979145050049,
+          "frequency_gain": 0.008821229450404644
+        },
+        {
+          "group": 5,
+          "blocks": 6,
+          "pi": [
+            0.18595550954341888,
+            0.5158593058586121,
+            0.29818516969680786
+          ],
+          "rho": [
+            0.16926531493663788,
+            0.5498533248901367,
+            0.2808813154697418
+          ],
+          "spatial_gain": 0.012679667212069035,
+          "frequency_gain": 0.0535891130566597
+        },
+        {
+          "group": 6,
+          "blocks": 6,
+          "pi": [
+            0.3010602593421936,
+            0.377168744802475,
+            0.3217710256576538
+          ],
+          "rho": [
+            0.22524629533290863,
+            0.5351327061653137,
+            0.23962104320526123
+          ],
+          "spatial_gain": 0.04130320996046066,
+          "frequency_gain": 0.6201682090759277
+        }
+      ],
+      "exploratory_joint_score": 0.0
+    }
+  ]
+}

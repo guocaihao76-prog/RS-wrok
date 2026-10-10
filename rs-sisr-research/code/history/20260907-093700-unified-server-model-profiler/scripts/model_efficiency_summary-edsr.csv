@@ -1,0 +1,2 @@
+﻿method,params_m,macs_g,flops_g,median_latency_ms,p95_latency_ms,peak_memory_allocated_mib,peak_memory_reserved_mib,throughput_images_per_s,gpu,checkpoint_sha256,counting_profile,status
+EDSR,1.517571,8.123682816,16.247365632,0.8117369725368917,0.8141869911924005,41.34716796875,50.0,1229.54762979365,NVIDIA GeForce RTX 4090,1f02b84c20e77b9abdda3670ab0fb5a32d408f71a6856a0f81ffa5be69be82ab,plain,PASS

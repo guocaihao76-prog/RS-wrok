@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260729T163052Z-634761a5",
+  "created_at": "2026-07-29T16:45:00Z",
+  "source_fingerprints": {
+    "repository": "git:9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5:worktree:cbbdd270a15fe296",
+    "baseline_config": "sha256:0b429d3119cf13080185dfa277c158f2d35768dbd1046ab9acd20a489d156ef8",
+    "paper": "sha256:6ded849b6a056507726a4e3715a986cfefcc24ca8ca9cbec1a2083f5c32a4629"
+  },
+  "input_artifacts": [
+    "C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260728-142736-sfb-group-tail-aid-x4",
+    "C:/Users/64867/Documents/Codex/2026-07-29/ban/outputs/swinir-directional-frequency-rfa-idea-brief.md"
+  ],
+  "output_artifacts": ["design-brief.json", "baseline-architecture.md", "paper-code-map.json", "bottleneck-report.md"],
+  "status": "approved",
+  "warnings": [
+    "SFB有效、Spatial-MoE无效来自用户报告的实验结论；当前仓库未包含可复核日志，因此不得作为论文中的measured_result。",
+    "SFB-only参数量14,757,819由已测组合模型减去可精确计算的18个Spatial-MoE router参数推算，实施后必须用实际模型脚本复核。",
+    "CGAF质量收益尚未训练验证，所有PSNR/SSIM/LPIPS方向均为analysis_hypothesis。",
+    "未找到CLAUDE.superpapers.md，继续使用中文工件和既有seed 10训练协议。"
+  ],
+  "goal": "从已验证的EFMSRv2 SFB-only第一阶段提交出发，加入3+3两阶段Cross-Group Adaptive Feature Aggregation，实现uniform、channel、dwt三种Gate并以dwt为默认正式候选，同时完全排除失败的Spatial-MoE路径。",
+  "scale": 4,
+  "baseline": {
+    "repository": "C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260728-142736-sfb-group-tail-aid-x4",
+    "commit": "9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5",
+    "config": "options/train/train_EFMSRv2_SFB_AID_x4.yml",
+    "test_config": "options/test/test_EFMSRv2_SFB_AID_x4.yml",
+    "architecture_entry": "ARCH_REGISTRY['EFMSR']",
+    "dataset": "AID paired RGB x4; HR crop 192 and LR crop 48",
+    "evaluation_protocol": {
+      "psnr": "BasicSR Y channel, crop_border=4",
+      "ssim": "BasicSR Y channel, crop_border=4",
+      "lpips": "required RGB evaluator, currently absent from baseline config",
+      "training": "L1-only, seed 10, batch 6, 420k iterations, EMA 0.999",
+      "checkpoint_selection": "same validation PSNR rule and params_ema for every matched variant"
+    }
+  },
+  "metric_priority": ["PSNR", "SSIM", "LPIPS", "Params", "FLOPs", "VRAM", "latency"],
+  "constraints": {
+    "allowed_edit_surface": [
+      "basicsr/archs/cross_group_aggregation.py",
+      "basicsr/archs/efmsr_arch.py",
+      "new SFB_DFCGAF train and test configs",
+      "tests/test_efmsrv2_cross_group_aggregation.py",
+      "project-root README after verified implementation"
+    ],
+    "frozen_components": [
+      "MEPAOnlyBlock and global MoE internals",
+      "all six SpatialFrequencyBlock group tails",
+      "pixel_shuffle reconstruction head",
+      "AID split, augmentation, L1 loss, optimizer, scheduler, EMA and 420k schedule"
+    ],
+    "excluded_components": [
+      "SpatialMoERouter",
+      "spatial_moe_groups configuration",
+      "SFB+Spatial-MoE train/test configs and tests",
+      "wavelet loss or IDWT feature reconstruction"
+    ],
+    "advisory_overhead_budgets": {"Params": "15%", "FLOPs": "15%", "VRAM": "15%", "latency": "15%"},
+    "hard_limits": {"scale": 4, "loss": "L1Loss", "group_count": 6, "stage_partition": [3, 3], "output_contract": "B,3,4H,4W"}
+  },
+  "strategy_options": [
+    {
+      "id": "S1",
+      "title": "3+3 Two-Stage DF-CGAF",
+      "topology": "Group 1-3 residual increments -> Aggregator A -> Group 4-6 residual increments -> Aggregator B",
+      "advantages": ["early correction enters the deeper 18 MEPAs", "balanced six-group partition", "supports uniform/channel/dwt ablation"],
+      "risks": ["no longer backed by a routing-regime boundary", "two corrections may disturb the verified SFB baseline"]
+    },
+    {
+      "id": "S2",
+      "title": "Single Late Six-Group CGAF",
+      "topology": "collect all six residual increments and fuse only after Group 6",
+      "advantages": ["one correction point", "lowest topology disturbance"],
+      "risks": ["shallow aggregation cannot influence later groups", "retains six full-resolution residuals"]
+    },
+    {
+      "id": "S3",
+      "title": "2+2+2 Three-Stage CGAF",
+      "topology": "inject corrections after Group 2, 4 and 6",
+      "advantages": ["frequent cross-depth reuse"],
+      "risks": ["highest parameter and intervention count", "weakest isolation from the verified SFB effect"]
+    }
+  ],
+  "approved_strategy": {
+    "strategy_id": "S1",
+    "name": "SFB-DF-CGAF",
+    "topology": "3+3 two-stage residual-increment aggregation",
+    "gate_modes": ["uniform", "channel", "dwt"],
+    "default_gate": "dwt",
+    "formal_candidate": "dwt",
+    "reason": "前三组共12个MEPA，后三组共18个更深MEPA。Group 3后的校正可进入后三组，Group 6后的校正负责最终跨深度融合；该拓扑在不引入Spatial-MoE的情况下保留早期信息回注。",
+    "approval_basis": "用户明确确认从SFB-only第一阶段回退，并于2026-07-30确认3+3 CGAF、uniform/channel/dwt及默认dwt方案。"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260729T132608Z-6ce3343f",
+  "created_at": "2026-07-29T13:27:34Z",
+  "source_fingerprints": {
+    "repository": "git:50b404347934f2ee1d9c852debf59f95066941d4:worktree:cbbdd270a15fe296",
+    "baseline_config": "sha256:8321ab047ce6403984c5eaac7b582d18c47f015f52c560b14f36c2bb2b8cbe47",
+    "paper": "sha256:6ded849b6a056507726a4e3715a986cfefcc24ca8ca9cbec1a2083f5c32a4629"
+  },
+  "input_artifacts": [
+    "C:/Users/64867/Documents/Codex/2026-07-29/ban/outputs/swinir-directional-frequency-rfa-idea-brief.md",
+    "C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260729-030016-sfb-spatial-moe-last3-aid-x4"
+  ],
+  "output_artifacts": [
+    "design-brief.json",
+    "baseline-architecture.md",
+    "paper-code-map.json",
+    "bottleneck-report.md"
+  ],
+  "status": "approved",
+  "warnings": [
+    "第三阶段质量收益尚未训练验证，全部属于 analysis_hypothesis。",
+    "当前没有用户给出的硬性 Params/FLOPs/VRAM/latency 上限，暂用每项约 15% 的 advisory overhead budget。",
+    "当前仓库没有固定 LPIPS evaluator，小目标也没有专门标注指标。",
+    "未找到 CLAUDE.superpapers.md，按用户既有中文与 L1-only 协议继续。"
+  ],
+  "goal": "为已经包含六个 SFB group tail 和后 18 个 Spatial-MoE MEPA 的 EFMSRv2 设计第三阶段 Cross-Group Adaptive Feature Aggregation，在不改动 L1-only、AID x4 420k、MEPA、SFB、Spatial-MoE 和重建头的前提下，显式复用跨 group 残差增量，优先改善 PSNR/SSIM，并把 LPIPS 与小目标恢复作为必须测量但方向未定的结果。",
+  "scale": 4,
+  "baseline": {
+    "repository": "C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260729-030016-sfb-spatial-moe-last3-aid-x4",
+    "config": "options/train/train_EFMSRv2_SFB_SpatialMoE_Last3_AID_x4.yml",
+    "test_config": "options/test/test_EFMSRv2_SFB_SpatialMoE_Last3_AID_x4.yml",
+    "architecture_entry": "ARCH_REGISTRY['EFMSR']",
+    "model_entry": "MODEL_REGISTRY['EFMSRModel']",
+    "dataset": "AID paired RGB x4; HR crop 192, corresponding LR crop 48",
+    "evaluation_protocol": {
+      "psnr": "BasicSR Y channel, crop_border=4",
+      "ssim": "BasicSR Y channel, crop_border=4",
+      "lpips": "required future RGB evaluator, currently absent",
+      "training": "L1-only, seed 10, batch 6, 420k iterations, EMA 0.999",
+      "checkpoint_selection": "same validation PSNR rule and params_ema for all matched variants"
+    }
+  },
+  "metric_priority": ["PSNR", "SSIM", "LPIPS", "Params", "FLOPs", "VRAM", "latency"],
+  "constraints": {
+    "allowed_edit_surface": [
+      "basicsr/archs/cross_group_aggregation.py",
+      "basicsr/archs/efmsr_arch.py",
+      "options/train and options/test new third-stage configs",
+      "tests/test_efmsrv2_cross_group_aggregation.py",
+      "project-root README managed version block after implementation"
+    ],
+    "frozen_components": [
+      "MEPAOnlyBlock and attention internals",
+      "SpatialFrequencyBlock implementation",
+      "SpatialMoERouter implementation and last3 placement",
+      "pixel_shuffle reconstruction head",
+      "AID split, augmentation, L1 loss, optimizer, scheduler, EMA and 420k schedule"
+    ],
+    "advisory_overhead_budgets": {"Params": "15%", "FLOPs": "15%", "VRAM": "15%", "latency": "15%"},
+    "hard_limits": {"scale": 4, "loss": "L1Loss", "group_count": 6, "group_size": 3, "output_contract": "B,3,4H,4W"},
+    "implementation_gate": "No code changes until this draft design is explicitly approved."
+  },
+  "strategy_options": [
+    {
+      "id": "S1",
+      "title": "Two-Stage Directional-Frequency Cross-Group Adaptive Fusion",
+      "topology": "Group 1-3 residual increments -> aggregator A -> Group 4-6 residual increments -> aggregator B",
+      "gate": "shared C/8 projection, fixed Haar LL/LH/HL/HH log-energy descriptor, six channel-group logits, depth Softmax",
+      "advantages": ["uses all six group residuals", "matches global-gate/Spatial-MoE boundary", "frequency only controls depth selection", "clear uniform/channel/DWT ablation"],
+      "risks": ["DWT gate may duplicate SFB statistics", "two correction points alter downstream features", "depth gate may collapse"]
+    },
+    {
+      "id": "S2",
+      "title": "Late Group-2/4/6 Adaptive Fusion",
+      "topology": "collect Group 2, 4, 6 outputs and fuse once before final norm",
+      "gate": "channel or spatial gate without DWT",
+      "advantages": ["smallest forward change", "one fusion point", "lower risk"],
+      "risks": ["drops Group 1/3/5 residual evidence", "mixes two routing regimes", "cannot feed early aggregation into Spatial-MoE"]
+    },
+    {
+      "id": "S3",
+      "title": "Two-Stage Uniform Residual Aggregation",
+      "topology": "same 3+3 boundaries as S1 with fixed equal residual weights",
+      "gate": "none",
+      "advantages": ["best mechanism control", "lowest gate cost", "tests whether aggregation alone is sufficient"],
+      "risks": ["not content adaptive", "may amplify redundant residuals", "weak research distinction"]
+    }
+  ],
+  "recommended_design": {
+    "strategy_id": "S1",
+    "name": "DF-CGAF",
+    "reason": "EFMSRv2 的六组恰好在 Group 3/4 处从 global MoE 切换为 Spatial-MoE。两个 3-group 聚合器能在不修改现有模块的情况下复用每组新增残差，并让第一段聚合结果参与后 18 个空间路由 MEPA。固定 Haar DWT 只作为跨深度 gate 的统计来源，不回写频率特征，因此与 SFB 的组内 FFT 增强保持职责分离。",
+    "forward_contract": "forward_features(B,C,H,W) -> B,C,H,W; group and external model signatures unchanged",
+    "initialization": "depth-logit head zero initialized for uniform weights; aggregation residual scale initialized to 1e-3 so all paths receive gradients while remaining near the current model",
+    "formal_variant": "SFB + Spatial-MoE Last3 + DF-CGAF(dwt)",
+    "required_controls": ["current stage-2 model", "uniform 3+3 aggregation", "channel-stat 3+3 gate", "DWT directional 3+3 gate"]
+  },
+  "approved_strategy": {
+    "strategy_id": "S1",
+    "name": "DF-CGAF",
+    "topology": "3+3 两阶段残差增量聚合：Group 1-3 后注入 Aggregator A，Group 4-6 后注入 Aggregator B",
+    "gate_modes": ["uniform", "channel", "dwt"],
+    "default_gate": "dwt",
+    "formal_candidate": "dwt",
+    "dwt_scope": "固定 Haar DWT 仅生成 LL/LH/HL/HH 方向能量路由描述符；不执行 IDWT，不回写频率重建特征，不修改 L1-only 损失",
+    "initialization": "depth-logit head 零初始化，aggregation residual scale gamma 初始化为 1e-3",
+    "approval_basis": "用户于 2026-07-29 明确确认 3+3 两阶段残差增量聚合拓扑、三种 Gate，并指定 dwt 为默认与正式候选"
+  }
+}

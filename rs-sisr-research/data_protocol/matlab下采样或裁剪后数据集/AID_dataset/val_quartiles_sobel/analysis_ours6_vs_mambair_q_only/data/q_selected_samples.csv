@@ -1,0 +1,5 @@
+﻿filename,frequency_group,selection_role,target_delta_psnr,delta_psnr,sobel_score,crop_x,crop_y,crop_width,crop_height
+pond_115.png,Q1,q1_median,0.0123174632568,0.0123174632568,0.015371839538,0,172,96,96
+storagetanks_109.png,Q3,q3_median,0.0232521467101,0.0232521467101,0.050989626944,106,238,96,96
+church_127.png,Q3,q3_75th_percentile,0.0623284140246,0.0623284140246,0.056818284757,1,156,96,96
+denseresidential_120.png,Q3,q3_negative_median,-0.0358877833605,-0.0363979969014,0.044095216356,416,19,96,96

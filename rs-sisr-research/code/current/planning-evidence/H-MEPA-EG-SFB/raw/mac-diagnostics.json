@@ -1,0 +1,242 @@
+{
+  "command": [
+    "C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe",
+    "scripts/profile_h_mepa.py",
+    "--mode",
+    "mac-diagnostics",
+    "--smm-extension-dir",
+    "C:\\Users\\64867\\AppData\\Local\\Temp\\codex-mgsfb-smm-artifacts-20260801-1118",
+    "--output-json",
+    "planning-evidence/H-MEPA-EG-SFB/raw/mac-diagnostics.json",
+    "--raw-index-json",
+    "planning-evidence/H-MEPA-EG-SFB/raw/index.json",
+    "--measurement-source-commit",
+    "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+    "--batch-size",
+    "1",
+    "--input-size",
+    "64"
+  ],
+  "configs": {
+    "baseline": "options/train/train_EFMSRv2_MGSFB_AID_x4.yml",
+    "candidate": "options/train/train_HMEPAEGSFBSR_AID_x4.yml"
+  },
+  "created_at_utc": "2026-08-04T15:11:52.660403+00:00",
+  "environment": {
+    "cuda_available": true,
+    "cuda_device_count": 1,
+    "cuda_device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cudnn_version": 90100,
+    "dedicated_memory_mib": "8188",
+    "driver_version": "572.83",
+    "fvcore_available": false,
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "python_abi": "cpython-310",
+    "python_executable": "C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe",
+    "python_version": "3.10.16 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:19:12) [MSC v.1929 64 bit (AMD64)]",
+    "smm_artifact": {
+      "filename": "smm_cuda.cp310-win_amd64.pyd",
+      "path": "C:\\Users\\64867\\AppData\\Local\\Temp\\codex-mgsfb-smm-artifacts-20260801-1118\\smm_cuda.cp310-win_amd64.pyd",
+      "python_abi": "cpython-310",
+      "sha256": "2CC0078AB40C800AB91EBC10FB3DBCE7FBE0E673DAE37659C86614ECAD37B12F",
+      "size_bytes": 294400
+    },
+    "thop_available": true,
+    "thop_version": "0.1.1",
+    "torch_cuda_build": "12.1",
+    "torch_lib_path": "C:\\ProgramData\\anaconda3\\envs\\resshift\\lib\\site-packages\\torch\\lib",
+    "torch_version": "2.5.1+cu121"
+  },
+  "health_failures": [],
+  "measurement": {
+    "comparison": null,
+    "gate": "UNAVAILABLE",
+    "protocol": {
+      "batch_size": 1,
+      "input_size": 64,
+      "seed": 10,
+      "thop_report_missing": true,
+      "torch_profiler_with_flops": true
+    },
+    "results": [
+      {
+        "config": "options/train/train_EFMSRv2_MGSFB_AID_x4.yml",
+        "exact_parameters": 14785083,
+        "finite_output": true,
+        "input_shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "label": "MG-SFB",
+        "reason": "Exact whole-model MAC/FLOP is unavailable because supported-tool totals omit nonzero-cost SMM and FFT operations.",
+        "status": "UNAVAILABLE",
+        "thop": {
+          "exact_parameters": 14785083,
+          "parameter_shortfall": 178410,
+          "partial_macs": 60806590212.0,
+          "partial_parameters": 14606673.0,
+          "status": "REJECTED_PARTIAL",
+          "unsupported_module_types": [
+            "<class 'basicsr.archs.efmsr_arch.AllMEPAGroup'>",
+            "<class 'basicsr.archs.efmsr_arch.BSConvU'>",
+            "<class 'basicsr.archs.efmsr_arch.ConvFFN'>",
+            "<class 'basicsr.archs.efmsr_arch.DWConv'>",
+            "<class 'basicsr.archs.efmsr_arch.EFMSR'>",
+            "<class 'basicsr.archs.efmsr_arch.MEPAOnlyBlock'>",
+            "<class 'basicsr.archs.efmsr_arch.MoEPreAttention'>",
+            "<class 'basicsr.archs.efmsr_arch.MultiScaleMoEBlock'>",
+            "<class 'basicsr.archs.efmsr_arch.PatchEmbed'>",
+            "<class 'basicsr.archs.efmsr_arch.PatchUnEmbed'>",
+            "<class 'basicsr.archs.efmsr_arch.Upsample'>",
+            "<class 'basicsr.archs.pfa.WindowAttention'>",
+            "<class 'basicsr.archs.sfb.FourierUnit'>",
+            "<class 'basicsr.archs.sfb.MEPAGuidanceController'>",
+            "<class 'basicsr.archs.sfb.MEPAGuidedSpatialFrequencyBlock'>",
+            "<class 'basicsr.archs.sfb.SpatialResidualBranch'>",
+            "<class 'basicsr.archs.sfb.SpectralTransform'>",
+            "<class 'torch.nn.modules.activation.GELU'>",
+            "<class 'torch.nn.modules.activation.Sigmoid'>",
+            "<class 'torch.nn.modules.container.ModuleList'>"
+          ],
+          "valid_as_whole_model_macs": false
+        },
+        "torch_profiler": {
+          "recognized_flops": 127941848298,
+          "status": "REJECTED_PARTIAL",
+          "valid_as_whole_model_flops": false,
+          "zero_flop_custom_or_fft_events": {
+            "SMM_AmV": {
+              "calls": 22,
+              "reported_flops": 0
+            },
+            "SMM_QmK": {
+              "calls": 20,
+              "reported_flops": 0
+            },
+            "aten::_fft_c2r": {
+              "calls": 6,
+              "reported_flops": 0
+            },
+            "aten::_fft_r2c": {
+              "calls": 6,
+              "reported_flops": 0
+            },
+            "aten::fft_irfft2": {
+              "calls": 6,
+              "reported_flops": 0
+            },
+            "aten::fft_rfft2": {
+              "calls": 6,
+              "reported_flops": 0
+            }
+          }
+        }
+      },
+      {
+        "config": "options/train/train_HMEPAEGSFBSR_AID_x4.yml",
+        "exact_parameters": 14941563,
+        "finite_output": true,
+        "input_shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "label": "H-MEPA-EG-SFB",
+        "reason": "Exact whole-model MAC/FLOP is unavailable because supported-tool totals omit nonzero-cost SMM and FFT operations.",
+        "status": "UNAVAILABLE",
+        "thop": {
+          "exact_parameters": 14941563,
+          "parameter_shortfall": 178410,
+          "partial_macs": 60790045452.0,
+          "partial_parameters": 14763153.0,
+          "status": "REJECTED_PARTIAL",
+          "unsupported_module_types": [
+            "<class 'basicsr.archs.efmsr_arch.AllMEPAGroup'>",
+            "<class 'basicsr.archs.efmsr_arch.ConvFFN'>",
+            "<class 'basicsr.archs.efmsr_arch.DWConv'>",
+            "<class 'basicsr.archs.efmsr_arch.HMEPAEGSFBSR'>",
+            "<class 'basicsr.archs.efmsr_arch.HMEPAPreAttention'>",
+            "<class 'basicsr.archs.efmsr_arch.MEPAOnlyBlock'>",
+            "<class 'basicsr.archs.efmsr_arch.PatchEmbed'>",
+            "<class 'basicsr.archs.efmsr_arch.PatchUnEmbed'>",
+            "<class 'basicsr.archs.efmsr_arch.Upsample'>",
+            "<class 'basicsr.archs.h_mepa.ContentProgressRouter'>",
+            "<class 'basicsr.archs.h_mepa.DirectionalDetailExpert'>",
+            "<class 'basicsr.archs.h_mepa.HeterogeneousExpertMixer'>",
+            "<class 'basicsr.archs.h_mepa.LowRankContextExpert'>",
+            "<class 'basicsr.archs.h_mepa.MultiScaleStructureExpert'>",
+            "<class 'basicsr.archs.pfa.WindowAttention'>",
+            "<class 'basicsr.archs.sfb.FourierUnit'>",
+            "<class 'basicsr.archs.sfb.MEPAGuidanceController'>",
+            "<class 'basicsr.archs.sfb.MEPAGuidedSpatialFrequencyBlock'>",
+            "<class 'basicsr.archs.sfb.SpatialResidualBranch'>",
+            "<class 'basicsr.archs.sfb.SpectralTransform'>",
+            "<class 'torch.nn.modules.activation.GELU'>",
+            "<class 'torch.nn.modules.activation.Sigmoid'>",
+            "<class 'torch.nn.modules.container.ModuleList'>"
+          ],
+          "valid_as_whole_model_macs": false
+        },
+        "torch_profiler": {
+          "recognized_flops": 127916795088,
+          "status": "REJECTED_PARTIAL",
+          "valid_as_whole_model_flops": false,
+          "zero_flop_custom_or_fft_events": {
+            "SMM_AmV": {
+              "calls": 22,
+              "reported_flops": 0
+            },
+            "SMM_QmK": {
+              "calls": 20,
+              "reported_flops": 0
+            },
+            "aten::_fft_c2r": {
+              "calls": 6,
+              "reported_flops": 0
+            },
+            "aten::_fft_r2c": {
+              "calls": 6,
+              "reported_flops": 0
+            },
+            "aten::fft_irfft2": {
+              "calls": 6,
+              "reported_flops": 0
+            },
+            "aten::fft_rfft2": {
+              "calls": 6,
+              "reported_flops": 0
+            }
+          }
+        }
+      }
+    ],
+    "rule": "Partial THOP/profiler totals must not be reported as whole-model MAC/FLOP."
+  },
+  "measurement_source_commit": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+  "mode": "mac-diagnostics",
+  "process_exit_code": 0,
+  "project_root": "R:\\",
+  "schema_version": 1,
+  "script_status": "COMPLETE",
+  "source_provenance": {
+    "actual_head": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+    "checked_model_paths": [
+      "basicsr/archs/h_mepa.py",
+      "basicsr/archs/efmsr_arch.py",
+      "basicsr/archs/sfb.py",
+      "options/train/train_EFMSRv2_MGSFB_AID_x4.yml",
+      "options/train/train_HMEPAEGSFBSR_AID_x4.yml"
+    ],
+    "measurement_commit_exists": true,
+    "measurement_source_commit": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+    "model_diff_to_head": [],
+    "model_dirty_paths": [],
+    "profiler_dirty_paths": [],
+    "profiler_source_commit": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+    "profiler_source_path": "scripts/profile_h_mepa.py",
+    "status": "MATCH"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "score_type": "design_assessment_not_measured_performance",
+  "survivor_threshold": 65,
+  "preferred_experiment": "MG-SFB-FULL versus SFB-only under matched AID x4 420k training",
+  "survivors": [
+    {
+      "rank": 1,
+      "id": "MG-SFB-FULL",
+      "name": "Gate + contribution + group residual MG-SFB",
+      "final_score": 86,
+      "confidence": "medium",
+      "insertion_point": "AllMEPAGroup group tail",
+      "mechanism": "聚合 MEPA Gate 使用率和专家实际贡献，并结合 Z-X 通道描述符生成六组空间/频率增益。",
+      "strengths": [
+        "完整连接 MEPA 与已验证 SFB",
+        "零初始化时严格退化为 SFB-only",
+        "不新增专家卷积或 FFT",
+        "可通过 detach_guidance 隔离联合梯度作用"
+      ],
+      "risks": [
+        "控制器可能收敛为近常数增益",
+        "专家贡献统计增加训练期归约与激活保存开销",
+        "质量收益尚未经过匹配实验验证"
+      ],
+      "falsifying_experiment": "Full MG-SFB 在完整 AID x4 协议下不能稳定超过 SFB-only，或增益分布退化且效率代价超过验收阈值。"
+    },
+    {
+      "rank": 2,
+      "id": "MG-SFB-CONTRIBUTION",
+      "name": "Contribution-only MG-SFB",
+      "final_score": 74,
+      "confidence": "medium",
+      "insertion_point": "AllMEPAGroup group tail",
+      "mechanism": "只使用归一化专家实际贡献统计控制 SFB，屏蔽原始 Gate 与组残差。",
+      "strengths": [
+        "比原始 Gate 更接近专家实际响应",
+        "适合作为 Full MG-SFB 的机制消融"
+      ],
+      "risks": [
+        "缺少组残差恢复需求",
+        "可能无法区分专家选择与响应幅值的独立作用"
+      ],
+      "falsifying_experiment": "Contribution-only 与 SFB-only 无可复现差异，且贡献统计缺乏跨图像变化。"
+    },
+    {
+      "rank": 3,
+      "id": "MG-SFB-GATE",
+      "name": "Gate-only MG-SFB",
+      "final_score": 66,
+      "confidence": "medium",
+      "insertion_point": "AllMEPAGroup group tail",
+      "mechanism": "只聚合三个 MEPA Gate 概率并控制 SFB，屏蔽贡献与组残差。",
+      "strengths": [
+        "最简单的 MEPA-to-SFB 信息通路",
+        "可用于验证原始路由权重是否具有解释力"
+      ],
+      "risks": [
+        "Gate 权重不等同于专家真实贡献",
+        "机制创新与预期收益最弱"
+      ],
+      "falsifying_experiment": "Gate-only 增益接近常数，或相对 SFB-only 出现稳定质量退化。"
+    }
+  ],
+  "selection": {
+    "selected_id": "MG-SFB-FULL",
+    "reason": "在保持 MEPA 主体和 SFB 主体不变的条件下，提供信息最完整、可零初始化回退且可逐项消融的单一创新变量。"
+  }
+}

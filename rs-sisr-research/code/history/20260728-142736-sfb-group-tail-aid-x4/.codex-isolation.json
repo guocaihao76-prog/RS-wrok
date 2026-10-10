@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "strategy": "git-worktree",
+  "source_path": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main",
+  "source_repo_root": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main",
+  "source_branch": "main",
+  "workspace_path": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260728-142736-sfb-group-tail-aid-x4",
+  "project_path": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260728-142736-sfb-group-tail-aid-x4",
+  "task_slug": "sfb-group-tail-aid-x4",
+  "created_at_utc": "2026-07-28T14:27:36Z",
+  "branch": "codex/20260728-142736-sfb-group-tail-aid-x4",
+  "base_commit": "c61165251f25aa64094eaf291e93f54f3988e67b",
+  "rollback": {
+    "return_to_source": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main",
+    "inspect_worktrees": [
+      "git",
+      "-C",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main",
+      "worktree",
+      "list"
+    ],
+    "remove_worktree_requires_explicit_approval": [
+      "git",
+      "-C",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main",
+      "worktree",
+      "remove",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260728-142736-sfb-group-tail-aid-x4"
+    ],
+    "delete_branch_requires_explicit_approval": [
+      "git",
+      "-C",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main",
+      "branch",
+      "-d",
+      "codex/20260728-142736-sfb-group-tail-aid-x4"
+    ]
+  }
+}

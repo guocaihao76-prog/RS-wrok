@@ -1,0 +1,33 @@
+protocol:
+  scale: 4
+  input_size: 64
+  target_mode: center_block
+  gradient_mode: absolute
+  seed: 10
+
+models:
+  # - label: MG-SFB
+  #   slug: mgsfb
+  #   config: options/test/test_EFMSRv2_MGSFB_AID_x4.yml
+  #   checkpoint: ../../experiments/pretrained_models/EFMSRv2_MGSFB_AID_x4.pth
+  #   param_key: params_ema
+  #   strict: true
+    # Uncomment and edit on Windows when smm_cuda is not installed in the env.
+    # smm_extension_dir: C:/path/to/compiled/smm_cuda
+
+  - label: Ours
+    slug: ours
+    config: /mnt/sdb/train_val_data_20250212_final/guocaihao1/EFMSR-main/experiments/Train_EFMSRv2_SFB_AID_x4_n1b6/train_EFMSRv2_SFB_AID_x4.yml
+    checkpoint: /mnt/sdb/train_val_data_20250212_final/guocaihao1/EFMSR-main/experiments/Train_EFMSRv2_SFB_AID_x4_n1b6/models/net_g_115000.pth
+    param_key: params_ema
+    strict: true
+
+  # External repositories use a small user-owned adapter factory.
+  # - label: SwinIR
+  #   slug: swinir
+  #   python_paths: [C:/path/to/adapters, C:/path/to/SwinIR]
+  #   factory: erf_adapters.swinir:build_model
+  #   factory_kwargs: {scale: 4}
+  #   checkpoint: C:/path/to/swinir_x4.pth
+  #   param_key: params_ema
+  #   strict: true

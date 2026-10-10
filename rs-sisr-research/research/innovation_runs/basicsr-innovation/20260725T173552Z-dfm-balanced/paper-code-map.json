@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260725T173552Z-dfm-balanced",
+  "created_at": "2026-07-25T17:41:56Z",
+  "source_fingerprints": {
+    "repository": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89",
+    "baseline_config": "sha256:aa2e0f05d961c3cf8df09042a5d97adf22fbb42e82fce52a3b1aac4a8349f9d1",
+    "paper": "sha256:fe70ee5742db6192a208d1b655704c46be215085f0a5db96be3d586dcbbf1ddb"
+  },
+  "input_artifacts": [
+    "C:/Users/64867/Documents/GitHub/RS-wrok/小论文-720版.docx",
+    "C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/mambair,mambairv2/options/train_MambaIR_SR_x4.yml",
+    "C:/Users/64867/Documents/GitHub/RS-wrok/mambair_6_my/options/train_MambaIR_SR_x4_rdfm.yml"
+  ],
+  "output_artifacts": [
+    "paper-code-map.json"
+  ],
+  "status": "draft",
+  "warnings": [
+    "论文未完成 DOCX 页面渲染，仅完成结构化正文与表格读取。",
+    "论文性能与复杂度数字缺少同目录生成日志，不能升级为本地复现实测结果。"
+  ],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "paper_anchor": "Section 3.1",
+      "claim": "DFM-Mamba 由六个 DFSG 组成，每个 DFSG 包含六个 VSSBlock。",
+      "evidence_class": "paper_claim",
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "MambaIR.__init__",
+          "lines": "809-838"
+        }
+      ],
+      "config_locations": [
+        "mambair_6_my/options/train_MambaIR_SR_x4_rdfm.yml:63"
+      ],
+      "match_status": "exact",
+      "difference": "",
+      "metric_link": [
+        "PSNR",
+        "Params",
+        "latency"
+      ],
+      "source": {
+        "type": "local_paper",
+        "fingerprint": "sha256:fe70ee5742db6192a208d1b655704c46be215085f0a5db96be3d586dcbbf1ddb"
+      }
+    },
+    {
+      "claim_id": "C02",
+      "paper_anchor": "Section 3.2",
+      "claim": "状态更新细节残差定义为空间状态传播输出减去组输入。",
+      "evidence_class": "code_fact",
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "ResidualGroup.forward",
+          "lines": "614-637"
+        }
+      ],
+      "config_locations": [],
+      "match_status": "exact",
+      "difference": "",
+      "metric_link": [
+        "PSNR",
+        "SSIM",
+        "LPIPS"
+      ],
+      "source": {
+        "type": "local_code",
+        "fingerprint": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89"
+      }
+    },
+    {
+      "claim_id": "C03",
+      "paper_anchor": "Section 3.3",
+      "claim": "DFM 保持 LL 不变，只学习细化 LH、HL、HH。",
+      "evidence_class": "code_fact",
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "DetailFrequencyEnhance.forward",
+          "lines": "209-226"
+        }
+      ],
+      "config_locations": [
+        "mambair_6_my/options/train_MambaIR_SR_x4_rdfm.yml:68"
+      ],
+      "match_status": "exact",
+      "difference": "IDWT 候选仍包含未经修改的 LL，因此最终写回增量不是纯高频残差；论文正文已经说明这一点。",
+      "metric_link": [
+        "PSNR",
+        "HF-MAE"
+      ],
+      "source": {
+        "type": "local_code",
+        "fingerprint": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89"
+      }
+    },
+    {
+      "claim_id": "C04",
+      "paper_anchor": "Section 3.4",
+      "claim": "候选更新使用组级、通道级和空间级三类权重调制。",
+      "evidence_class": "code_fact",
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "DetailFrequencyEnhance.__init__/forward",
+          "lines": "99-112,234-245"
+        }
+      ],
+      "config_locations": [],
+      "match_status": "exact",
+      "difference": "",
+      "metric_link": [
+        "PSNR",
+        "SSIM",
+        "Params"
+      ],
+      "source": {
+        "type": "local_code",
+        "fingerprint": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89"
+      }
+    },
+    {
+      "claim_id": "C05",
+      "paper_anchor": "Section 3.4",
+      "claim": "输出投影采用近零初始化。",
+      "evidence_class": "code_fact",
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "DetailFrequencyEnhance.__init__",
+          "lines": "109-112"
+        }
+      ],
+      "config_locations": [],
+      "match_status": "exact",
+      "difference": "标准差为 0.001，不是严格零初始化。",
+      "metric_link": [
+        "PSNR"
+      ],
+      "source": {
+        "type": "local_code",
+        "fingerprint": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89"
+      }
+    },
+    {
+      "claim_id": "C06",
+      "paper_anchor": "Section 3.1",
+      "claim": "六个残差组全部启用 DFM。",
+      "evidence_class": "code_fact",
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "MambaIR.__init__",
+          "lines": "809-838"
+        }
+      ],
+      "config_locations": [
+        "mambair_6_my/options/train_MambaIR_SR_x4_rdfm.yml:69"
+      ],
+      "match_status": "exact",
+      "difference": "",
+      "metric_link": [
+        "Params",
+        "FLOPs",
+        "latency"
+      ],
+      "source": {
+        "type": "local_code",
+        "fingerprint": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89"
+      }
+    },
+    {
+      "claim_id": "C07",
+      "paper_anchor": "Section 3.1 and 3.5",
+      "claim": "DFM-Mamba 预测相对于 bicubic 基底的图像残差。",
+      "evidence_class": "code_fact",
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "MambaIR.forward",
+          "lines": "922-955"
+        }
+      ],
+      "config_locations": [],
+      "match_status": "partial",
+      "difference": "当前实现与论文一致，但原始 MambaIR baseline 不含 bicubic base；结构消融必须使用 matched reconstruction control。",
+      "metric_link": [
+        "PSNR",
+        "SSIM"
+      ],
+      "source": {
+        "type": "local_code",
+        "fingerprint": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89"
+      }
+    },
+    {
+      "claim_id": "C08",
+      "paper_anchor": "Section 3.5",
+      "claim": "正式结构比较使用 L1-only。",
+      "evidence_class": "code_fact",
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/models/sr_model.py",
+          "symbol": "SRModel.init_training_settings/optimize_parameters",
+          "lines": "35-67,92-122"
+        }
+      ],
+      "config_locations": [
+        "mambair_6_my/options/train_MambaIR_SR_x4_rdfm.yml:98-102",
+        "comparative experiment/mambair,mambairv2/options/train_MambaIR_SR_x4.yml:91-102"
+      ],
+      "match_status": "partial",
+      "difference": "原始 baseline YAML 保留了 freq_opt，但 SRModel 不读取该字段，因此实际执行仍为 L1-only；该死配置必须清理。",
+      "metric_link": [
+        "PSNR",
+        "SSIM",
+        "LPIPS"
+      ],
+      "source": {
+        "type": "local_code",
+        "fingerprint": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89"
+      }
+    },
+    {
+      "claim_id": "C09",
+      "paper_anchor": "Section 4.2",
+      "claim": "模型训练 500k iterations。",
+      "evidence_class": "paper_claim",
+      "code_locations": [],
+      "config_locations": [
+        "comparative experiment/mambair,mambairv2/options/train_MambaIR_SR_x4.yml:87",
+        "mambair_6_my/options/train_MambaIR_SR_x4_rdfm.yml:94"
+      ],
+      "match_status": "absent",
+      "difference": "基线配置为 480k，RDFM 配置为 420k，实际基线结果来自 295k checkpoint。",
+      "metric_link": [
+        "PSNR",
+        "SSIM",
+        "LPIPS"
+      ],
+      "source": {
+        "type": "local_paper",
+        "fingerprint": "sha256:fe70ee5742db6192a208d1b655704c46be215085f0a5db96be3d586dcbbf1ddb"
+      }
+    },
+    {
+      "claim_id": "C10",
+      "paper_anchor": "Table 1",
+      "claim": "MambaIR 在 AID ×4 上为 31.1923 dB，DFM-Mamba 为 31.2071 dB。",
+      "evidence_class": "paper_claim",
+      "code_locations": [],
+      "config_locations": [
+        "comparative experiment/mambair,mambairv2/options/test_MambaIR_SR_x4.yml:54"
+      ],
+      "match_status": "uncertain",
+      "difference": "用户确认 31.1923 对应本地 net_g_295000.pth；DFM 结果缺少同目录训练/评测日志，不能标记为本地复现。",
+      "metric_link": [
+        "PSNR"
+      ],
+      "source": {
+        "type": "local_paper",
+        "fingerprint": "sha256:fe70ee5742db6192a208d1b655704c46be215085f0a5db96be3d586dcbbf1ddb"
+      }
+    },
+    {
+      "claim_id": "C11",
+      "paper_anchor": "Section 4.3",
+      "claim": "LPIPS 使用 RGB 且与 PSNR/SSIM 一样裁边 4。",
+      "evidence_class": "paper_claim",
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/metrics/psnr_ssim.py",
+          "symbol": "calculate_lpips",
+          "lines": "176-222"
+        }
+      ],
+      "config_locations": [
+        "comparative experiment/mambair,mambairv2/options/test_MambaIR_SR_x4.yml:72-75"
+      ],
+      "match_status": "partial",
+      "difference": "代码强制 RGB，但 YAML 使用 crop_border=2。",
+      "metric_link": [
+        "LPIPS"
+      ],
+      "source": {
+        "type": "local_paper",
+        "fingerprint": "sha256:fe70ee5742db6192a208d1b655704c46be215085f0a5db96be3d586dcbbf1ddb"
+      }
+    },
+    {
+      "claim_id": "C12",
+      "paper_anchor": "Table 5",
+      "claim": "DFM-Mamba 为 22.67M Params、298.32G FLOPs、110.76 ms，MambaIR 为 20.57M、288.99G、106.71 ms。",
+      "evidence_class": "paper_claim",
+      "code_locations": [
+        {
+          "path": "mambair_6_my/sr_model_profiler.py",
+          "symbol": "measure_flops/measure_runtime_memory",
+          "lines": "resolved-at-runtime"
+        },
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "ResidualGroup.flops",
+          "lines": "639-664"
+        }
+      ],
+      "config_locations": [],
+      "match_status": "uncertain",
+      "difference": "未找到生成表 5 的原始输出；内建 DWT hf_pw FLOPs 公式把实际 3C→3C 近似为 3C→C；profiler 只报告平均延迟。",
+      "metric_link": [
+        "Params",
+        "FLOPs",
+        "VRAM",
+        "latency"
+      ],
+      "source": {
+        "type": "local_paper",
+        "fingerprint": "sha256:fe70ee5742db6192a208d1b655704c46be215085f0a5db96be3d586dcbbf1ddb"
+      }
+    },
+    {
+      "claim_id": "C13",
+      "paper_anchor": "Related Work, MambaIR",
+      "claim": "MambaIR 通过状态空间模型、局部增强和通道注意力构建图像恢复基线。",
+      "evidence_class": "paper_claim",
+      "code_locations": [
+        {
+          "path": "comparative experiment/mambair,mambairv2/basicsr/archs/mambair_arch.py",
+          "symbol": "VSSBlock/CAB/SS2D",
+          "lines": "resolved-at-runtime"
+        }
+      ],
+      "config_locations": [],
+      "match_status": "exact",
+      "difference": "",
+      "metric_link": [
+        "PSNR",
+        "latency"
+      ],
+      "source": {
+        "doi_or_url": "https://arxiv.org/abs/2402.15648",
+        "verified": true
+      }
+    },
+    {
+      "claim_id": "C14",
+      "paper_anchor": "Not documented",
+      "claim": "DFM forward 的门控监控不影响模型推理效率。",
+      "evidence_class": "analysis_hypothesis",
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "DetailFrequencyEnhance.forward",
+          "lines": "248-252"
+        }
+      ],
+      "config_locations": [],
+      "match_status": "absent",
+      "difference": "每组四次 .item() 会导致 CUDA 同步，必须在统一 profiling 前默认关闭。",
+      "metric_link": [
+        "latency"
+      ],
+      "source": {
+        "type": "local_code",
+        "fingerprint": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89"
+      }
+    }
+  ]
+}
+

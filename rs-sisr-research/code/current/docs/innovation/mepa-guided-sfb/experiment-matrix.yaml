@@ -1,0 +1,76 @@
+schema_version: 1
+status: planned_not_executed
+baseline_commit: 9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5
+fixed_protocol:
+  dataset: AID
+  scale: 4
+  gt_size: 192
+  batch_size_per_gpu: 6
+  loss: L1-only
+  total_iter: 420000
+  ema_decay: 0.999
+  crop_border: 4
+  psnr_ssim_channel: Y
+  checkpoint_rule: same_validation_rule_for_all_models
+  timing_protocol:
+    batch: 1
+    lr_shape: [3, 64, 64]
+    warmup_iterations: 20
+    measured_iterations: 100
+    same_gpu_required: true
+metrics:
+  quality: [PSNR, SSIM, LPIPS]
+  efficiency: [Params, FLOPs_or_MACs, peak_VRAM, throughput, median_latency, p95_latency]
+  lpips_contract:
+    evaluator: official_external_LPIPS_environment
+    same_version_and_weights_for_all_models: true
+    model_runtime_dependency_change: false
+    action_if_unavailable: block_LPIPS_claim_and_record_missing_evaluator
+experiments:
+  - id: SFB_ONLY
+    role: frozen_baseline
+    config: options/train/train_EFMSRv2_SFB_AID_x4.yml
+    changed_factor: none
+    seed: 10
+  - id: MGSFB_GATE
+    role: mechanism_ablation
+    config: options/train/train_EFMSRv2_MGSFB_GateOnly_AID_x4.yml
+    changed_factor: SFB receives group Gate statistics only
+    seed: 10
+  - id: MGSFB_CONTRIBUTION
+    role: mechanism_ablation
+    config: options/train/train_EFMSRv2_MGSFB_ContributionOnly_AID_x4.yml
+    changed_factor: SFB receives normalized expert-contribution statistics only
+    seed: 10
+  - id: MGSFB_FULL
+    role: formal_candidate
+    config: options/train/train_EFMSRv2_MGSFB_AID_x4.yml
+    changed_factor: SFB receives Gate, contribution and group-residual guidance
+    seed: 10
+  - id: MGSFB_FULL_DETACH
+    role: gradient_path_ablation
+    config: options/train/train_EFMSRv2_MGSFB_Detach_AID_x4.yml
+    changed_factor: detach only the additional guidance-gradient path
+    seed: 10
+decision_rules:
+  structural_go:
+    - all focused and regression tests pass
+    - parameter increase versus SFB-only is at most 1 percent
+    - latency and peak VRAM increases are each at most 15 percent on the same protocol
+    - no invalid shape, NaN, Inf or CUDA OOM
+  proxy_status: exploratory_only
+  proxy_budget:
+    seed: 42
+    maximum_iterations: 2000
+    maximum_wall_minutes: 30
+    same_fixed_subset_for_baseline_and_candidate: true
+  confirmatory:
+    execute_during_planning: false
+    recommended_seeds: [42, 43, 44]
+    promotion_rule: full_length_matched_runs_required_before_quality_claims
+  stop:
+    - non_finite_output_or_gradient
+    - invalid_output_shape_or_range
+    - CUDA_OOM
+    - hard_budget_violation
+    - material_proxy_quality_regression

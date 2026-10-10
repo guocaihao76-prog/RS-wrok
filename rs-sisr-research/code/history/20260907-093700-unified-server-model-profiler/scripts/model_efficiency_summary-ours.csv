@@ -1,0 +1,2 @@
+﻿method,params_m,macs_g,flops_g,median_latency_ms,p95_latency_ms,peak_memory_allocated_mib,peak_memory_reserved_mib,throughput_images_per_s,gpu,checkpoint_sha256,counting_profile,status
+EBSFFormer,14.941563,65.976072972,131.952145944,30.591131013352424,30.830516014248133,298.8837890625,322.0,32.71125154142503,NVIDIA GeForce RTX 4090,1ba86d5eb2f914c14914f37e0c454e10a9c90ded20c411122257a296f5ee0a25,ebsfformer,PASS

@@ -1,0 +1,17 @@
+{
+  "image_count": 900,
+  "q_counts": {
+    "Q1": 225,
+    "Q2": 450,
+    "Q3": 225
+  },
+  "weighted_q_delta_psnr": 0.01485940402345768,
+  "overall_delta_psnr": 0.014859404023457676,
+  "selected_samples": [
+    "pond_115.png",
+    "storagetanks_109.png",
+    "church_127.png",
+    "denseresidential_120.png"
+  ],
+  "q_only_content_scan_passed": true
+}

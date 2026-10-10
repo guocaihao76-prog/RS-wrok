@@ -1,0 +1,120 @@
+{
+  "command": [
+    "C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe",
+    "scripts/profile_h_mepa.py",
+    "--mode",
+    "inference-amp",
+    "--smm-extension-dir",
+    "C:\\Users\\64867\\AppData\\Local\\Temp\\codex-mgsfb-smm-artifacts-20260801-1118",
+    "--output-json",
+    "planning-evidence/H-MEPA-EG-SFB/raw/inference-amp.json",
+    "--raw-index-json",
+    "planning-evidence/H-MEPA-EG-SFB/raw/index.json",
+    "--measurement-source-commit",
+    "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+    "--batch-size",
+    "1",
+    "--input-size",
+    "64",
+    "--warmup",
+    "20",
+    "--measured",
+    "100"
+  ],
+  "configs": {
+    "baseline": "options/train/train_EFMSRv2_MGSFB_AID_x4.yml",
+    "candidate": "options/train/train_HMEPAEGSFBSR_AID_x4.yml"
+  },
+  "created_at_utc": "2026-08-04T15:11:46.804597+00:00",
+  "environment": {
+    "cuda_available": true,
+    "cuda_device_count": 1,
+    "cuda_device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cudnn_version": 90100,
+    "dedicated_memory_mib": "8188",
+    "driver_version": "572.83",
+    "fvcore_available": false,
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "python_abi": "cpython-310",
+    "python_executable": "C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe",
+    "python_version": "3.10.16 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:19:12) [MSC v.1929 64 bit (AMD64)]",
+    "smm_artifact": {
+      "filename": "smm_cuda.cp310-win_amd64.pyd",
+      "path": "C:\\Users\\64867\\AppData\\Local\\Temp\\codex-mgsfb-smm-artifacts-20260801-1118\\smm_cuda.cp310-win_amd64.pyd",
+      "python_abi": "cpython-310",
+      "sha256": "2CC0078AB40C800AB91EBC10FB3DBCE7FBE0E673DAE37659C86614ECAD37B12F",
+      "size_bytes": 294400
+    },
+    "thop_available": true,
+    "thop_version": "0.1.1",
+    "torch_cuda_build": "12.1",
+    "torch_lib_path": "C:\\ProgramData\\anaconda3\\envs\\resshift\\lib\\site-packages\\torch\\lib",
+    "torch_version": "2.5.1+cu121"
+  },
+  "health_failures": [],
+  "measurement": {
+    "comparison": null,
+    "gate": "SHARED_FAILURE",
+    "protocol": {
+      "batch_size": 1,
+      "cuda_sync": "after warmup and before/after every measured forward",
+      "dtype": "amp-float16",
+      "input_size": 64,
+      "measurements": 100,
+      "mode": "eval/inference_mode",
+      "p95": "nearest-rank",
+      "seed": 10,
+      "warmups": 20
+    },
+    "results": [
+      {
+        "completed_measurements": 0,
+        "completed_warmups": 0,
+        "config": "options/train/train_EFMSRv2_MGSFB_AID_x4.yml",
+        "exception": "B must be float32\nException raised from check_float_cuda_3d at R:\\ops_smm\\src\\smm_cuda.cu:17 (most recent call first):\n00007FFD4F2883C900007FFD4F288320 c10.dll!c10::Error::Error [<unknown file> @ <unknown line number>]\n00007FFD4F286C5A00007FFD4F286C00 c10.dll!c10::detail::torchCheckFail [<unknown file> @ <unknown line number>]\n00007FFD51C2122F00007FFD51C1FF90 smm_cuda.cp310-win_amd64.pyd!c10::ivalue::Await::args [<unknown file> @ <unknown line number>]\n00007FFD51C20EF300007FFD51C1FF90 smm_cuda.cp310-win_amd64.pyd!c10::ivalue::Await::args [<unknown file> @ <unknown line number>]\n00007FFD51C1D41E00007FFD51C1B350 smm_cuda.cp310-win_amd64.pyd!c10::ivalue::Object::operator= [<unknown file> @ <unknown line number>]\n00007FFD51C1BB4B00007FFD51C1B350 smm_cuda.cp310-win_amd64.pyd!c10::ivalue::Object::operator= [<unknown file> @ <unknown line number>]\n00007FFD51C11346 <unknown symbol address> smm_cuda.cp310-win_amd64.pyd!<unknown symbol> [<unknown file> @ <unknown line number>]\n00007FFD51C23D6600007FFD51C22AD0 smm_cuda.cp310-win_amd64.pyd!c10::ivalue::Future::devices [<unknown file> @ <unknown line number>]\n00007FFD15E6140D00007FFD15E606B0 python310.dll!PyCFunction_GetFlags [<unknown file> @ <unknown line number>]\n00007FFD15E1C2A800007FFD15E1C170 python310.dll!PyObject_MakeTpCall [<unknown file> @ <unknown line number>]\n00007FFD15F30E0200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2D14D00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFCC58BB13100007FFCC58A7380 torch_python.dll!THPPointer<THPStorage>::THPPointer<THPStorage> [<unknown file> @ <unknown line number>]\n00007FFD15E6144800007FFD15E606B0 python310.dll!PyCFunction_GetFlags [<unknown file> @ <unknown line number>]\n00007FFD15E1C55700007FFD15E1C460 python310.dll!PyObject_Call [<unknown file> @ <unknown line number>]\n00007FFD15F310DC00007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2BF6000007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFD15E1E94100007FFD15E1E540 python310.dll!PyCell_Set [<unknown file> @ <unknown line number>]\n00007FFD15E1EAED00007FFD15E1EA30 python310.dll!PyMethod_Self [<unknown file> @ <unknown line number>]\n00007FFD15F2889100007FFD15F287C0 python310.dll!PyOS_URandomNonblock [<unknown file> @ <unknown line number>]\n00007FFD15F30E0200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2D14D00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFD15E1E94100007FFD15E1E540 python310.dll!PyCell_Set [<unknown file> @ <unknown line number>]\n00007FFD15E1EAED00007FFD15E1EA30 python310.dll!PyMethod_Self [<unknown file> @ <unknown line number>]\n00007FFD15E1C3C100007FFD15E1C300 python310.dll!PyVectorcall_Call [<unknown file> @ <unknown line number>]\n00007FFD15F3100200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2BF6000007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFD15E1E94100007FFD15E1E540 python310.dll!PyCell_Set [<unknown file> @ <unknown line number>]\n00007FFD15E1EAED00007FFD15E1EA30 python310.dll!PyMethod_Self [<unknown file> @ <unknown line number>]\n00007FFD15E1C3C100007FFD15E1C300 python310.dll!PyVectorcall_Call [<unknown file> @ <unknown line number>]\n00007FFD15F3100200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2BF6000007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFD15E1C09100007FFD15E1BFE0 python310.dll!PyObject_FastCallDictTstate [<unknown file> @ <unknown line number>]\n00007FFD15E1C8D200007FFD15E1C830 python310.dll!PyObject_Call_Prepend [<unknown file> @ <unknown line number>]\n00007FFD15E8A0F400007FFD15E86650 python310.dll!PyType_Ready [<unknown file> @ <unknown line number>]\n00007FFD15E1C2A800007FFD15E1C170 python310.dll!PyObject_MakeTpCall [<unknown file> @ <unknown line number>]\n00007FFD15F30E0200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2D1BE00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFD15E1E94100007FFD15E1E540 python310.dll!PyCell_Set [<unknown file> @ <unknown line number>]\n00007FFD15E1EAED00007FFD15E1EA30 python310.dll!PyMethod_Self [<unknown file> @ <unknown line number>]\n00007FFD15E1C3C100007FFD15E1C300 python310.dll!PyVectorcall_Call [<unknown file> @ <unknown line number>]\n00007FFD15F3100200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2BF6000007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFD15E1E94100007FFD15E1E540 python310.dll!PyCell_Set [<unknown file> @ <unknown line number>]\n00007FFD15E1EAED00007FFD15E1EA30 python310.dll!PyMethod_Self [<unknown file> @ <unknown line number>]\n00007FFD15E1C3C100007FFD15E1C300 python310.dll!PyVectorcall_Call [<unknown file> @ <unknown line number>]\n00007FFD15F3100200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2BF6000007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n",
+        "exception_type": "RuntimeError",
+        "intervals_ms": [],
+        "label": "MG-SFB",
+        "oom": false,
+        "parameters": 14785083,
+        "status": "FAIL"
+      },
+      {
+        "completed_measurements": 0,
+        "completed_warmups": 0,
+        "config": "options/train/train_HMEPAEGSFBSR_AID_x4.yml",
+        "exception": "B must be float32\nException raised from check_float_cuda_3d at R:\\ops_smm\\src\\smm_cuda.cu:17 (most recent call first):\n00007FFD4F2883C900007FFD4F288320 c10.dll!c10::Error::Error [<unknown file> @ <unknown line number>]\n00007FFD4F286C5A00007FFD4F286C00 c10.dll!c10::detail::torchCheckFail [<unknown file> @ <unknown line number>]\n00007FFD51C2122F00007FFD51C1FF90 smm_cuda.cp310-win_amd64.pyd!c10::ivalue::Await::args [<unknown file> @ <unknown line number>]\n00007FFD51C20EF300007FFD51C1FF90 smm_cuda.cp310-win_amd64.pyd!c10::ivalue::Await::args [<unknown file> @ <unknown line number>]\n00007FFD51C1D41E00007FFD51C1B350 smm_cuda.cp310-win_amd64.pyd!c10::ivalue::Object::operator= [<unknown file> @ <unknown line number>]\n00007FFD51C1BB4B00007FFD51C1B350 smm_cuda.cp310-win_amd64.pyd!c10::ivalue::Object::operator= [<unknown file> @ <unknown line number>]\n00007FFD51C11346 <unknown symbol address> smm_cuda.cp310-win_amd64.pyd!<unknown symbol> [<unknown file> @ <unknown line number>]\n00007FFD51C23D6600007FFD51C22AD0 smm_cuda.cp310-win_amd64.pyd!c10::ivalue::Future::devices [<unknown file> @ <unknown line number>]\n00007FFD15E6140D00007FFD15E606B0 python310.dll!PyCFunction_GetFlags [<unknown file> @ <unknown line number>]\n00007FFD15E1C2A800007FFD15E1C170 python310.dll!PyObject_MakeTpCall [<unknown file> @ <unknown line number>]\n00007FFD15F30E0200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2D14D00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFCC58BB13100007FFCC58A7380 torch_python.dll!THPPointer<THPStorage>::THPPointer<THPStorage> [<unknown file> @ <unknown line number>]\n00007FFD15E6144800007FFD15E606B0 python310.dll!PyCFunction_GetFlags [<unknown file> @ <unknown line number>]\n00007FFD15E1C55700007FFD15E1C460 python310.dll!PyObject_Call [<unknown file> @ <unknown line number>]\n00007FFD15F310DC00007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2BF6000007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFD15E1E94100007FFD15E1E540 python310.dll!PyCell_Set [<unknown file> @ <unknown line number>]\n00007FFD15E1EAED00007FFD15E1EA30 python310.dll!PyMethod_Self [<unknown file> @ <unknown line number>]\n00007FFD15F2889100007FFD15F287C0 python310.dll!PyOS_URandomNonblock [<unknown file> @ <unknown line number>]\n00007FFD15F30E0200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2D14D00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFD15E1E94100007FFD15E1E540 python310.dll!PyCell_Set [<unknown file> @ <unknown line number>]\n00007FFD15E1EAED00007FFD15E1EA30 python310.dll!PyMethod_Self [<unknown file> @ <unknown line number>]\n00007FFD15E1C3C100007FFD15E1C300 python310.dll!PyVectorcall_Call [<unknown file> @ <unknown line number>]\n00007FFD15F3100200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2BF6000007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFD15E1E94100007FFD15E1E540 python310.dll!PyCell_Set [<unknown file> @ <unknown line number>]\n00007FFD15E1EAED00007FFD15E1EA30 python310.dll!PyMethod_Self [<unknown file> @ <unknown line number>]\n00007FFD15E1C3C100007FFD15E1C300 python310.dll!PyVectorcall_Call [<unknown file> @ <unknown line number>]\n00007FFD15F3100200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2BF6000007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFD15E1C09100007FFD15E1BFE0 python310.dll!PyObject_FastCallDictTstate [<unknown file> @ <unknown line number>]\n00007FFD15E1C8D200007FFD15E1C830 python310.dll!PyObject_Call_Prepend [<unknown file> @ <unknown line number>]\n00007FFD15E8A0F400007FFD15E86650 python310.dll!PyType_Ready [<unknown file> @ <unknown line number>]\n00007FFD15E1C2A800007FFD15E1C170 python310.dll!PyObject_MakeTpCall [<unknown file> @ <unknown line number>]\n00007FFD15F30E0200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2D1BE00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFD15E1E94100007FFD15E1E540 python310.dll!PyCell_Set [<unknown file> @ <unknown line number>]\n00007FFD15E1EAED00007FFD15E1EA30 python310.dll!PyMethod_Self [<unknown file> @ <unknown line number>]\n00007FFD15E1C3C100007FFD15E1C300 python310.dll!PyVectorcall_Call [<unknown file> @ <unknown line number>]\n00007FFD15F3100200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2BF6000007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n00007FFD15E1E94100007FFD15E1E540 python310.dll!PyCell_Set [<unknown file> @ <unknown line number>]\n00007FFD15E1EAED00007FFD15E1EA30 python310.dll!PyMethod_Self [<unknown file> @ <unknown line number>]\n00007FFD15E1C3C100007FFD15E1C300 python310.dll!PyVectorcall_Call [<unknown file> @ <unknown line number>]\n00007FFD15F3100200007FFD15F30A20 python310.dll!PyEval_GetFuncDesc [<unknown file> @ <unknown line number>]\n00007FFD15F2BF6000007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15F2F4DF00007FFD15F2A370 python310.dll!PyEval_EvalFrameDefault [<unknown file> @ <unknown line number>]\n00007FFD15E1C65E00007FFD15E1C620 python310.dll!PyFunction_Vectorcall [<unknown file> @ <unknown line number>]\n",
+        "exception_type": "RuntimeError",
+        "intervals_ms": [],
+        "label": "H-MEPA-EG-SFB",
+        "oom": false,
+        "parameters": 14941563,
+        "status": "FAIL"
+      }
+    ]
+  },
+  "measurement_source_commit": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+  "mode": "inference-amp",
+  "process_exit_code": 0,
+  "project_root": "R:\\",
+  "schema_version": 1,
+  "script_status": "COMPLETE",
+  "source_provenance": {
+    "actual_head": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+    "checked_model_paths": [
+      "basicsr/archs/h_mepa.py",
+      "basicsr/archs/efmsr_arch.py",
+      "basicsr/archs/sfb.py",
+      "options/train/train_EFMSRv2_MGSFB_AID_x4.yml",
+      "options/train/train_HMEPAEGSFBSR_AID_x4.yml"
+    ],
+    "measurement_commit_exists": true,
+    "measurement_source_commit": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+    "model_diff_to_head": [],
+    "model_dirty_paths": [],
+    "profiler_dirty_paths": [],
+    "profiler_source_commit": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+    "profiler_source_path": "scripts/profile_h_mepa.py",
+    "status": "MATCH"
+  }
+}

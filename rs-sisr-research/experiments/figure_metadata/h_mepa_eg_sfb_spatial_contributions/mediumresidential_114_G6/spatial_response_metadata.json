@@ -1,0 +1,52 @@
+{
+  "analysis_type": "exploratory spatial intermediate-response visualization; not confirmatory evidence",
+  "seed": 10,
+  "checkpoint": "C:\\Users\\64867\\Desktop\\实验结果最新\\真实对比\\efmsr\\ours\\net_g_180000.pth",
+  "checkpoint_sha256": "1ba86d5eb2f914c14914f37e0c454e10a9c90ded20c411122257a296f5ee0a25",
+  "checkpoint_key": "params_ema",
+  "router_type": "content_progress",
+  "sample": "mediumresidential_114",
+  "lr_path": "D:\\data\\AID_dataset\\val\\LR\\mediumresidential_114.png",
+  "hr_path": "D:\\data\\AID_dataset\\val\\HR\\mediumresidential_114.png",
+  "group": 6,
+  "group_depth": 6,
+  "group_selection": {
+    "rule": "argmax over groups of 0.5*(range(pi)+range(rho))+abs(frequency_gain-spatial_gain)",
+    "source": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_exploratory\\exploratory_candidates.json",
+    "scores": [
+      0.10625857720151544,
+      0.507256677839905,
+      0.35767649905756116,
+      0.3773252866230905,
+      0.3143655564635992,
+      0.8242030330002308
+    ],
+    "chosen_group": 6,
+    "classification": "post-hoc exploratory selection; not confirmatory evidence"
+  },
+  "crop_lr_xy_side": [
+    57,
+    40,
+    48
+  ],
+  "crop_sr_xy_side": [
+    228,
+    160,
+    192
+  ],
+  "feature_map_shape": [
+    128,
+    128
+  ],
+  "display_registration": "Response maps were resized to the LR grid and then upsampled to the displayed ×4 crop with nearest-neighbor interpolation.",
+  "definitions": {
+    "expert_map": "For expert e: mean over channels of abs(out_scale * pi_e * E_e), then mean over H-MEPA blocks in the selected group.",
+    "pi": "Mean image-level H-MEPA router softmax probability across blocks in the selected group; not a pixel map.",
+    "rho": "Mean image-level energy-weighted expert contribution across blocks in the selected group; not a pixel map.",
+    "spatial_map": "Mean over channels of abs(spatial_gain * spatial_branch_output).",
+    "frequency_map": "Mean over channels of abs(frequency_gain * spectral_branch_output).",
+    "gain": "Mean channel-wise EG-SFB multiplicative gain; it is spatially constant within the displayed group and is therefore printed, not drawn as a spatial map."
+  },
+  "normalization": "The detailed gallery uses the 99th percentile within the three expert maps as one family and within the two branch maps as a second family. The compact figure normalizes the spatial and frequency maps separately to display localization; its titles retain the comparable mean gains. Raw arrays are stored in the NPZ file.",
+  "raw_arrays": "C:\\Users\\64867\\Documents\\rs_work\\figures\\h_mepa_eg_sfb_spatial_contributions\\mediumresidential_114_G6\\spatial_response_raw_arrays.npz"
+}

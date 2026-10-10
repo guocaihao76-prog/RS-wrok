@@ -1,0 +1,52 @@
+[
+  {
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/ours-paper-staging-20260808",
+    "git_pointer": "gitdir: C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main/.git/worktrees/EFMSR-paper-staging-20260808",
+    "target_exists": false
+  },
+  {
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260728-142736-sfb-group-tail-aid-x4",
+    "git_pointer": "gitdir: C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main/.git/worktrees/20260728-142736-sfb-group-tail-aid-x4",
+    "target_exists": false
+  },
+  {
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260728-142736-sfb-group-tail-aid-x4-worktrees/20260729-164052-sfb-df-cgaf-aid-x4",
+    "git_pointer": "gitdir: C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main/.git/worktrees/20260729-164052-sfb-df-cgaf-aid-x4",
+    "target_exists": false
+  },
+  {
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260728-142736-sfb-group-tail-aid-x4-worktrees/20260801-100722-mepa-guided-sfb-aid-x4",
+    "git_pointer": "gitdir: C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main/.git/worktrees/20260801-100722-mepa-guided-sfb-aid-x4",
+    "target_exists": false
+  },
+  {
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260729-030016-sfb-spatial-moe-last3-aid-x4",
+    "git_pointer": "gitdir: C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main/.git/worktrees/20260729-030016-sfb-spatial-moe-last3-aid-x4",
+    "target_exists": false
+  },
+  {
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-paper-staging-20260808-worktrees/20260807-165101-paper-writing-evidence-hmepa-eg-sfb",
+    "git_pointer": "gitdir: C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main/.git/worktrees/20260807-165101-paper-writing-evidence-hmepa-eg-sfb",
+    "target_exists": false
+  },
+  {
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-paper-staging-20260808-worktrees/20260812-141951-sr-effective-receptive-field-analysis",
+    "git_pointer": "gitdir: C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main/.git/worktrees/20260812-141951-sr-effective-receptive-field-analysis",
+    "target_exists": false
+  },
+  {
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-paper-staging-20260808-worktrees/20260904-062118-remove-unused-content-progress-router",
+    "git_pointer": "gitdir: C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main/.git/worktrees/20260904-062118-remove-unused-content-progress-router",
+    "target_exists": false
+  },
+  {
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-paper-staging-20260808-worktrees/20260904-062118-remove-unused-content-progress-router-worktrees/20260907-093700-unified-server-model-profiler",
+    "git_pointer": "gitdir: C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main/.git/worktrees/20260907-093700-unified-server-model-profiler",
+    "target_exists": false
+  },
+  {
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-paper-staging-20260808-worktrees/20260904-062118-remove-unused-content-progress-router-worktrees/20260907-152249-add-mambair-mambairv2-mair-profiler",
+    "git_pointer": "gitdir: C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main/.git/worktrees/20260907-152249-add-mambair-mambairv2-mair-profiler",
+    "target_exists": false
+  }
+]

@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-08-13T15:29:37.190809+00:00",
+  "project_root": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260804-191306-simplified-h-mepa-base-staging-worktrees\\20260804-111337-simplified-h-mepa-eg-sfb",
+  "git_commit": "c6804d3c3e3c98b9c181322f1ba3cf2852f1d8da",
+  "command": [
+    "C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe",
+    "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260804-191306-simplified-h-mepa-base-staging-worktrees\\20260804-111337-simplified-h-mepa-eg-sfb\\scripts\\model_complexity.py",
+    "--name",
+    "SwinIR-customop-smoke",
+    "--factory",
+    "sr_comparison_factories:build_swinir_classical_x4",
+    "--python-path",
+    "C:\\Users\\64867\\Documents\\rs_work\\scripts",
+    "--python-path",
+    "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\SwinIR\\SwinIR-main\\SwinIR-main",
+    "--thop-custom-ops-factory",
+    "sr_comparison_factories:swinir_thop_custom_ops",
+    "--scale",
+    "4",
+    "--input-height",
+    "64",
+    "--input-width",
+    "64",
+    "--warmups",
+    "1",
+    "--measurements",
+    "1",
+    "--device",
+    "cuda",
+    "--output-json",
+    "C:\\Users\\64867\\Documents\\rs_work\\sr-smoke-SwinIR-customop-256.json"
+  ],
+  "environment": {
+    "python": "3.10.16 | packaged by Anaconda, Inc. | (main, Dec 11 2024, 16:19:12) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "torch": "2.5.1+cu121",
+    "cuda_build": "12.1",
+    "fvcore": "0.1.5.post20221221",
+    "thop": "2.1.6",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false
+  },
+  "result": {
+    "name": "SwinIR-customop-smoke",
+    "source": {
+      "loader": "python-factory",
+      "factory": "sr_comparison_factories:build_swinir_classical_x4"
+    },
+    "checkpoint": null,
+    "protocol": {
+      "batch_size": 1,
+      "input_shape": [
+        1,
+        3,
+        64,
+        64
+      ],
+      "scale": 4,
+      "expected_output_resolution": [
+        256,
+        256
+      ],
+      "actual_output_shape": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "output_resolution_matches": true,
+      "dtype": "torch.float32",
+      "device": "cuda",
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "mode": "eval + inference_mode",
+      "seed": 10,
+      "smm_extension_directory": null,
+      "additional_python_paths": [
+        "C:\\Users\\64867\\Documents\\rs_work\\scripts",
+        "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\SwinIR\\SwinIR-main\\SwinIR-main"
+      ]
+    },
+    "parameters": {
+      "library": "fvcore",
+      "total": 11900199,
+      "trainable": 11900199,
+      "frozen": 0,
+      "million": 11.900199,
+      "table": "| name                          | #elements or shape   |\n|:------------------------------|:---------------------|\n| model                         | 11.9M                |\n| conv_first                    | 5.0K                 |\n| conv_first.weight             | (180, 3, 3, 3)       |\n| conv_first.bias               | (180,)               |\n| patch_embed                   | 0.4K                 |\n| patch_embed.norm              | 0.4K                 |\n| patch_embed.norm.weight       | (180,)               |\n| patch_embed.norm.bias         | (180,)               |\n| layers                        | 11.2M                |\n| layers.0                      | 1.9M                 |\n| layers.0.residual_group       | 1.6M                 |\n| layers.0.conv                 | 0.3M                 |\n| layers.1                      | 1.9M                 |\n| layers.1.residual_group       | 1.6M                 |\n| layers.1.conv                 | 0.3M                 |\n| layers.2                      | 1.9M                 |\n| layers.2.residual_group       | 1.6M                 |\n| layers.2.conv                 | 0.3M                 |\n| layers.3                      | 1.9M                 |\n| layers.3.residual_group       | 1.6M                 |\n| layers.3.conv                 | 0.3M                 |\n| layers.4                      | 1.9M                 |\n| layers.4.residual_group       | 1.6M                 |\n| layers.4.conv                 | 0.3M                 |\n| layers.5                      | 1.9M                 |\n| layers.5.residual_group       | 1.6M                 |\n| layers.5.conv                 | 0.3M                 |\n| norm                          | 0.4K                 |\n| norm.weight                   | (180,)               |\n| norm.bias                     | (180,)               |\n| conv_after_body               | 0.3M                 |\n| conv_after_body.weight        | (180, 180, 3, 3)     |\n| conv_after_body.bias          | (180,)               |\n| conv_before_upsample          | 0.1M                 |\n| conv_before_upsample.0        | 0.1M                 |\n| conv_before_upsample.0.weight | (64, 180, 3, 3)      |\n| conv_before_upsample.0.bias   | (64,)                |\n| upsample                      | 0.3M                 |\n| upsample.0                    | 0.1M                 |\n| upsample.0.weight             | (256, 64, 3, 3)      |\n| upsample.0.bias               | (256,)               |\n| upsample.2                    | 0.1M                 |\n| upsample.2.weight             | (256, 64, 3, 3)      |\n| upsample.2.bias               | (256,)               |\n| conv_last                     | 1.7K                 |\n| conv_last.weight              | (3, 64, 3, 3)        |\n| conv_last.bias                | (3,)                 |"
+    },
+    "operations": {
+      "library": "ultralytics-thop",
+      "native_macs": 53943681024.0,
+      "native_gmacs": 53.943681024,
+      "native_flops_1mac_eq_2flops": 107887362048.0,
+      "native_gflops_1mac_eq_2flops": 107.887362048,
+      "thop_parameter_check": 11900199,
+      "missing_module_types": [
+        "<class 'models.network_swinir.BasicLayer'>",
+        "<class 'models.network_swinir.Mlp'>",
+        "<class 'models.network_swinir.PatchEmbed'>",
+        "<class 'models.network_swinir.PatchUnEmbed'>",
+        "<class 'models.network_swinir.RSTB'>",
+        "<class 'models.network_swinir.SwinIR'>",
+        "<class 'models.network_swinir.SwinTransformerBlock'>",
+        "<class 'timm.layers.drop.DropPath'>",
+        "<class 'torch.nn.modules.activation.GELU'>"
+      ],
+      "custom_ops_factory": "sr_comparison_factories:swinir_thop_custom_ops",
+      "custom_op_module_types": [
+        "models.network_swinir.WindowAttention"
+      ],
+      "efmsr_adjustments_enabled": false,
+      "pfa_smm_macs_added": 0.0,
+      "fft_flops_estimate_added": 0.0,
+      "adjusted_macs_equivalent": 53943681024.0,
+      "adjusted_gmacs_equivalent": 53.943681024,
+      "adjusted_flops": 107887362048.0,
+      "adjusted_gflops": 107.887362048,
+      "adjustment_events": {},
+      "fft_formula": "2.5*N*log2(N) real FLOPs per real forward/inverse FFT",
+      "flop_convention": "1 MAC = 2 FLOPs; elementwise operations are not comprehensively counted",
+      "raw_diagnostics": "[INFO] Register count_convNd() for <class 'torch.nn.modules.conv.Conv2d'>.\n[INFO] Register count_normalization() for <class 'torch.nn.modules.normalization.LayerNorm'>.\n\u001b[91m[WARN] Cannot find rule for <class 'models.network_swinir.PatchEmbed'>. Treat it as zero Macs.\n\u001b[00m\u001b[91m[WARN] Cannot find rule for <class 'models.network_swinir.PatchUnEmbed'>. Treat it as zero Macs.\n\u001b[00m[INFO] Register zero_ops() for <class 'torch.nn.modules.dropout.Dropout'>.\n[INFO] Register count_linear() for <class 'torch.nn.modules.linear.Linear'>.\n[INFO] Register count_softmax() for <class 'torch.nn.modules.activation.Softmax'>.\n[INFO] Customize rule _count_swinir_window_attention() <class 'models.network_swinir.WindowAttention'>.\n[INFO] Register zero_ops() for <class 'torch.nn.modules.linear.Identity'>.\n\u001b[91m[WARN] Cannot find rule for <class 'torch.nn.modules.activation.GELU'>. Treat it as zero Macs.\n\u001b[00m\u001b[91m[WARN] Cannot find rule for <class 'models.network_swinir.Mlp'>. Treat it as zero Macs.\n\u001b[00m\u001b[91m[WARN] Cannot find rule for <class 'models.network_swinir.SwinTransformerBlock'>. Treat it as zero Macs.\n\u001b[00m\u001b[91m[WARN] Cannot find rule for <class 'timm.layers.drop.DropPath'>. Treat it as zero Macs.\n\u001b[00m[INFO] Register zero_ops() for <class 'torch.nn.modules.container.ModuleList'>.\n\u001b[91m[WARN] Cannot find rule for <class 'models.network_swinir.BasicLayer'>. Treat it as zero Macs.\n\u001b[00m\u001b[91m[WARN] Cannot find rule for <class 'models.network_swinir.RSTB'>. Treat it as zero Macs.\n\u001b[00m[INFO] Register zero_ops() for <class 'torch.nn.modules.activation.LeakyReLU'>.\n[INFO] Register zero_ops() for <class 'torch.nn.modules.container.Sequential'>.\n[INFO] Register zero_ops() for <class 'torch.nn.modules.pixelshuffle.PixelShuffle'>.\n[INFO] Register zero_ops() for <class 'models.network_swinir.Upsample'>.\n\u001b[91m[WARN] Cannot find rule for <class 'models.network_swinir.SwinIR'>. Treat it as zero Macs.\n\u001b[00m"
+    },
+    "efficiency": {
+      "mode": "eval + inference_mode + FP32",
+      "warmups": 1,
+      "measurements": 1,
+      "cuda_synchronization": "after warmup and before/after every measured forward",
+      "latency_ms_mean": 38.203800009796396,
+      "latency_ms_median": 38.203800009796396,
+      "latency_ms_p95_nearest_rank": 38.203800009796396,
+      "throughput_images_per_second": 26.175406628230053,
+      "throughput_formula": "batch_size * measurements / sum(raw_intervals_seconds)",
+      "peak_memory_allocated_bytes": 120869376,
+      "peak_memory_allocated_mib": 115.27001953125,
+      "peak_memory_reserved_bytes": 146800640,
+      "peak_memory_reserved_mib": 140.0,
+      "raw_intervals_ms": [
+        38.203800009796396
+      ],
+      "finite_output": true
+    }
+  }
+}

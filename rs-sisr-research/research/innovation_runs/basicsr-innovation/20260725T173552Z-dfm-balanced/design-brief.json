@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260725T173552Z-dfm-balanced",
+  "created_at": "2026-07-25T17:41:56Z",
+  "source_fingerprints": {
+    "repository": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89",
+    "baseline_config": "sha256:aa2e0f05d961c3cf8df09042a5d97adf22fbb42e82fce52a3b1aac4a8349f9d1",
+    "paper": "sha256:fe70ee5742db6192a208d1b655704c46be215085f0a5db96be3d586dcbbf1ddb"
+  },
+  "input_artifacts": [
+    "C:/Users/64867/Documents/GitHub/RS-wrok/小论文-720版.docx",
+    "C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/mambair,mambairv2/options/train_MambaIR_SR_x4.yml",
+    "C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/mambair,mambairv2/options/test_MambaIR_SR_x4.yml",
+    "C:/Users/64867/Documents/GitHub/RS-wrok/mambair_6_my/basicsr/archs/mambair_arch.py",
+    "C:/Users/64867/Documents/GitHub/RS-wrok/mambair_6_my/options/train_MambaIR_SR_x4_rdfm.yml"
+  ],
+  "output_artifacts": [
+    "design-brief.json",
+    "baseline-architecture.md",
+    "paper-code-map.json",
+    "bottleneck-report.md"
+  ],
+  "status": "approved",
+  "warnings": [
+    "正式结构比较固定 L1-only；DG-BRH-WLoss 只允许作为独立附加实验。",
+    "Linux RTX 4090 服务器默认禁止访问，任何远程连接必须取得用户针对具体操作的再次批准。",
+    "50k proxy 是用户批准的扩展预算，但 orchestrate 设计阶段不执行训练；是否执行由后续 plan 阶段的受控验证条款决定。",
+    "Rep-Mamba 缺少已验证论文 URL/DOI 和 LICENSE，标记为 [unverified]，不参与创新性证明。"
+    ,
+    "2026-07-25T17:48:00Z：用户明确批准 S1 + S2 双路线，设计状态由 draft 更新为 approved。"
+  ],
+  "goal": "为 AID/DIOR/DOTA ×4 遥感图像超分辨率设计两个可落地版本：一个在固定或更低预算下重构 MambaIR 的状态更新频率调制，一个采用无 Mamba 专用算子的可部署轻量 CNN 主干；在 L1-only 公平协议下提高 PSNR/SSIM，同时降低参数、FLOPs、显存和延迟，并形成适合 IEEE 三区或四区期刊的清晰方法主线。",
+  "scale": 4,
+  "baseline": {
+    "repository": "C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/mambair,mambairv2",
+    "target_repository": "C:/Users/64867/Documents/GitHub/RS-wrok/mambair_6_my",
+    "config": "C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/mambair,mambairv2/options/train_MambaIR_SR_x4.yml",
+    "test_config": "C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/mambair,mambairv2/options/test_MambaIR_SR_x4.yml",
+    "architecture_entry": "ARCH_REGISTRY['MambaIR']",
+    "model_entry": "MODEL_REGISTRY['MambaIRModel']",
+    "checkpoint": "C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/mambair,mambairv2/experiments/MambaIR_SR_x4_AID/net_g_295000.pth",
+    "dataset": {
+      "train": "AID 3000 paired HR/LR images",
+      "validation": "AID 900 paired HR/LR images",
+      "cross_dataset_tests": [
+        "DIOR 900 paired HR/LR images",
+        "DOTA 900 paired HR/LR images"
+      ],
+      "hr_crop": 192,
+      "lr_crop": 48
+    },
+    "evaluation_protocol": {
+      "psnr": "BasicSR/BT.601 Y channel, crop_border=4",
+      "ssim": "BasicSR/BT.601 Y channel, crop_border=4",
+      "lpips": "RGB, crop_border=4",
+      "profile_input": "N=1,C=3,H=120,W=120 LR",
+      "dtype": "float32",
+      "timing": "same GPU, direct net_g forward, fixed warm-up and repeats, CUDA synchronize, report throughput/median/p95",
+      "checkpoint_selection": "validation PSNR under the same evaluation code"
+    },
+    "reported_reference": {
+      "mambair_aid_psnr_db": 31.1923,
+      "mambair_params_m": 20.57,
+      "mambair_latency_ms_rtx4090": 106.71,
+      "dfm_mamba_aid_psnr_db": 31.2071,
+      "evidence_class": "paper_claim_not_locally_reproduced"
+    }
+  },
+  "metric_priority": [
+    "PSNR",
+    "Params",
+    "latency",
+    "SSIM",
+    "LPIPS",
+    "FLOPs",
+    "VRAM"
+  ],
+  "constraints": {
+    "allowed_edit_surface": [
+      "C:/Users/64867/Documents/GitHub/RS-wrok/mambair_6_my/basicsr/archs",
+      "C:/Users/64867/Documents/GitHub/RS-wrok/mambair_6_my/basicsr/models",
+      "C:/Users/64867/Documents/GitHub/RS-wrok/mambair_6_my/options",
+      "C:/Users/64867/Documents/GitHub/RS-wrok/mambair_6_my/tests",
+      "new planning-only prototype files isolated outside the target repository until design approval"
+    ],
+    "loss_policy": "正式结构比较只使用 L1Loss；DG-BRH-WLoss 只作为独立附加实验，不能与结构变量同时改变。",
+    "planning_compute_budget": {
+      "seed": 42,
+      "proxy_iterations_per_candidate": 50000,
+      "baseline_and_candidate_equal_budget": true,
+      "fixed_proxy_subset": true,
+      "execution_permission": "设计阶段不执行；后续 plan 阶段仅在新版 plan-basicsr-innovation 的受控验证范围内执行。",
+      "local_device": "NVIDIA GeForce RTX 4060 Laptop GPU, 8GB",
+      "remote_device": "Linux + NVIDIA RTX 4090",
+      "remote_access": "default_denied_case_specific_user_approval_required"
+    },
+    "confirmatory_schedule": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "execution": "只计划，不在规划阶段运行",
+      "full_training_device": "Linux + NVIDIA RTX 4090"
+    },
+    "hard_limits": {
+      "mambair_track": {
+        "params_m_max": 20.57,
+        "latency_relative_to_matched_mambair_max": 1.0,
+        "aid_psnr_delta_db_goal": 0.03
+      },
+      "non_mamba_track": {
+        "params_m_max": 5.0,
+        "latency_relative_to_matched_mambair_max": 0.4,
+        "aid_psnr_db_goal": 31.15
+      },
+      "all_tracks": {
+        "scale": 4,
+        "loss": "L1Loss",
+        "invalid_if": [
+          "NaN or Inf",
+          "invalid output shape",
+          "non-finite gradients",
+          "CUDA OOM",
+          "LPIPS protocol mismatch",
+          "changed dataset split or crop without declaring it as the experimental factor"
+        ]
+      }
+    },
+    "publication_target": "IEEE Q3 or Q4 journal; no requirement to target Q1/Q2 or top conference.",
+    "deployment_requirement": "非 Mamba 版本不得依赖 mamba_ssm、custom selective-scan CUDA extension 或 quadratic global attention。"
+  },
+  "strategy_options": [
+    {
+      "id": "S1",
+      "title": "Budget-Neutral Routed Frequency MambaIR",
+      "architecture": "保留 MambaIR 的空间状态传播，但把六组密集 DFM 改为固定预算的状态更新频率路由：只让被选择的组/通道进入压缩子带交互，并用削减的 VSSBlock 或共享频率参数抵消全部新增成本。",
+      "core_difference": "创新点从附加频率模块转为计算预算在状态传播与频率修正之间的动态分配。",
+      "advantages": [
+        "可从 net_g_295000.pth 初始化",
+        "最容易复用当前论文、消融和可视化",
+        "能直接回答参数与延迟过大的问题"
+      ],
+      "risks": [
+        "仍依赖 mamba_ssm 和 Linux/CUDA 扩展",
+        "路由若过早关闭频率分支可能损失 PSNR",
+        "与频率 Mamba 文献的差异必须通过状态更新对象和固定预算证明"
+      ],
+      "verified_context": [
+        "https://arxiv.org/abs/2402.15648",
+        "https://doi.org/10.1109/TMM.2024.3521798"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Deployable Partial-Large-Kernel Detail SR",
+      "architecture": "构建纯 CNN ×4 主干：浅层卷积、低分辨率 partial large-kernel residual blocks、少量状态更新式细节残差调制和单一 PixelShuffle 重建头。频率机制只处理块内新增残差，不处理完整特征。",
+      "core_difference": "用可部署的大核局部/中程混合替代选择性扫描，并把现有细节残差思想改造为主干内生的数据流。",
+      "advantages": [
+        "Windows/RTX 4060 可直接开发与测试",
+        "无需专用扫描算子，ONNX/TensorRT 路径更清晰",
+        "有机会把参数控制在 5M 以下并显著降低延迟"
+      ],
+      "risks": [
+        "50k 代理训练从头开始，早期结果方差高",
+        "需要重写论文方法章节",
+        "必须避免直接复制 PLKSR，并通过遥感细节残差机制形成实质差异"
+      ],
+      "verified_context": [
+        "https://arxiv.org/abs/2404.11848",
+        "https://github.com/dslisleedh/PLKSR"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "SAFMN-Style Multi-Scale Modulation Baseline",
+      "architecture": "以轻量 spatially-adaptive feature modulation 与 convolutional channel mixer 为骨架，在少数深层块加入状态更新残差的小波约束。",
+      "core_difference": "用显式多尺度空间调制替代 Mamba 的长程状态传播。",
+      "advantages": [
+        "公开 BasicSR 代码成熟",
+        "参数和部署成本较低",
+        "本地环境更容易运行"
+      ],
+      "risks": [
+        "空间调制加频率分支容易再次表现为模块叠加",
+        "与现有 SAFMN 及当前三粒度门控的概念重合较高",
+        "论文创新性弱于 S2"
+      ],
+      "verified_context": [
+        "https://arxiv.org/abs/2302.13800",
+        "https://github.com/sunny2109/SAFMN"
+      ]
+    }
+  ],
+  "recommended_design": {
+    "primary_package": [
+      "S1",
+      "S2"
+    ],
+    "reason": "S1 最大限度继承现有研究并解决预算问题；S2 提供真正易部署的替代主干和更强的结构创新。两条路线共享 L1-only、AID ×4、状态更新细节残差和统一 profiling 协议，50k proxy 后按硬门槛选择论文主模型。",
+    "fallback": "S3 只在 S2 的纯 CNN 主干无法在 50k proxy 内稳定收敛时作为工程保底，不作为首选创新路线。"
+  },
+  "success_criteria": {
+    "design_stage": [
+      "用户批准 S1+S2 双路线或明确选择其他策略",
+      "协议不一致被纳入后续修复计划",
+      "服务器访问约束被保留"
+    ],
+    "screening_stage": [
+      "生成五个方向共 12 个候选",
+      "每个候选有可证伪实验和成本估计",
+      "最多三个 final_score >= 65 的 survivor"
+    ],
+    "planning_stage": [
+      "每个 survivor 给出精确文件、符号、张量合同、失败测试、通过命令、停止标准和回滚方法",
+      "代理结果明确标为 exploratory",
+      "正式 seeds 42/43/44 只进入计划"
+    ]
+  },
+  "approved_strategy": {
+    "approved_at": "2026-07-25T17:48:00Z",
+    "strategy_ids": [
+      "S1",
+      "S2"
+    ],
+    "selection_rule": "两条路线均进入 12 候选筛选；50k proxy 后按各自硬门槛和统一综合评分选择论文主模型。S3 仅作为 S2 训练不稳定时的保底，不自动进入 survivor。",
+    "user_approval": "explicit"
+  }
+}

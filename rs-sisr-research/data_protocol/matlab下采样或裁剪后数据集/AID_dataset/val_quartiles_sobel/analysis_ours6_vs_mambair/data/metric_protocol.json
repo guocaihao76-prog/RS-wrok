@@ -1,0 +1,20 @@
+{
+  "color_space": "BasicSR/BT.601 limited-range Y",
+  "input_range": "RGB and Y normalized to [0,1]",
+  "crop_border": 4,
+  "psnr_peak": 1.0,
+  "ssim_window": "11x11 Gaussian, sigma=1.5, valid region",
+  "sobel": "normalized 3x3 kernels divided by 8, reflect padding",
+  "haar": "orthonormal 2x2; a,b,c,d divided by 2 before LL/LH/HL/HH combinations",
+  "gain_sort": "ascending (delta_psnr, filename), 225/450/225",
+  "gain_status_threshold_db": 0.02,
+  "bootstrap_iterations": 10000,
+  "random_seed": 20260714,
+  "mapping_sha256": "cc3ad5a9b643ce322615de13b4f97e4400d8b77ff90e6fdf31226e94c5719c32",
+  "source_directories": {
+    "HR": "D:\\data\\AID_dataset\\val\\HR",
+    "LQ": "D:\\data\\AID_dataset\\val\\LQ",
+    "MambaIR": "C:\\Users\\64867\\Desktop\\实验结果最新\\真实对比\\mambair\\test\\AID",
+    "Ours6": "C:\\Users\\64867\\Desktop\\实验结果最新\\真实对比\\ours6_all_dwt_fullfuture\\test\\AID"
+  }
+}

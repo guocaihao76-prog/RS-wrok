@@ -1,0 +1,236 @@
+schema_version: "1.0"
+run_id: "20260725T173552Z-dfm-balanced"
+status: planning
+evidence_policy:
+  structural: may_execute_locally
+  proxy: exploratory_only
+  confirmatory: planned_not_executed
+  paper_rule: only_confirmatory_generated_json_may_enter_results
+
+fixed_protocol:
+  task: paired_RSISR_x4
+  train_dataset: "AID 3000 pairs"
+  validation_dataset: "AID 900 pairs"
+  cross_dataset_tests:
+    - "DIOR 900 pairs"
+    - "DOTA 900 pairs"
+  train_crop:
+    hr: [192, 192]
+    lr: [48, 48]
+  augmentation:
+    horizontal_flip: true
+    rotation: true
+  loss:
+    type: L1Loss
+    loss_weight: 1.0
+    reduction: mean
+  metrics:
+    psnr:
+      color_space: BT.601_Y
+      crop_border: 4
+    ssim:
+      color_space: BT.601_Y
+      crop_border: 4
+    lpips:
+      color_space: RGB
+      crop_border: 4
+  profile:
+    input_shape: [1, 3, 120, 120]
+    dtype: float32
+    forward: direct_net_g
+    warmup: 30
+    repeat: 200
+    synchronize_each_sample: true
+    outputs:
+      - Params
+      - FLOPs
+      - peak_VRAM
+      - throughput
+      - median_latency
+      - p95_latency
+
+planning_evidence:
+  - id: PE-C02-STRUCT
+    survivor: C02
+    executed: true
+    evidence_class: exploratory_planning_only
+    changed_factor: "use_detail_state false -> true"
+    fixed_controls: "64ch,16blocks,state16,partial0.25,kernel17,bicubic residual"
+    seed: 42
+    hardware: "RTX 4060 Laptop 8GB"
+    input_shape: [1, 3, 120, 120]
+    results:
+      matched_baseline:
+        params_m: 1.588592
+        median_ms: 10.531616
+        p95_ms: 12.725056
+      candidate:
+        params_m: 1.608816
+        median_ms: 12.234160
+        p95_ms: 14.812128
+      delta:
+        params: 20224
+        params_pct: 1.273077
+        median_latency_pct: 16.166031
+    interpretation: "仅证明结构可运行和局部开销；不得跨硬件对比 MambaIR，不支持质量结论。"
+
+structural_experiments:
+  - id: S-C02-REGISTRY
+    survivor: C02
+    hypothesis: "无 mamba_ssm 时纯 CNN 架构仍能通过 BasicSR registry 构建。"
+    changed_factor: optional_mamba_import
+    fixed_controls: "其余 import error 必须抛出"
+    command: "conda run -n basicsr-lab python -m pytest tests/test_optional_arch_import.py -q"
+    go: "DetailStatePLKSR registry exists and skipped modules are explicitly recorded"
+    stop: "any non-mamba import error is swallowed"
+    artifacts:
+      - "pytest stdout"
+  - id: S-C02-CONTRACT
+    survivor: C02
+    hypothesis: "detail state 保持 x4 shape、dtype/device 和 finite gradient。"
+    changed_factor: "use_detail_state false -> true"
+    fixed_controls: "64ch,16blocks,state16,partial0.25,kernel17"
+    command: "conda run -n basicsr-lab python -m pytest tests/test_detail_state_plksr.py -q"
+    go: "all tests pass and Params <=5M"
+    stop: "invalid shape, NaN/Inf, non-finite gradient or Params >5M"
+    artifacts:
+      - "pytest stdout"
+      - "ONNX operator list"
+  - id: S-C01-MIGRATION
+    survivor: C01
+    hypothesis: "295k checkpoint 可在显式 key 审计下迁移到 fixed-depth routed model。"
+    changed_factor: "target depths [6,6,6,6,5,5] and new route/adapter keys"
+    fixed_controls: "all shared baseline weights"
+    command: "python -m pytest tests/test_routed_frequency_mambair.py -q"
+    required_hardware: "Linux environment with mamba_ssm"
+    access_gate: "fresh explicit user approval before server access"
+    go: "only declared dropped and missing key prefixes occur"
+    stop: "any undeclared missing/unexpected key"
+    artifacts:
+      - "checkpoint-migration.json"
+      - "pytest stdout"
+
+proxy_experiments:
+  subset:
+    train_pairs: 600
+    validation_pairs: 180
+    selection: "sort by sha256('42:'+relative_filename), then take prefix"
+    manifest_seed: 42
+  common:
+    seed: 42
+    iterations: 50000
+    validation_frequency: 5000
+    checkpoint_selection: best_AID_PSNR
+    evidence_class: exploratory
+    access_gate: "fresh explicit user approval before server access"
+  experiments:
+    - id: P-C02-B
+      survivor: C02
+      role: matched_baseline
+      config: "options/train_PLKMatched_x4_AID_proxy.yml"
+      changed_factor: "use_detail_state=false"
+      initialization: from_scratch
+      expected_artifacts:
+        - resolved_config
+        - subset_manifest
+        - train_log
+        - best_checkpoint
+        - metric_json
+        - profile_json
+    - id: P-C02-C
+      survivor: C02
+      role: candidate
+      config: "options/train_DetailStatePLKSR_x4_AID_proxy.yml"
+      changed_factor: "use_detail_state=true"
+      controls_from: P-C02-B
+      initialization: from_scratch
+      go:
+        aid_psnr_delta_db_min: 0.02
+        params_m_max: 5.0
+        state_saturation_pct_max: 90
+      stop:
+        - "NaN or Inf"
+        - "invalid output shape or range"
+        - "non-finite gradients"
+        - "CUDA OOM"
+        - "AID PSNR delta <0.02 dB at 50k"
+    - id: P-C01-B
+      survivor: C01
+      role: matched_baseline
+      config: "options/train_DepthMatchedMambaIR_x4_AID_proxy.yml"
+      changed_factor: "route_topk=0"
+      initialization: "audited migration from net_g_295000.pth"
+      expected_artifacts:
+        - checkpoint_migration_json
+        - resolved_config
+        - subset_manifest
+        - train_log
+        - best_checkpoint
+        - metric_json
+        - profile_json
+    - id: P-C01-C
+      survivor: C01
+      role: candidate
+      config: "options/train_RoutedFrequencyMambaIR_x4_AID_proxy.yml"
+      changed_factor: "route_topk=2, shared_adapter enabled"
+      controls_from: P-C01-B
+      initialization: "same audited net_g_295000.pth migration"
+      go:
+        aid_psnr_delta_db_min: 0.03
+        params_m_max: 20.57
+        median_latency_relative_max: 1.0
+      stop:
+        - "NaN or Inf"
+        - "invalid output shape or range"
+        - "non-finite gradients"
+        - "CUDA OOM"
+        - "Params >20.57M"
+        - "RTX4090 median latency >1.0x matched baseline"
+        - "AID PSNR delta <0.03 dB at 50k"
+
+confirmatory_experiments:
+  execution: planned_not_executed
+  seeds: [42, 43, 44]
+  required_hardware: "same Linux RTX 4090"
+  access_gate: "fresh explicit user approval before every remote execution session"
+  experiments:
+    - id: F-C02-B
+      survivor: C02
+      role: matched_baseline
+      config: "options/train_PLKMatched_x4_AID_full.yml"
+      initialization: from_scratch
+      iterations: 295000
+    - id: F-C02-C
+      survivor: C02
+      role: candidate
+      config: "options/train_DetailStatePLKSR_x4_AID_full.yml"
+      controls_from: F-C02-B
+      initialization: from_scratch
+      iterations: 295000
+    - id: F-C01-B
+      survivor: C01
+      role: matched_baseline
+      config: "options/train_DepthMatchedMambaIR_x4_AID_full.yml"
+      initialization: "audited net_g_295000.pth"
+      fine_tune_iterations: 50000
+    - id: F-C01-C
+      survivor: C01
+      role: candidate
+      config: "options/train_RoutedFrequencyMambaIR_x4_AID_full.yml"
+      controls_from: F-C01-B
+      initialization: "same audited net_g_295000.pth"
+      fine_tune_iterations: 50000
+  outputs_per_seed:
+    - resolved_config_hash
+    - source_commit
+    - environment_lock
+    - dataset_manifest_hash
+    - actual_iteration_count
+    - AID_PSNR_SSIM_LPIPS
+    - DIOR_PSNR_SSIM_LPIPS
+    - DOTA_PSNR_SSIM_LPIPS
+    - params_flops_vram_throughput_median_p95
+  aggregation:
+    report: [per_seed, mean, sample_std]
+    checkpoint_selection: best_AID_validation_PSNR
+    no_post_selection_structure_changes: true

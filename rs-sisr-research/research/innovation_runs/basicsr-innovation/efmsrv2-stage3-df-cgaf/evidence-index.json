@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260729T132608Z-6ce3343f",
+  "created_at": "2026-07-29T13:52:00Z",
+  "source_fingerprints": {
+    "repository": "git:50b404347934f2ee1d9c852debf59f95066941d4:worktree:cbbdd270a15fe296",
+    "baseline_config": "sha256:8321ab047ce6403984c5eaac7b582d18c47f015f52c560b14f36c2bb2b8cbe47",
+    "paper": "sha256:6ded849b6a056507726a4e3715a986cfefcc24ca8ca9cbec1a2083f5c32a4629"
+  },
+  "input_artifacts": ["candidate-ledger.json"],
+  "output_artifacts": ["evidence-index.json"],
+  "status": "verified",
+  "warnings": ["The two GitHub reference repositories expose no root license file; no source code will be copied."],
+  "evidence": [
+    {
+      "id": "E01",
+      "type": "local_idea_brief",
+      "url": null,
+      "path": "C:/Users/64867/Documents/Codex/2026-07-29/ban/outputs/swinir-directional-frequency-rfa-idea-brief.md",
+      "fingerprint": "sha256:6ded849b6a056507726a4e3715a986cfefcc24ca8ca9cbec1a2083f5c32a4629",
+      "accessed": "2026-07-29",
+      "claim_supported": "Residual-increment rather than full-output aggregation and directional-frequency depth routing are suitable hypotheses for cross-stage SR fusion."
+    },
+    {
+      "id": "E02",
+      "type": "official_code_repository",
+      "url": "https://github.com/pcestola/DWTSRNet",
+      "commit": "9ee2df5827fb3ed9a55ff412bf46068705a3deca",
+      "accessed": "2026-07-29",
+      "claim_supported": "A PyTorch SR model can expose Haar DWT low/high directional subbands; the repository uses pytorch_wavelets DWTForward/DWTInverse, which informs subband ordering but is not copied.",
+      "license_status": "No root LICENSE/COPYING file found; algorithmic reference only."
+    },
+    {
+      "id": "E03",
+      "type": "official_code_repository",
+      "url": "https://github.com/SamJ404/SymSwin_master",
+      "commit": "d81164c602aff9029e8bed2974c24d201b6de467",
+      "accessed": "2026-07-29",
+      "claim_supported": "The code applies sym19 stationary wavelet subbands through an auxiliary loss, showing a loss-level alternative that would confound the frozen L1-only architecture experiment.",
+      "license_status": "No root LICENSE/COPYING file found; algorithmic reference only."
+    },
+    {
+      "id": "E04",
+      "type": "local_source_code",
+      "url": null,
+      "path": "basicsr/archs/efmsr_arch.py",
+      "fingerprint": "git:50b404347934f2ee1d9c852debf59f95066941d4:worktree:cbbdd270a15fe296",
+      "accessed": "2026-07-29",
+      "claim_supported": "EFMSRv2 has six sequential residual AllMEPAGroup blocks; Group 1-3 use global gates and Group 4-6 use Spatial-MoE, creating an exact 3+3 insertion boundary."
+    }
+  ]
+}

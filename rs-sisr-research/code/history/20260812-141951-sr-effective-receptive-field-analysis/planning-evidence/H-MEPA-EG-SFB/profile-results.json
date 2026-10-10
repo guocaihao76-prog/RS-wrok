@@ -1,0 +1,383 @@
+{
+  "artifact_type": "H-MEPA-EG-SFB raw structural-cost evidence",
+  "evidence_classification": "HISTORICAL_CURATED_SUMMARY_NON_RAW",
+  "raw_intervals_preserved": false,
+  "superseded_for_direct_measurements_by": "planning-evidence/H-MEPA-EG-SFB/raw/index.json",
+  "configs": {
+    "baseline": "options/train/train_EFMSRv2_MGSFB_AID_x4.yml",
+    "candidate": "options/train/train_HMEPAEGSFBSR_AID_x4.yml"
+  },
+  "environment": {
+    "cuda_available": true,
+    "cudnn_version": 90100,
+    "dedicated_gpu_memory_mib": 8188,
+    "driver_version": "572.83",
+    "fvcore_available": false,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "python_abi": "cpython-310",
+    "python_executable": "C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe",
+    "python_version": "3.10.16",
+    "thop": {
+      "available": true,
+      "module_path": "C:\\ProgramData\\anaconda3\\envs\\resshift\\lib\\site-packages\\thop\\__init__.py",
+      "version": "0.1.1"
+    },
+    "torch_cuda_build": "12.1",
+    "torch_version": "2.5.1+cu121"
+  },
+  "gates": {
+    "amp": "SHARED_FAILURE",
+    "exact_whole_model_mac_flop": "UNAVAILABLE",
+    "formal_batch6_training_throughput": "INCOMPLETE",
+    "fp32_inference": "PASS",
+    "overall_structural_cost": "NOT_PASSED",
+    "parameter_and_graph": "PASS",
+    "training_batch1_proxy": "MEASURED_NOT_FORMAL"
+  },
+  "measurement_source_commit": "82240b979374b0ae61ff8ff35a3ae8eda615750c",
+  "measurements": {
+    "inference_amp": {
+      "comparison": null,
+      "gate": "SHARED_FAILURE",
+      "protocol": {
+        "batch_size": 1,
+        "dtype": "autocast float16 with float32 master weights",
+        "input_shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "measurements_planned": 100,
+        "mode": "eval and inference_mode",
+        "warmups_planned": 20
+      },
+      "results": [
+        {
+          "completed_measurements": 0,
+          "completed_warmups": 0,
+          "exception": "RuntimeError: B must be float32",
+          "label": "MG-SFB",
+          "status": "FAIL"
+        },
+        {
+          "completed_measurements": 0,
+          "completed_warmups": 0,
+          "exception": "RuntimeError: B must be float32",
+          "label": "H-MEPA-EG-SFB",
+          "status": "FAIL"
+        }
+      ]
+    },
+    "inference_fp32": {
+      "comparison": {
+        "median_ms": {
+          "absolute_delta": 36.28484999353532,
+          "percent_delta": 21.743111427846486
+        },
+        "p95_nearest_rank_ms": {
+          "absolute_delta": 38.260100001934916,
+          "percent_delta": 18.3344187337916
+        },
+        "peak_allocated_bytes": {
+          "absolute_delta": 2302976,
+          "percent_delta": 0.745617961137679
+        },
+        "throughput_images_s": {
+          "absolute_delta": -0.9823009754337839,
+          "percent_delta": -16.861151941589235
+        }
+      },
+      "gate": "PASS",
+      "protocol": {
+        "batch_size": 1,
+        "cuda_sync": "after warmup and before and after every measured forward",
+        "dtype": "float32",
+        "input_shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "measurements": 100,
+        "mode": "eval and inference_mode",
+        "p95": "nearest-rank",
+        "warmups": 20
+      },
+      "results": [
+        {
+          "finite_output": true,
+          "label": "MG-SFB",
+          "median_ms": 166.8797500024084,
+          "oom": false,
+          "p95_nearest_rank_ms": 208.67909998924006,
+          "parameters": 14785083,
+          "peak_allocated_bytes": 308868096,
+          "status": "PASS",
+          "throughput_images_s": 5.825823637890769
+        },
+        {
+          "finite_output": true,
+          "label": "H-MEPA-EG-SFB",
+          "median_ms": 203.16459999594372,
+          "oom": false,
+          "p95_nearest_rank_ms": 246.93919999117497,
+          "parameters": 14941563,
+          "peak_allocated_bytes": 311171072,
+          "status": "PASS",
+          "throughput_images_s": 4.843522662456985
+        }
+      ]
+    },
+    "mac_diagnostics": {
+      "comparison": null,
+      "gate": "UNAVAILABLE",
+      "protocol": {
+        "batch_size": 1,
+        "input_shape": [
+          1,
+          3,
+          64,
+          64
+        ],
+        "thop_report_missing": true,
+        "torch_profiler_with_flops": true
+      },
+      "results": [
+        {
+          "exact_parameters": 14785083,
+          "label": "MG-SFB",
+          "status": "UNAVAILABLE",
+          "thop": {
+            "parameter_shortfall": 178410,
+            "partial_macs": 60806590212,
+            "partial_parameters": 14606673,
+            "status": "REJECTED_PARTIAL",
+            "valid_as_whole_model_macs": false
+          },
+          "torch_profiler": {
+            "recognized_flops": 127941848298,
+            "status": "REJECTED_PARTIAL",
+            "valid_as_whole_model_flops": false,
+            "zero_flop_events": {
+              "SMM_AmV": 22,
+              "SMM_QmK": 20,
+              "aten::fft_irfft2": 6,
+              "aten::fft_rfft2": 6
+            }
+          }
+        },
+        {
+          "exact_parameters": 14941563,
+          "label": "H-MEPA-EG-SFB",
+          "status": "UNAVAILABLE",
+          "thop": {
+            "parameter_shortfall": 178410,
+            "partial_macs": 60790045452,
+            "partial_parameters": 14763153,
+            "status": "REJECTED_PARTIAL",
+            "valid_as_whole_model_macs": false
+          },
+          "torch_profiler": {
+            "recognized_flops": 127916795088,
+            "status": "REJECTED_PARTIAL",
+            "valid_as_whole_model_flops": false,
+            "zero_flop_events": {
+              "SMM_AmV": 22,
+              "SMM_QmK": 20,
+              "aten::fft_irfft2": 6,
+              "aten::fft_rfft2": 6
+            }
+          }
+        }
+      ],
+      "rule": "Partial THOP and torch.profiler totals must not be reported as exact whole-model MAC or FLOP."
+    },
+    "training_fp32_batch1_proxy": {
+      "comparison": {
+        "median_ms": {
+          "absolute_delta": 62.13884999306174,
+          "percent_delta": 10.242597796544262
+        },
+        "p95_nearest_rank_ms": {
+          "absolute_delta": 31.896399988909252,
+          "percent_delta": 4.5000653201616725
+        },
+        "peak_allocated_bytes": {
+          "absolute_delta": 99470848,
+          "percent_delta": 3.990803930925124
+        },
+        "throughput_images_s": {
+          "absolute_delta": -0.15389762975795374,
+          "percent_delta": -9.434389090276374
+        }
+      },
+      "gate": "MEASURED_NOT_FORMAL",
+      "protocol": {
+        "batch_size": 1,
+        "cuda_sync": "after every warmup and before and after every measured step",
+        "gt_shape": [
+          1,
+          3,
+          192,
+          192
+        ],
+        "lr_shape": [
+          1,
+          3,
+          48,
+          48
+        ],
+        "measurements": 20,
+        "optimizer": {
+          "betas": [
+            0.9,
+            0.99
+          ],
+          "lr": 0.0002,
+          "type": "Adam",
+          "weight_decay": 0
+        },
+        "pixel_loss": {
+          "loss_weight": 1.0,
+          "reduction": "mean",
+          "type": "L1Loss"
+        },
+        "step": "zero_grad, forward, L1, backward, optimizer step",
+        "warmups": 5
+      },
+      "results": [
+        {
+          "finite_gradients": true,
+          "finite_loss": true,
+          "finite_output": true,
+          "label": "MG-SFB",
+          "median_ms": 606.6707999998471,
+          "oom": false,
+          "p95_nearest_rank_ms": 708.7986000115052,
+          "peak_allocated_bytes": 2492501504,
+          "status": "PASS",
+          "throughput_images_s": 1.6312410722658195
+        },
+        {
+          "finite_gradients": true,
+          "finite_loss": true,
+          "finite_output": true,
+          "label": "H-MEPA-EG-SFB",
+          "median_ms": 668.8096499929088,
+          "oom": false,
+          "p95_nearest_rank_ms": 740.6950000004144,
+          "peak_allocated_bytes": 2591972352,
+          "status": "PASS",
+          "throughput_images_s": 1.4773434425078658
+        }
+      ]
+    },
+    "training_fp32_formal_batch6": {
+      "comparison": null,
+      "evidence_classification": "HISTORICAL_NON_RAW_INCOMPLETE",
+      "gate": "INCOMPLETE",
+      "raw_intervals_available": false,
+      "protocol": {
+        "batch_size": 6,
+        "candidate_time_budget_seconds": 1800,
+        "cuda_sync": "after every warmup and before and after every measured step",
+        "gt_shape": [
+          6,
+          3,
+          192,
+          192
+        ],
+        "lr_shape": [
+          6,
+          3,
+          48,
+          48
+        ],
+        "measurements": 20,
+        "optimizer": {
+          "betas": [
+            0.9,
+            0.99
+          ],
+          "lr": 0.0002,
+          "type": "Adam",
+          "weight_decay": 0
+        },
+        "pixel_loss": {
+          "loss_weight": 1.0,
+          "reduction": "mean",
+          "type": "L1Loss"
+        },
+        "step": "zero_grad, forward, L1, backward, optimizer step",
+        "warmups": 5
+      },
+      "results": [
+        {
+          "completed_measurements": 20,
+          "completed_warmups": 5,
+          "finite_gradients": true,
+          "finite_loss": true,
+          "finite_output": true,
+          "label": "MG-SFB",
+          "median_ms": 68624.50194999838,
+          "oom": false,
+          "p95_nearest_rank_ms": 72472.41409998969,
+          "peak_allocated_bytes": 13680199680,
+          "status": "PASS",
+          "throughput_images_s": 0.09504708009433417
+        },
+        {
+          "completed_measurements": null,
+          "completed_warmups": null,
+          "gpu_activity_observed_percent": 100,
+          "label": "H-MEPA-EG-SFB",
+          "oom": false,
+          "status": "TIME_BUDGET_EXCEEDED",
+          "time_budget_seconds": 1800
+        }
+      ]
+    }
+  },
+  "profiler": {
+    "path": "scripts/profile_h_mepa.py",
+    "reproduction_commands": {
+      "amp": "C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe scripts/profile_h_mepa.py --mode inference-amp --smm-extension-dir C:\\Users\\64867\\AppData\\Local\\Temp\\codex-mgsfb-smm-artifacts-20260801-1118 --output-json work\\profile-amp.json --measurement-source-commit 82240b979374b0ae61ff8ff35a3ae8eda615750c --batch-size 1 --input-size 64 --warmup 20 --measured 100",
+      "batch1_training_proxy": "C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe scripts/profile_h_mepa.py --mode training-fp32 --smm-extension-dir C:\\Users\\64867\\AppData\\Local\\Temp\\codex-mgsfb-smm-artifacts-20260801-1118 --output-json work\\profile-train-b1.json --measurement-source-commit 82240b979374b0ae61ff8ff35a3ae8eda615750c --batch-size 1 --gt-size 192 --warmup 5 --measured 20 --time-budget-seconds 1800",
+      "formal_batch6_training": "C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe scripts/profile_h_mepa.py --mode training-fp32 --smm-extension-dir C:\\Users\\64867\\AppData\\Local\\Temp\\codex-mgsfb-smm-artifacts-20260801-1118 --output-json work\\profile-train-b6.json --measurement-source-commit 82240b979374b0ae61ff8ff35a3ae8eda615750c --batch-size 6 --gt-size 192 --warmup 5 --measured 20 --time-budget-seconds 1800",
+      "inference_fp32": "C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe scripts/profile_h_mepa.py --mode inference-fp32 --smm-extension-dir C:\\Users\\64867\\AppData\\Local\\Temp\\codex-mgsfb-smm-artifacts-20260801-1118 --output-json work\\profile-inference.json --measurement-source-commit 82240b979374b0ae61ff8ff35a3ae8eda615750c --batch-size 1 --input-size 64 --warmup 20 --measured 100",
+      "mac_diagnostics": "C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe scripts/profile_h_mepa.py --mode mac-diagnostics --smm-extension-dir C:\\Users\\64867\\AppData\\Local\\Temp\\codex-mgsfb-smm-artifacts-20260801-1118 --output-json work\\profile-mac.json --measurement-source-commit 82240b979374b0ae61ff8ff35a3ae8eda615750c --batch-size 1 --input-size 64"
+    },
+    "short_validation": {
+      "help_exit_code": 0,
+      "invalid_smm_path_error_json_exit_code": 1,
+      "inference_amp_1_plus_1_exit_code": 0,
+      "inference_fp32_1_plus_1_exit_code": 0,
+      "mac_diagnostics_exit_code": 0,
+      "py_compile_exit_code": 0,
+      "training_fp32_batch1_1_plus_1_exit_code": 0,
+      "training_timeout_0_01_seconds_exit_code": 0
+    }
+  },
+  "recorded_at": "2026-08-04T22:44:44+08:00",
+  "schema_version": 1,
+  "seed": 10,
+  "smm_cuda": {
+    "artifact_path": "C:\\Users\\64867\\AppData\\Local\\Temp\\codex-mgsfb-smm-artifacts-20260801-1118\\smm_cuda.cp310-win_amd64.pyd",
+    "filename": "smm_cuda.cp310-win_amd64.pyd",
+    "last_write_time": "2026-08-01T19:10:02+08:00",
+    "ops_smm_changed_since_isolation_baseline": false,
+    "ops_smm_independence_command": "git diff --name-status 83464be21d731610e444a94fbf9c09ae2fcfd8fa..82240b979374b0ae61ff8ff35a3ae8eda615750c -- ops_smm",
+    "python_abi": "cpython-310",
+    "rebuild_command": "$env:TORCH_CUDA_ARCH_LIST='8.9'; & 'C:\\ProgramData\\anaconda3\\envs\\resshift\\python.exe' -m pip install -v --no-build-isolation --no-deps --force-reinstall .\\ops_smm",
+    "sha256": "2CC0078AB40C800AB91EBC10FB3DBCE7FBE0E673DAE37659C86614ECAD37B12F",
+    "size_bytes": 294400,
+    "source_files": [
+      "ops_smm/setup.py",
+      "ops_smm/src/smm_cuda.cu",
+      "ops_smm/src/smm_cuda.h"
+    ],
+    "torch_cuda_build": "12.1",
+    "torch_version": "2.5.1+cu121"
+  }
+}

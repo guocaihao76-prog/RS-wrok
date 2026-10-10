@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" width="180mm" height="108mm" viewBox="0 0 1800 1080" role="img" aria-labelledby="title desc">
+  <title id="title">GEBD-EBGC-EB-SFCB expert-behavior guidance chain</title>
+  <desc id="desc">RDEM behavior vectors are aggregated into a group descriptor. A controller combines this descriptor with residual amplitude to generate grouped spatial and spectral gains for the two EB-SFCB restoration branches.</desc>
+  <metadata><dc:source>Verified against docs/paper-preparation/EBSFFormer-Figure-3-Spec-v2-Generalized.md; basicsr/archs/h_mepa.py; basicsr/archs/sfb.py; basicsr/archs/efmsr_arch.py; commit 490147d31bf6cfc3906247bc73d3816da6d22fb6; guidance_mode=full; detach_guidance=false.</dc:source></metadata>
+  <defs>
+    <marker id="arrow-dark" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#263238"/></marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#65727A"/></marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#D97706"/></marker>
+    <style>
+      .label { font-family:Arial, Helvetica, sans-serif; fill:#1F2933; font-size:29px; }
+      .small { font-family:Arial, Helvetica, sans-serif; fill:#334155; font-size:27px; }
+      .tiny { font-family:Arial, Helvetica, sans-serif; fill:#475569; font-size:27px; }
+      .band { font-family:Arial, Helvetica, sans-serif; fill:#111827; font-size:30px; font-weight:700; }
+      .title { font-family:Arial, Helvetica, sans-serif; fill:#1F2933; font-size:29px; font-weight:700; text-anchor:middle; dominant-baseline:middle; }
+      .sub { font-family:Arial, Helvetica, sans-serif; fill:#334155; font-size:27px; text-anchor:middle; dominant-baseline:middle; }
+      .center { text-anchor:middle; dominant-baseline:middle; }
+      .feature { stroke:#263238; stroke-width:4; fill:none; marker-end:url(#arrow-dark); }
+      .derived { stroke:#65727A; stroke-width:3; fill:none; marker-end:url(#arrow-gray); }
+      .behavior { stroke:#D97706; stroke-width:4; stroke-dasharray:14 10; fill:none; marker-end:url(#arrow-orange); }
+      .node { fill:#FFFFFF; stroke:#263238; stroke-width:3.5; }
+    </style>
+  </defs>
+  <rect width="1800" height="1080" fill="#FFFFFF"/>
+
+  <!-- Upper: behavior aggregation -->
+  <rect x="35" y="35" width="1730" height="246" rx="18" fill="#FFF9F1" stroke="#E8B46A" stroke-width="3"/>
+  <text x="62" y="79" class="band">Expert-behavior aggregation</text>
+  <rect x="95" y="120" width="215" height="65" rx="10" fill="#FFF0D9" stroke="#A85208" stroke-width="3"/>
+  <text x="202" y="153" class="sub">t<tspan baseline-shift="sub" font-size="18">g,1</tspan> = [π, ρ]</text>
+  <rect x="344" y="120" width="215" height="65" rx="10" fill="#FFF0D9" stroke="#A85208" stroke-width="3"/>
+  <text x="451" y="153" class="sub">t<tspan baseline-shift="sub" font-size="18">g,2</tspan> = [π, ρ]</text>
+  <text x="603" y="153" class="label center">···</text>
+  <rect x="653" y="120" width="228" height="65" rx="10" fill="#FFF0D9" stroke="#A85208" stroke-width="3"/>
+  <text x="767" y="153" class="sub">t<tspan baseline-shift="sub" font-size="18">g,Dg</tspan> = [π, ρ]</text>
+  <path d="M202 185 V220 H1015 V168" class="behavior"/>
+  <path d="M451 185 V220" class="behavior"/>
+  <path d="M767 185 V220" class="behavior"/>
+  <path d="M1015 168 H1045" class="behavior"/>
+  <path d="M1070 108 H1235 L1260 133 V202 L1235 227 H1070 L1045 202 V133 Z" fill="#FFF0D9" stroke="#A85208" stroke-width="3.5"/>
+  <text x="1152" y="143" class="title">Stack: T<tspan baseline-shift="sub" font-size="20">g</tspan></text>
+  <text x="1152" y="183" class="sub">∈ R<tspan baseline-shift="super" font-size="18">B×Dg×2E</tspan></text>
+  <path d="M1260 168 H1294" class="behavior"/>
+  <rect x="1294" y="116" width="208" height="104" rx="12" fill="#FFF9F1" stroke="#D97706" stroke-width="3"/>
+  <text x="1398" y="142" class="sub">Mean over D<tspan baseline-shift="sub" font-size="18">g</tspan></text>
+  <text x="1398" y="174" class="sub">Population</text>
+  <text x="1398" y="204" class="sub">Std over D<tspan baseline-shift="sub" font-size="18">g</tspan></text>
+  <path d="M1502 168 H1536" class="behavior"/>
+  <path d="M1561 108 H1690 L1715 133 V202 L1690 227 H1561 L1536 202 V133 Z" fill="#FFF0D9" stroke="#A85208" stroke-width="3.5"/>
+  <text x="1626" y="141" class="title">GEBD</text>
+  <text x="1626" y="174" class="sub">b<tspan baseline-shift="sub" font-size="18">g</tspan> = [μ<tspan baseline-shift="sub" font-size="18">g</tspan>, σ<tspan baseline-shift="sub" font-size="18">g</tspan>]</text>
+  <text x="1626" y="203" class="sub">∈ R⁴ᴱ</text>
+
+  <!-- Middle: controller -->
+  <rect x="35" y="310" width="1730" height="319" rx="18" fill="#F7F9FC" stroke="#AAB8C5" stroke-width="3"/>
+  <text x="62" y="354" class="band">Residual descriptor and expert-behavior guidance controller (EBGC)</text>
+  <rect x="90" y="405" width="184" height="64" rx="10" fill="#FFFFFF" stroke="#263238" stroke-width="3"/>
+  <text x="182" y="438" class="sub">F<tspan baseline-shift="sub" font-size="18">g−1</tspan></text>
+  <rect x="90" y="531" width="184" height="64" rx="10" fill="#FFFFFF" stroke="#263238" stroke-width="3"/>
+  <text x="182" y="564" class="sub">F<tspan baseline-shift="sub" font-size="18">g</tspan><tspan baseline-shift="super" font-size="18">pre</tspan></text>
+  <path d="M274 437 H322 V485 H360" class="derived"/>
+  <path d="M274 563 H322 V485" class="derived"/>
+  <rect x="360" y="449" width="255" height="72" rx="10" fill="#FFFFFF" stroke="#65727A" stroke-width="3"/>
+  <text x="487" y="485" class="sub">Δ<tspan baseline-shift="sub" font-size="18">g</tspan> = F<tspan baseline-shift="sub" font-size="18">g</tspan><tspan baseline-shift="super" font-size="18">pre</tspan> − F<tspan baseline-shift="sub" font-size="18">g−1</tspan></text>
+  <path d="M615 485 H665" class="derived"/>
+  <rect x="665" y="449" width="280" height="72" rx="10" fill="#FFFFFF" stroke="#65727A" stroke-width="3"/>
+  <text x="805" y="485" class="sub">mean<tspan baseline-shift="sub" font-size="18">H,W</tspan>(|Δ<tspan baseline-shift="sub" font-size="18">g</tspan>|) ∈ R<tspan baseline-shift="super" font-size="18">C</tspan></text>
+  <path d="M945 485 H990" class="derived"/>
+  <rect x="990" y="449" width="194" height="72" rx="10" fill="#FFFFFF" stroke="#65727A" stroke-width="3"/>
+  <text x="1087" y="485" class="sub">Linear C→Cₕ</text>
+  <path d="M1184 485 H1230" class="derived"/>
+  <circle cx="1261" cy="485" r="29" class="node"/><text x="1261" y="487" class="title">+</text>
+  <path d="M1290 485 H1330" class="feature"/>
+  <path d="M1350 405 H1534 L1559 430 V578 L1534 603 H1350 L1325 578 V430 Z" fill="#FFF7E8" stroke="#A85208" stroke-width="3.5"/>
+  <text x="1442" y="431" class="title">EBGC</text>
+  <text x="1442" y="463" class="sub">GELU</text>
+  <text x="1442" y="493" class="sub">Linear Cₕ→2K</text>
+  <text x="1442" y="523" class="sub">1 + tanh(·)</text>
+  <text x="1442" y="559" class="tiny center">zero-init output</text>
+  <text x="1442" y="585" class="tiny center">initial gains = 1</text>
+  <path d="M1559 469 H1600" class="behavior"/>
+  <rect x="1600" y="432" width="125" height="70" rx="10" fill="#FFF0D9" stroke="#A85208" stroke-width="3"/><text x="1662" y="467" class="title">γ<tspan baseline-shift="sub" font-size="19">s</tspan> ∈ R<tspan baseline-shift="super" font-size="18">K</tspan></text>
+  <path d="M1559 539 H1600" class="behavior"/>
+  <rect x="1600" y="506" width="125" height="70" rx="10" fill="#FFF0D9" stroke="#A85208" stroke-width="3"/><text x="1662" y="541" class="title">γ<tspan baseline-shift="sub" font-size="19">f</tspan> ∈ R<tspan baseline-shift="super" font-size="18">K</tspan></text>
+  <path d="M1626 227 V380 H1261 V456" class="behavior"/>
+  <text x="1350" y="368" class="small" fill="#B45309">Linear 4E→Cₕ</text>
+
+  <!-- Lower: feature restoration -->
+  <rect x="35" y="660" width="1730" height="380" rx="18" fill="#F3FAF8" stroke="#2A9D8F" stroke-width="3"/>
+  <text x="62" y="704" class="band">EB-SFCB feature path</text>
+  <rect x="85" y="806" width="175" height="64" rx="10" fill="#FFFFFF" stroke="#263238" stroke-width="3"/>
+  <text x="172" y="838" class="sub">F<tspan baseline-shift="sub" font-size="18">g</tspan><tspan baseline-shift="super" font-size="18">pre</tspan></text>
+  <path d="M260 838 H320 V768 H370" class="feature"/>
+  <path d="M260 838 H320 V918 H370" class="feature"/>
+
+  <!-- spatial and spectral branches -->
+  <rect x="370" y="726" width="565" height="84" rx="12" fill="#DDF3EF" stroke="#2A9D8F" stroke-width="3"/>
+  <text x="405" y="758" class="label" font-weight="700">Spatial residual branch</text>
+  <text x="655" y="789" class="sub">3×3 → LReLU → 3×3 + skip</text>
+  <path d="M935 768 H1000" class="feature"/>
+  <circle cx="1033" cy="768" r="28" class="node"/><text x="1033" y="770" class="title">×</text>
+  <path d="M1061 768 H1120 V846 H1190" class="feature"/>
+
+  <rect x="370" y="854" width="565" height="128" rx="12" fill="#CBE8E4" stroke="#237C73" stroke-width="3"/>
+  <text x="405" y="883" class="label" font-weight="700">Spectral transform</text>
+  <text x="655" y="913" class="sub">1×1 C→C/2 → LReLU → rFFT2</text>
+  <text x="655" y="943" class="sub">Re/Im 1×1 Mix + LReLU</text>
+  <text x="655" y="973" class="sub">→ irFFT2 → residual → 1×1 ↑</text>
+  <path d="M935 918 H1000" class="feature"/>
+  <circle cx="1033" cy="918" r="28" class="node"/><text x="1033" y="920" class="title">×</text>
+  <path d="M1061 918 H1120 V846 H1190" class="feature"/>
+
+  <!-- gain routes: each ending at matching multiplier -->
+  <path d="M1725 467 H1740 V740 H1033" class="behavior"/>
+  <path d="M1725 541 H1740 V946 H1033" class="behavior"/>
+  <text x="1510" y="726" class="tiny center" fill="#B45309">each γ: K groups × C/K channels</text>
+
+  <!-- fusion and group residual -->
+  <rect x="1190" y="790" width="216" height="112" rx="11" fill="#2A9D8F" stroke="#176D65" stroke-width="3"/>
+  <text x="1298" y="819" class="title" style="fill:#FFFFFF">Concat</text>
+  <text x="1298" y="851" class="sub" style="fill:#FFFFFF">→ 1×1 Conv</text>
+  <text x="1298" y="881" class="sub" style="fill:#FFFFFF">→ PatchEmbed</text>
+  <path d="M1406 846 H1470" class="feature"/>
+  <circle cx="1503" cy="846" r="30" class="node"/><text x="1503" y="848" class="title">+</text>
+  <path d="M1533 846 H1602" class="feature"/>
+  <rect x="1602" y="812" width="104" height="68" rx="10" fill="#FFFFFF" stroke="#263238" stroke-width="3"/><text x="1654" y="846" class="title">F<tspan baseline-shift="sub" font-size="20">g</tspan></text>
+  <rect x="85" y="971" width="175" height="52" rx="10" fill="#FFFFFF" stroke="#263238" stroke-width="3"/>
+  <text x="172" y="997" class="sub">F<tspan baseline-shift="sub" font-size="18">g−1</tspan></text>
+  <path d="M260 997 H1503 V876" class="feature"/>
+  <text x="807" y="1021" class="tiny center">group skip</text>
+  <text x="1710" y="1019" class="tiny" text-anchor="end">solid: feature flow · dashed: behavior guidance</text>
+</svg>

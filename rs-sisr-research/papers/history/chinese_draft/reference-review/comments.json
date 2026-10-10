@@ -1,0 +1,535 @@
+{
+  "file": "C:\\Users\\64867\\Desktop\\小论文-郭才豪-720版-批注.docx",
+  "comment_count": 23,
+  "comments": [
+    {
+      "id": "0",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【文字与摘要证据】“增加优先”明显为误写，建议改为“仅增加有限的参数量与推理开销”。摘要还应给出最关键的量化增益，并明确实验仅针对×4 bicubic合成退化，避免范围表述过宽。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "遥感图像超分辨率需要从低分辨率观测中同时恢复大范围地物结构与局部细节。MambaIR利用状态空间传播建立长程空间依赖，但其原始结构缺少对状态更新中低频趋势与高频子带的显式区分，建筑边缘、道路细线、小目标轮廓和密集纹理等局部结构仍可能出现模糊或不连续。为此，本文提出细节感知频率调制网络DFM-Mamba。该方法在空间状态传播支路的基础上，将其输出与组输入之间的差分定义为状态更新细节残差，并将该残差作"
+            },
+            {
+              "where": "end",
+              "text": "遥感图像超分辨率需要从低分辨率观测中同时恢复大范围地物结构与局部细节。MambaIR利用状态空间传播建立长程空间依赖，但其原始结构缺少对状态更新中低频趋势与高频子带的显式区分，建筑边缘、道路细线、小目标轮廓和密集纹理等局部结构仍可能出现模糊或不连续。为此，本文提出细节感知频率调制网络DFM-Mamba。该方法在空间状态传播支路的基础上，将其输出与组输入之间的差分定义为状态更新细节残差，并将该残差作"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "author": "Guangqi Xie",
+      "date": "2026-06-24T18:20:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "主要贡献感觉还是要再凝练一下",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "本文的主要贡献可概括为以下三点："
+            },
+            {
+              "where": "end",
+              "text": "本文的主要贡献可概括为以下三点："
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "author": "Guangqi Xie",
+      "date": "2026-07-09T10:09:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "VDSR",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "2.1 遥感图像超分辨率方法"
+            },
+            {
+              "where": "end",
+              "text": "2.1 遥感图像超分辨率方法"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【关键创新性风险】FMSR与本文同属“遥感超分辨率+Mamba+空间频率协同”，且使用AID、DOTA、DIOR，是必须正面对比的最近工作。这里应明确DFM与FMSR在调制对象、频率变换、写回路径和复杂度上的本质区别，并在实验中加入直接基线。还应补充FMambaIR（TGRS 2025）及最新DFSMamba（Remote Sensing 2026）的差异讨论。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "在图像恢复领域，MambaIR 将状态空间模型与局部卷积增强和通道注意力结合，覆盖超分辨率、去噪和压缩伪影去除等任务 [33]。MambaIRv2 通过注意力状态空间交互增强跨区域信息检索 [34]，MaIR 则强调局部性与连续性保持 [35]。对于遥感图像超分辨率，FMSR 进一步通过频率辅助 Mamba 探索空间—频率联合建模 [36]。这些工作表明，状态空间模型具有较好的效率优势和全局建模潜"
+            },
+            {
+              "where": "end",
+              "text": "在图像恢复领域，MambaIR 将状态空间模型与局部卷积增强和通道注意力结合，覆盖超分辨率、去噪和压缩伪影去除等任务 [33]。MambaIRv2 通过注意力状态空间交互增强跨区域信息检索 [34]，MaIR 则强调局部性与连续性保持 [35]。对于遥感图像超分辨率，FMSR 进一步通过频率辅助 Mamba 探索空间—频率联合建模 [36]。这些工作表明，状态空间模型具有较好的效率优势和全局建模潜"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【论断需收敛】“尚未同时解决三个问题”过于绝对，FMSR等已有工作已经以此为目标。建议改成可验证的具体局限，例如现有方法多对完整特征进行频率建模，尚未充分研究“状态更新残差”这一调制对象。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "现有方法多对完整特征进行频率建模，尚未充分研究“状态更新残差”这一调制对象。CNN 擅长局部纹理建模，但长程依赖表达不足；Transformer 增强了全局建模能力，却在高分辨率遥感场景中开销较高；Mamba 以线性复杂度处理长程依赖，但纯空间状态传播缺少显式频率感知。已有频域增强方法又多直接处理完整特征流，可能扰动原本稳定的低频主体结构。"
+            },
+            {
+              "where": "end",
+              "text": "现有方法多对完整特征进行频率建模，尚未充分研究“状态更新残差”这一调制对象。CNN 擅长局部纹理建模，但长程依赖表达不足；Transformer 增强了全局建模能力，却在高分辨率遥感场景中开销较高；Mamba 以线性复杂度处理长程依赖，但纯空间状态传播缺少显式频率感知。已有频域增强方法又多直接处理完整特征流，可能扰动原本稳定的低频主体结构。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "author": "Guangqi Xie",
+      "date": "2026-07-09T10:14:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "现在方法存在什么问题，你是怎么做的。。。。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "针对全特征频域融合可能扰动低频结构的问题，在本研究中，我们在不无差别改变完整特征的前提下，把方向性频率先验嵌入状态空间残差组，并用可解释的控制层级决定写回强度。具体来说，模型不接收主干完整的表示，而接收细节残差增量，使模型在保持空间主干低频结构稳定性的同时，更有针对性地补偿高频细节。"
+            },
+            {
+              "where": "end",
+              "text": "针对全特征频域融合可能扰动低频结构的问题，在本研究中，我们在不无差别改变完整特征的前提下，把方向性频率先验嵌入状态空间残差组，并用可解释的控制层级决定写回强度。具体来说，模型不接收主干完整的表示，而接收细节残差增量，使模型在保持空间主干低频结构稳定性的同时，更有针对性地补偿高频细节。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【机理一致性】这里已承认候选更新包含原始状态更新及低频影响，因此前文“保护低频、只补偿高频”的表述不能直接成立。建议增加“仅写回高频修正量”与“写回完整候选更新”的消融，并报告LL能量或低频误差变化，证明低频结构确实未被明显扰动。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "因此， 不是纯高频残差，而是由原始状态更新 与学习型高频修正共同构成的频率重建候选更新。保持 不变能够保留 的局部平均趋势，而可学习子带细化仅作用于 、 和 。"
+            },
+            {
+              "where": "end",
+              "text": "因此， 不是纯高频残差，而是由原始状态更新 与学习型高频修正共同构成的频率重建候选更新。保持 不变能够保留 的局部平均趋势，而可学习子带细化仅作用于 、 和 。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【数据协议与可复现性】需要写清LR生成的bicubic实现、抗混叠设置、生成顺序和随机种子。AID测试图像不宜“随机裁剪”而不固定，应给出固定图像清单与裁剪坐标。还需明确模型是否仅在AID训练后直接测试DIOR/DOTA；若是，应明确称为跨数据集泛化实验。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "本文在 AID [54]、DIOR [55] 和 DOTA [56] 三个遥感影像数据集上开展 ×4 合成退化超分辨率实验。具体而言，对于 AID 数据集，本文从30个场景类别中随机选择每类 100 张图像用于训练，共计 3000 张训练图像；同时，为每个类别保留 30 张图像用于测试，共计 900 张测试图像，图像大小固定裁剪为512×512， AID的训练与测试部分不重合。跨数据集泛化实验，在"
+            },
+            {
+              "where": "end",
+              "text": "本文在 AID [54]、DIOR [55] 和 DOTA [56] 三个遥感影像数据集上开展 ×4 合成退化超分辨率实验。具体而言，对于 AID 数据集，本文从30个场景类别中随机选择每类 100 张图像用于训练，共计 3000 张训练图像；同时，为每个类别保留 30 张图像用于测试，共计 900 张测试图像，图像大小固定裁剪为512×512， AID的训练与测试部分不重合。跨数据集泛化实验，在"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "author": "Guangqi Xie",
+      "date": "2026-07-09T10:27:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "没有体现出方法特点",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "4.2 实现细节"
+            },
+            {
+              "where": "end",
+              "text": "4.2 实现细节"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【公平性需补充】请说明所有基线是否重新训练、使用的代码仓库/commit、初始化方式、训练轮数、学习率及调参预算。若部分结果来自论文或官方权重，需要逐项标明，不能只写“均使用L1损失”。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "训练细节：数据增强包括随机水平翻转和随机旋转，mini-batch 大小为 6，数据加载线程数为 4，随机种子设为 10。优化器采用 Adam [57]，β1=0.9、β2=0.99，初始学习率为 2×10^-4，并使用 MultiStep 衰减策略，总训练长度为 500k iterations。学习率在250k、350k、400k和425k次迭代处乘以0.5，不采用warm-up。除特别说明外，"
+            },
+            {
+              "where": "end",
+              "text": "训练细节：数据增强包括随机水平翻转和随机旋转，mini-batch 大小为 6，数据加载线程数为 4，随机种子设为 10。优化器采用 Adam [57]，β1=0.9、β2=0.99，初始学习率为 2×10^-4，并使用 MultiStep 衰减策略，总训练长度为 500k iterations。学习率在250k、350k、400k和425k次迭代处乘以0.5，不采用warm-up。除特别说明外，"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【核心证据不足】当前主增益只有约0.01–0.02 dB，单个随机种子不足以证明稳定提升。建议至少使用3–5个训练种子，报告mean±std；测试图像上的bootstrap不能替代训练随机性分析。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "训练细节：数据增强包括随机水平翻转和随机旋转，mini-batch 大小为 6，数据加载线程数为 4，随机种子设为 10。优化器采用 Adam [57]，β1=0.9、β2=0.99，初始学习率为 2×10^-4，并使用 MultiStep 衰减策略，总训练长度为 500k iterations。学习率在250k、350k、400k和425k次迭代处乘以0.5，不采用warm-up。除特别说明外，"
+            },
+            {
+              "where": "end",
+              "text": "训练细节：数据增强包括随机水平翻转和随机旋转，mini-batch 大小为 6，数据加载线程数为 4，随机种子设为 10。优化器采用 Adam [57]，β1=0.9、β2=0.99，初始学习率为 2×10^-4，并使用 MultiStep 衰减策略，总训练长度为 500k iterations。学习率在250k、350k、400k和425k次迭代处乘以0.5，不采用warm-up。除特别说明外，"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "author": "Guangqi Xie",
+      "date": "2026-07-09T10:27:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "没有体现出方法特点",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "4.3 评测指标"
+            },
+            {
+              "where": "end",
+              "text": "4.3 评测指标"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【缺少最接近基线】定量表必须优先加入FMSR；条件允许时加入MambaIRv2、FMambaIR及DFSMamba。现在虽然引用FMSR，却未进行性能比较，无法证明本文相对最近空频Mamba方法的推进。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "1.比较方法：对比方法覆盖CNN 方法、Transformer 方法、Mamba 方法，包括 VDSR [5]、EDSR [9]、RDN [12]、SwinIR [20]、RGT [25]、FAT [46]、MambaIR [33]、MaIR [35] 和本文方法 DFM-Mamba。"
+            },
+            {
+              "where": "end",
+              "text": "1.比较方法：对比方法覆盖CNN 方法、Transformer 方法、Mamba 方法，包括 VDSR [5]、EDSR [9]、RDN [12]、SwinIR [20]、RGT [25]、FAT [46]、MambaIR [33]、MaIR [35] 和本文方法 DFM-Mamba。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【图表可访问性】不能只依赖红、蓝、绿表示排名，黑白打印和色觉异常情况下不可辨。建议采用粗体、下划线、符号等组合，并统一保留一种语言的正式表题。表1跨页时还应重复表头。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "TABLE I. Comparison of average PSNR/SSIM scores with state-of-the-art SR methods on AID, DIOR, and DOTA datasets at ×4 upscaling. Where the 1st, 2nd, and 3rd best performance are highlighted in red, b"
+            },
+            {
+              "where": "end",
+              "text": "TABLE I. Comparison of average PSNR/SSIM scores with state-of-the-art SR methods on AID, DIOR, and DOTA datasets at ×4 upscaling. Where the 1st, 2nd, and 3rd best performance are highlighted in red, b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【表号错误】这里实际对应“表2”，请修正。全文还存在Table 7之前缺Table 6的问题，建议使用Word题注和交叉引用自动编号，避免手工编号继续错位。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "表 2 给出了 DFM-Mamba 核心组件的消融结果。"
+            },
+            {
+              "where": "end",
+              "text": "表 2 给出了 DFM-Mamba 核心组件的消融结果。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【容量与随机波动控制】DFM-Mamba比MambaIR多2.10M参数，而A1/A2并不是等参数量控制。建议增加扩宽后的parameter-matched MambaIR，或以相同额外参数构造简单卷积分支，以区分“模块机理收益”和“容量增加收益”。本段所有小于0.01 dB的差异也应结合多种子方差解释。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "A1与A2的差异仅为0.0025 dB，说明bicubic residual与匹配近零初始化在当前单次实验中的整体影响较小。以A2作为匹配控制，A5加入完整DFM后PSNR由31.1948 dB提高至31.2071 dB，即受控增益为0.0123 dB。因此，完整系统相对原始MambaIR的观测增益约为0.0148 dB，其中DFM在匹配重建设置下贡献了0.0123 dB的正向变化。在相同 调制对"
+            },
+            {
+              "where": "end",
+              "text": "A1与A2的差异仅为0.0025 dB，说明bicubic residual与匹配近零初始化在当前单次实验中的整体影响较小。以A2作为匹配控制，A5加入完整DFM后PSNR由31.1948 dB提高至31.2071 dB，即受控增益为0.0123 dB。因此，完整系统相对原始MambaIR的观测增益约为0.0148 dB，其中DFM在匹配重建设置下贡献了0.0123 dB的正向变化。在相同 调制对"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【表5指标错误】表5正文把567.95和582.40解释为显存MB，但对应表头写成“MACs(G)”。应改成“Memory (MB)”或核实原始数据。表5还被拆到下一页且续页无表头，应整体排版或设置重复标题行。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "内存消耗与推理时间：为了分析所提出模块的额外计算代价，表 5 比较了不同方法在参数量、FLOPs、单图推理时间、显存占用和重建精度方面的表现。"
+            },
+            {
+              "where": "end",
+              "text": "内存消耗与推理时间：为了分析所提出模块的额外计算代价，表 5 比较了不同方法在参数量、FLOPs、单图推理时间、显存占用和重建精度方面的表现。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【编号不连续】此前只出现表1至表5，当前直接编号为Table 7，缺少Table 6。请核对是漏表还是编号错误，并统一中文/英文表号体系。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "Table 7. Frequency-stratified paired comparison on the AID test set. Positive Grad/HF reduction denotes lower error."
+            },
+            {
+              "where": "end",
+              "text": "Table 7. Frequency-stratified paired comparison on the AID test set. Positive Grad/HF reduction denotes lower error."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【统计边界】配对bootstrap说明的是固定checkpoint在测试样本上的不确定性，不能覆盖训练随机性。建议在多次独立训练后同时报告run-level均值/标准差；DIOR和DOTA也应给出相应区间或显著性分析。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "总体平均 ΔPSNR 为+0.0149 dB，95% 配对 bootstrap [62] 区间为[+0.0086,+0.0212]。Q1、Q2和Q3的平均增益依次为+0.0085、+0.0137和+0.0236 dB；对应区间分别为[-0.0059,+0.0225]、[+0.0053,+0.0217]和[+0.0114,+0.0362]。Q3 的逐图正收益比例为69.8%，Grad-MAE 与 H"
+            },
+            {
+              "where": "end",
+              "text": "总体平均 ΔPSNR 为+0.0149 dB，95% 配对 bootstrap [62] 区间为[+0.0086,+0.0212]。Q1、Q2和Q3的平均增益依次为+0.0085、+0.0137和+0.0236 dB；对应区间分别为[-0.0059,+0.0225]、[+0.0053,+0.0217]和[+0.0114,+0.0362]。Q3 的逐图正收益比例为69.8%，Grad-MAE 与 H"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【图号错误】该段对应上一幅Fig. 3，应写“图3”；下一节输出残差图才是图4。建议改用自动题注与交叉引用。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "图 4 采用预先定义的分位数规则选取可视化样例。Q1样例 pond_115 的增益为 +0.0123 dB；Q3样例 storagetanks_109 与church_127 的增益分别为 +0.0233 dB 和 +0.0623 dB，DFM-Mamba 在储罐轮廓、建筑边缘和密集屋顶结构处表现出更连续的局部响应。然而，Q3 失败样例 denseresidential_120 仍产生 -0.03"
+            },
+            {
+              "where": "end",
+              "text": "图 4 采用预先定义的分位数规则选取可视化样例。Q1样例 pond_115 的增益为 +0.0123 dB；Q3样例 storagetanks_109 与church_127 的增益分别为 +0.0233 dB 和 +0.0623 dB，DFM-Mamba 在储罐轮廓、建筑边缘和密集屋顶结构处表现出更连续的局部响应。然而，Q3 失败样例 denseresidential_120 仍产生 -0.03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【文字错误】“输出输出”重复，改为“定义输出重建残差图为”。同时建议说明残差图的显示归一化方式和统一色阶，否则不同模型的视觉强弱可能不可直接比较。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "为进一步分析DFM-Mamba相对于bicubic基底产生的图像重建修正行为，本文可视化输出重建残差。具体而言，对于超分辨率结果  和 bicubic 上采样图像 ，定义输出重建残差图为："
+            },
+            {
+              "where": "end",
+              "text": "为进一步分析DFM-Mamba相对于bicubic基底产生的图像重建修正行为，本文可视化输出重建残差。具体而言，对于超分辨率结果  和 bicubic 上采样图像 ，定义输出重建残差图为："
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "author": "Guangqi Xie",
+      "date": "2026-07-09T10:27:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "结论偏短",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "5 结论"
+            },
+            {
+              "where": "end",
+              "text": "5 结论"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "author": "Guangqi Xie",
+      "date": "2026-07-24T03:31:00Z",
+      "initials": "GX",
+      "resolved": false,
+      "text": "【参考文献规范】该工作已有NeurIPS正式出版版本，不宜仅列arXiv。请统一检查ViT、S4、S5、Mamba、Vision Mamba等条目，优先引用正式会议/期刊版本，并统一IEEE缩写、大小写、页码和DOI格式。",
+      "anchors": [
+        {
+          "part": "word/document.xml",
+          "paragraphs": [
+            {
+              "where": "start",
+              "text": "[16] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, et al., “Attention Is All You Need,” arXiv:1706.03762, 2017. [Online]. Available: https://arxiv.org/abs/1706.03762 (accesse"
+            },
+            {
+              "where": "end",
+              "text": "[16] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, et al., “Attention Is All You Need,” arXiv:1706.03762, 2017. [Online]. Available: https://arxiv.org/abs/1706.03762 (accesse"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

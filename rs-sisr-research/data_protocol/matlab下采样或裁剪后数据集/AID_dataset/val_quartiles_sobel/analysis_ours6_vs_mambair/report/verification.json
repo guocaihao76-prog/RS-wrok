@@ -1,0 +1,18 @@
+{
+  "self_tests": "passed",
+  "paired_images": 900,
+  "frequency_counts": {
+    "Q2": 450,
+    "Q3": 225,
+    "Q1": 225
+  },
+  "gain_counts": {
+    "G2": 450,
+    "G3": 225,
+    "G1": 225
+  },
+  "weighted_q_delta_psnr": 0.014859404023458183,
+  "overall_delta_psnr": 0.014859404023458183,
+  "selected_samples": 6,
+  "copy_verification": "passed"
+}

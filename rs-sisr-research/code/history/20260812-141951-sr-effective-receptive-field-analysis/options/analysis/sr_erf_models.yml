@@ -1,0 +1,70 @@
+runtime:
+  # The directory is scanned recursively when image_list is null.
+  data_root: D:/data/AID_dataset/val/LR
+  image_list: null
+  output_dir: C:/Users/64867/Desktop/results/sr_erf_aid_x4
+  num_images: null
+  device: cuda
+  model_labels: [EDSR, RDN, SwinIR, RGT, FAT, Ours]
+
+protocol:
+  scale: 4
+  input_size: 64
+  target_mode: center_block
+  gradient_mode: absolute
+  seed: 10
+
+models:
+  - label: EDSR
+    slug: edsr
+    factory: sr_erf_comparative_models:build_edsr
+    python_paths: [../../scripts]
+    factory_kwargs:
+      source_root: C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/EDSR,RDN
+    checkpoint: C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/EDSR,RDN/experiments/edsr_x4_aid/model/model_best.pt
+    strict: true
+
+  - label: RDN
+    slug: rdn
+    factory: sr_erf_comparative_models:build_rdn
+    python_paths: [../../scripts]
+    factory_kwargs:
+      source_root: C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/EDSR,RDN
+    checkpoint: C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/EDSR,RDN/experiments/rdn_x4_aid/model/model_best.pt
+    strict: true
+
+  - label: SwinIR
+    slug: swinir
+    factory: sr_erf_comparative_models:build_swinir
+    python_paths: [../../scripts]
+    factory_kwargs:
+      source_root: C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/SwinIR/SwinIR-main/SwinIR-main
+    checkpoint: C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/SwinIR/SwinIR-main/SwinIR-main/experiments/swinir_models/420000_E.pth
+    strict: true
+
+  - label: RGT
+    slug: rgt
+    factory: sr_erf_comparative_models:build_rgt
+    python_paths: [../../scripts]
+    factory_kwargs:
+      source_root: C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/RGT
+    checkpoint: C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/RGT/experiments/models/net_g_245000.pth
+    param_key: params
+    strict: true
+
+  - label: FAT
+    slug: fat
+    factory: sr_erf_comparative_models:build_fat
+    python_paths: [../../scripts]
+    factory_kwargs:
+      source_root: C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/FAT
+    checkpoint: C:/Users/64867/Documents/GitHub/RS-wrok/comparative experiment/FAT/experiments/best.pth
+    strict: true
+
+  - label: Ours
+    slug: ours
+    config: C:/Users/64867/Documents/GitHub/RS-wrok/research/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260804-191306-simplified-h-mepa-base-staging-worktrees/20260804-111337-simplified-h-mepa-eg-sfb/options/train/train_HMEPAEGSFBSR_AID_x4.yml
+    checkpoint: C:/Users/64867/Desktop/实验结果最新/真实对比/efmsr/ours/net_g_180000.pth
+    param_key: params_ema
+    strict: true
+    smm_extension_dir: C:/Users/64867/Documents/rs_work/.codex-build-smm-resshift/build/lib.win-amd64-cpython-310

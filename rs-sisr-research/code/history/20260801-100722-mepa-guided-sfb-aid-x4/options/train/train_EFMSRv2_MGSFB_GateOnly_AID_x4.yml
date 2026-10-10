@@ -1,0 +1,114 @@
+# EFMSRv2 MG-SFB Gate-only AID x4: gate-guided spatial-frequency group tails.
+name: Train_EFMSRv2_MGSFB_GateOnly_AID_x4_n1b6
+model_type: EFMSRModel
+scale: 4
+num_gpu: 1
+manual_seed: 10
+
+datasets:
+  train:
+    task: SR
+    name: AID
+    type: PairedImageDataset
+    dataroot_gt: /mnt/sdb/train_val_data_20250212_final/AID/train/HR
+    dataroot_lq: /mnt/sdb/train_val_data_20250212_final/AID/train/LR
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+    gt_size: 192
+    use_hflip: true
+    use_rot: true
+    use_shuffle: true
+    num_worker_per_gpu: 4
+    batch_size_per_gpu: 6
+    dataset_enlarge_ratio: 1
+    prefetch_mode: cuda
+    pin_memory: true
+
+  val:
+    name: AID
+    type: PairedImageDataset
+    dataroot_gt: /mnt/sdb/train_val_data_20250212_final/AID/val/HR
+    dataroot_lq: /mnt/sdb/train_val_data_20250212_final/AID/val/LR
+    filename_tmpl: '{}'
+    io_backend:
+      type: disk
+
+network_g:
+  type: EFMSR
+  upscale: 4
+  img_size: 64
+  img_range: 1.0
+  in_chans: 3
+  embed_dim: 180
+  depths: [4, 4, 4, 6, 6, 6]
+  all_mepa: true
+  all_mepa_group_tail: mepa_guided_sfb
+  mepa_sfb_num_channel_groups: 6
+  mepa_sfb_guidance_mode: gate
+  mepa_sfb_detach_guidance: false
+  resi_connection: '1conv'
+  upsampler: 'pixel_shuffle'
+  window_size: 16
+  num_heads: [6, 6, 6, 6, 6, 6]
+  num_topk: [
+    1024, 1024,
+    256, 256,
+    128, 128,
+    64, 64, 64,
+    32, 32, 32,
+    16, 16, 16,
+  ]
+  mlp_ratio: 2.0
+  conv_ffn_kernel_size: 7
+  compress_ratio: 12
+  squeeze_factor: 30
+
+path:
+  pretrain_network_g: ~
+  param_key_g: params_ema
+  strict_load_g: false
+  resume_state: ~
+
+train:
+  ema_decay: 0.999
+  optim_g:
+    type: Adam
+    lr: !!float 2e-4
+    weight_decay: 0
+    betas: [0.9, 0.99]
+  scheduler:
+    type: MultiStepLR
+    milestones: [250000, 320000, 380000, 400000]
+    gamma: 0.5
+  total_iter: 420000
+  warmup_iter: -1
+  pixel_opt:
+    type: L1Loss
+    loss_weight: 1.0
+    reduction: mean
+
+val:
+  val_freq: 5000
+  save_img: false
+  metrics:
+    psnr:
+      type: calculate_psnr
+      crop_border: 4
+      test_y_channel: true
+    ssim:
+      type: calculate_ssim
+      crop_border: 4
+      test_y_channel: true
+
+logger:
+  print_freq: 200
+  save_checkpoint_freq: 5000
+  use_tb_logger: true
+  wandb:
+    project: ~
+    resume_id: ~
+
+dist_params:
+  backend: nccl
+  port: 29500

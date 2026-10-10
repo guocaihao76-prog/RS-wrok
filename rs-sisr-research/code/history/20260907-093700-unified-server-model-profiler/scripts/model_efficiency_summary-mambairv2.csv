@@ -1,0 +1,2 @@
+﻿method,params_m,macs_g,flops_g,median_latency_ms,p95_latency_ms,peak_memory_allocated_mib,peak_memory_reserved_mib,throughput_images_per_s,gpu,torch_version,cuda_build,cudnn_version,checkpoint_sha256,counting_profile,status
+MambaIRv2,23.050713,113.97592416,227.95184832,43.711851991247386,44.326028029900044,200.876953125,240.0,22.864392676861556,NVIDIA GeForce RTX 4090,2.1.1,11.8,8700,ad7b709522e115ea912ac0eeddd39af6701f721c8d17dd11ebfad7792ac703f7,mamba_fvcore,PASS

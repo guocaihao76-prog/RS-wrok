@@ -1,0 +1,2 @@
+﻿method,params_m,macs_g,flops_g,median_latency_ms,p95_latency_ms,peak_memory_allocated_mib,peak_memory_reserved_mib,throughput_images_per_s,gpu,checkpoint_sha256,counting_profile,status
+SwinIR,11.900199,53.943681024,107.887362048,10.528918472118676,10.58129599550739,116.77001953125,144.0,94.85502824920722,NVIDIA GeForce RTX 4090,66d26693e203e31662a19f5b1f72518cbbfb50bcab862b5dda97d64f5f7f042c,swinir,PASS

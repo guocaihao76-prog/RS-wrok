@@ -1,0 +1,50 @@
+{
+  "artifact_type": "direct-profiler-output-index",
+  "records": {
+    "inference-amp": {
+      "actual_head": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+      "created_at_utc": "2026-08-04T15:11:46.804597+00:00",
+      "generated_directly_by": "scripts/profile_h_mepa.py",
+      "measurement_source_commit": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+      "path": "planning-evidence/H-MEPA-EG-SFB/raw/inference-amp.json",
+      "process_exit_code": 0,
+      "raw_intervals_preserved": true,
+      "script_status": "COMPLETE",
+      "sha256": "D0C6369E93BE83AC0D8E3A2186EFD414033D72084F496022757EB1DBB44405AB"
+    },
+    "inference-fp32": {
+      "actual_head": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+      "created_at_utc": "2026-08-04T15:09:19.790715+00:00",
+      "generated_directly_by": "scripts/profile_h_mepa.py",
+      "measurement_source_commit": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+      "path": "planning-evidence/H-MEPA-EG-SFB/raw/inference-fp32.json",
+      "process_exit_code": 0,
+      "raw_intervals_preserved": true,
+      "script_status": "COMPLETE",
+      "sha256": "3766FC925355A77D25F0BDB2F84FA7270E4ED005A10F412E6B981B81D161E53F"
+    },
+    "mac-diagnostics": {
+      "actual_head": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+      "created_at_utc": "2026-08-04T15:11:52.660403+00:00",
+      "generated_directly_by": "scripts/profile_h_mepa.py",
+      "measurement_source_commit": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+      "path": "planning-evidence/H-MEPA-EG-SFB/raw/mac-diagnostics.json",
+      "process_exit_code": 0,
+      "raw_intervals_preserved": true,
+      "script_status": "COMPLETE",
+      "sha256": "BD2B297FF5DB9B807DF1085F0556F4D04FA0C27A9323193B4920F34F74CDC4F3"
+    },
+    "training-fp32": {
+      "actual_head": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+      "created_at_utc": "2026-08-04T15:12:11.145776+00:00",
+      "generated_directly_by": "scripts/profile_h_mepa.py",
+      "measurement_source_commit": "1dcba2012c5eff9e759700fb25842c73e0e2f246",
+      "path": "planning-evidence/H-MEPA-EG-SFB/raw/training-fp32-batch1.json",
+      "process_exit_code": 0,
+      "raw_intervals_preserved": true,
+      "script_status": "COMPLETE",
+      "sha256": "476782E49CFFDADD080EDF553BC6733ABAA491BA2C6798189DE20A68D93B5699"
+    }
+  },
+  "schema_version": 1
+}

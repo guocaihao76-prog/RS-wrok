@@ -1,0 +1,82 @@
+# Edit only these server roots before the formal run.
+roots:
+  comparison_root: /mnt/sdb/train_val_data_20250212_final/compare_exp
+  ours_checkpoint: /mnt/sdb/train_val_data_20250212_final/guocaihao1/ours-HMEPAEGSFBSR/ours-paper-staging-20260808/experiments/ours_HMEPPAEGSFBSR/net_g_180000.pth
+
+protocol:
+  device: cuda:0
+  dtype: fp32
+  batch_size: 1
+  input_channels: 3
+  input_height: 64
+  input_width: 64
+  seed: 10
+  warmups: 20
+  measurements: 100
+
+models:
+  - label: EDSR
+    enabled: false
+    adapter: edsr
+    counting_profile: plain
+    project_root: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/EDSR-PyTorch/src"
+    checkpoint: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/EDSR-PyTorch/experiment/edsr_x4_aid/model/model_best.pt"
+    checkpoint_required: true
+    strict: true
+    scale: 4
+
+  - label: RDN
+    enabled: false
+    adapter: rdn
+    counting_profile: plain
+    project_root: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/EDSR-PyTorch/src"
+    checkpoint: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/EDSR-PyTorch/experiment/rdn_x4_aid/model/model_best.pt"
+    checkpoint_required: true
+    strict: true
+    scale: 4
+
+  - label: SwinIR
+    enabled: false
+    adapter: swinir
+    counting_profile: swinir
+    project_root: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/SwinIR-main/KAIR"
+    checkpoint: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/SwinIR-main/KAIR/superresolution/swinir_sr_classic_x4/models/425000_G.pth"
+    checkpoint_required: true
+    strict: true
+    scale: 4
+
+  - label: RGT
+    enabled: false
+    adapter: basicsr_yaml
+    counting_profile: rgt
+    project_root: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/RGT-main"
+    config: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/RGT-main/options/test/test_RGT_x4.yml"
+    network_key: network_g
+    checkpoint: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/RGT-main/experiments/train_RGT_x4_AID/models/net_g_245000.pth"
+    param_key: params
+    checkpoint_required: true
+    strict: true
+    scale: 4
+
+  - label: FAT
+    enabled: false
+    adapter: fat
+    counting_profile: fat
+    project_root: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/FAT-main"
+    checkpoint: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/FAT-main/checkpoints/fat_aid_x4/best.pth"
+    checkpoint_required: true
+    strict: true
+    scale: 4
+
+  - label: EBSFFormer
+    enabled: true
+    adapter: basicsr_yaml
+    counting_profile: ebsfformer
+    project_root: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/ours-HMEPAEGSFBSR/ours-paper-staging-20260808"
+    config: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/ours-HMEPAEGSFBSR/ours-paper-staging-20260808/options/test/test_HMEPAEGSFBSR_AID_x4.yml"
+    network_key: network_g
+    checkpoint: "/mnt/sdb/train_val_data_20250212_final/guocaihao1/ours-HMEPAEGSFBSR/ours-paper-staging-20260808/experiments/ours_HMEPPAEGSFBSR/net_g_180000.pth"
+    param_key: params_ema
+    checkpoint_required: true
+    strict: true
+    scale: 4

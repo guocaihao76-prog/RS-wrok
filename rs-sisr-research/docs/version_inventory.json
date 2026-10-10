@@ -1,0 +1,109 @@
+[
+  {
+    "id": "current-working-copy",
+    "archive_path": "code/current",
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/ours-paper-staging-20260808",
+    "role": "current_working_candidate"
+  },
+  {
+    "id": "EFMSR-main",
+    "archive_path": "code/history/EFMSR-main",
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main",
+    "role": "historical_snapshot",
+    "readme_commit_mentions": []
+  },
+  {
+    "id": "20260728-142736-sfb-group-tail-aid-x4",
+    "archive_path": "code/history/20260728-142736-sfb-group-tail-aid-x4",
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260728-142736-sfb-group-tail-aid-x4",
+    "role": "historical_snapshot",
+    "readme_commit_mentions": []
+  },
+  {
+    "id": "20260729-164052-sfb-df-cgaf-aid-x4",
+    "archive_path": "code/history/20260729-164052-sfb-df-cgaf-aid-x4",
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260728-142736-sfb-group-tail-aid-x4-worktrees/20260729-164052-sfb-df-cgaf-aid-x4",
+    "role": "historical_snapshot",
+    "readme_commit_mentions": [
+      "9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5",
+      "b39c6035306351d15d65df32f91efd3627f00be5",
+      "de772f54a31e85317d96f9951a35c77d6eeb220d",
+      "2bce87adb12fe80eaa9f255ef0a73e03fe49fc09"
+    ]
+  },
+  {
+    "id": "20260801-100722-mepa-guided-sfb-aid-x4",
+    "archive_path": "code/history/20260801-100722-mepa-guided-sfb-aid-x4",
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260728-142736-sfb-group-tail-aid-x4-worktrees/20260801-100722-mepa-guided-sfb-aid-x4",
+    "role": "historical_snapshot",
+    "readme_commit_mentions": [
+      "9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5",
+      "05da742b6671da997d2f663825067e2c1ec04f63"
+    ]
+  },
+  {
+    "id": "20260729-030016-sfb-spatial-moe-last3-aid-x4",
+    "archive_path": "code/history/20260729-030016-sfb-spatial-moe-last3-aid-x4",
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-codeandpaper/EFMSR-main (1)/EFMSR-main-worktrees/20260729-030016-sfb-spatial-moe-last3-aid-x4",
+    "role": "historical_snapshot",
+    "readme_commit_mentions": [
+      "c61165251f25aa64094eaf291e93f54f3988e67b",
+      "b46d72bed32579ed249b549cba71ead4f9d9cf91",
+      "9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5"
+    ]
+  },
+  {
+    "id": "20260807-165101-paper-writing-evidence-hmepa-eg-sfb",
+    "archive_path": "code/history/20260807-165101-paper-writing-evidence-hmepa-eg-sfb",
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-paper-staging-20260808-worktrees/20260807-165101-paper-writing-evidence-hmepa-eg-sfb",
+    "role": "historical_snapshot",
+    "readme_commit_mentions": [
+      "c6804d3c3e3c98b9c181322f1ba3cf2852f1d8da",
+      "dee76e44f8b675befc3904ee7e4d21ac5016a01a",
+      "83464be21d731610e444a94fbf9c09ae2fcfd8fa",
+      "9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5"
+    ]
+  },
+  {
+    "id": "20260812-141951-sr-effective-receptive-field-analysis",
+    "archive_path": "code/history/20260812-141951-sr-effective-receptive-field-analysis",
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-paper-staging-20260808-worktrees/20260812-141951-sr-effective-receptive-field-analysis",
+    "role": "historical_snapshot",
+    "readme_commit_mentions": [
+      "490147d31bf6cfc3906247bc73d3816da6d22fb6",
+      "5c025c23bdadab304dabc90ad378413cb5ede11a"
+    ]
+  },
+  {
+    "id": "20260904-062118-remove-unused-content-progress-router",
+    "archive_path": "code/history/20260904-062118-remove-unused-content-progress-router",
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-paper-staging-20260808-worktrees/20260904-062118-remove-unused-content-progress-router",
+    "role": "historical_snapshot",
+    "readme_commit_mentions": [
+      "490147d31bf6cfc3906247bc73d3816da6d22fb6",
+      "4b614b29da62a09bcbd7df6aa396175f54c2039b",
+      "83464be21d731610e444a94fbf9c09ae2fcfd8fa",
+      "9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5"
+    ]
+  },
+  {
+    "id": "20260907-093700-unified-server-model-profiler",
+    "archive_path": "code/history/20260907-093700-unified-server-model-profiler",
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-paper-staging-20260808-worktrees/20260904-062118-remove-unused-content-progress-router-worktrees/20260907-093700-unified-server-model-profiler",
+    "role": "historical_snapshot",
+    "readme_commit_mentions": [
+      "eafce5974407788b53f3522003b09c9e5e78b2fa",
+      "7b91ba31dcebbf3d6b7872f984fd5e02dfe9f035"
+    ]
+  },
+  {
+    "id": "20260907-152249-add-mambair-mambairv2-mair-profiler",
+    "archive_path": "code/history/20260907-152249-add-mambair-mambairv2-mair-profiler",
+    "source": "handoff/单帧遥感超分_学习与研究交接包_20261004/交接包1007/04_code_参考代码/EFMSR-paper-staging-20260808-worktrees/20260904-062118-remove-unused-content-progress-router-worktrees/20260907-152249-add-mambair-mambairv2-mair-profiler",
+    "role": "historical_snapshot",
+    "readme_commit_mentions": [
+      "eafce5974407788b53f3522003b09c9e5e78b2fa",
+      "8f35fa37d4cad6df1af7cbff176949f942fb19d7"
+    ]
+  }
+]

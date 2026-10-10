@@ -1,0 +1,7 @@
+﻿filename,frequency_group,gain_group,gain_status,selection_role,requested_intersection,selection_fallback,delta_psnr,crop_x,crop_y,crop_width,crop_height,y_error_vmax,gradient_error_vmax
+bareland_103.png,Q1,G2,comparable,low_frequency_typical,Q1xG2,False,0.0161801195374,93,16,96,96,0.0774625144175,0.0475231165904
+desert_114.png,Q1,G2,comparable,low_frequency_typical,Q1xG2,False,0.0153373399362,19,262,96,96,0.0777869476355,0.0495800171231
+school_116.png,Q3,G3,improvement,high_frequency_high_gain,Q3xG3,False,0.0871472759256,1,49,96,96,0.201009600461,0.134034429389
+airport_111.png,Q3,G3,improvement,high_frequency_high_gain,Q3xG3,False,0.0865768343159,62,310,96,96,0.258295807382,0.172446849728
+denseresidential_116.png,Q3,G2,comparable,high_frequency_typical_gain,Q3xG2,False,0.0183682149081,356,258,96,96,0.295994371396,0.181833970901
+commercial_104.png,Q3,G1,regression,high_frequency_low_gain,Q3xG1,False,-0.060649212132,42,7,96,96,0.237348512111,0.166925837037

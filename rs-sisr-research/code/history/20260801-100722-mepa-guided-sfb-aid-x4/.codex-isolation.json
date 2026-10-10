@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "strategy": "git-worktree",
+  "source_path": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260728-142736-sfb-group-tail-aid-x4",
+  "source_repo_root": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260728-142736-sfb-group-tail-aid-x4",
+  "source_branch": "codex/20260728-142736-sfb-group-tail-aid-x4",
+  "workspace_path": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260728-142736-sfb-group-tail-aid-x4-worktrees\\20260801-100722-mepa-guided-sfb-aid-x4",
+  "project_path": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260728-142736-sfb-group-tail-aid-x4-worktrees\\20260801-100722-mepa-guided-sfb-aid-x4",
+  "task_slug": "mepa-guided-sfb-aid-x4",
+  "created_at_utc": "2026-08-01T10:07:22Z",
+  "branch": "codex/20260801-100722-mepa-guided-sfb-aid-x4",
+  "base_commit": "9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5",
+  "rollback": {
+    "return_to_source": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260728-142736-sfb-group-tail-aid-x4",
+    "inspect_worktrees": [
+      "git",
+      "-C",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260728-142736-sfb-group-tail-aid-x4",
+      "worktree",
+      "list"
+    ],
+    "remove_worktree_requires_explicit_approval": [
+      "git",
+      "-C",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260728-142736-sfb-group-tail-aid-x4",
+      "worktree",
+      "remove",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260728-142736-sfb-group-tail-aid-x4-worktrees\\20260801-100722-mepa-guided-sfb-aid-x4"
+    ],
+    "delete_branch_requires_explicit_approval": [
+      "git",
+      "-C",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-codeandpaper\\EFMSR-main (1)\\EFMSR-main-worktrees\\20260728-142736-sfb-group-tail-aid-x4",
+      "branch",
+      "-d",
+      "codex/20260801-100722-mepa-guided-sfb-aid-x4"
+    ]
+  }
+}

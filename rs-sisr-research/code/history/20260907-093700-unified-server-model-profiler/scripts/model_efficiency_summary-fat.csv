@@ -1,0 +1,2 @@
+﻿method,params_m,macs_g,flops_g,median_latency_ms,p95_latency_ms,peak_memory_allocated_mib,peak_memory_reserved_mib,throughput_images_per_s,gpu,checkpoint_sha256,counting_profile,status
+FAT,19.590992,71.00709084447342,142.01418168894685,15.773268503835425,15.839988947845995,228.29931640625,346.0,63.389974486888114,NVIDIA GeForce RTX 4090,d75377e0f2e8914ae377fd3fda0a941c993df225a4f6a58b903c0c64a154ff34,fat,PASS

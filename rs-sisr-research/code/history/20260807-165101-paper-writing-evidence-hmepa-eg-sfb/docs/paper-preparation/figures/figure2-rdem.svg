@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" width="180mm" height="105mm" viewBox="0 0 1800 1050" role="img" aria-labelledby="title desc">
+  <title id="title">Role-Differentiated Expert Mixer (RDEM)</title>
+  <desc id="desc">Dense GCR routing selects weights for three fully executed heterogeneous experts, whose outputs are mixed and residually injected into the input feature. A lower panel forms expert behavior from routing preferences and response-aware contributions.</desc>
+  <metadata><dc:source>Verified against docs/paper-preparation/EBSFFormer-Figure-2-Spec-v2-Generalized.md; basicsr/archs/h_mepa.py; basicsr/archs/efmsr_arch.py; commit 490147d31bf6cfc3906247bc73d3816da6d22fb6; final router_type=legacy_gap.</dc:source></metadata>
+  <defs>
+    <marker id="arrow-dark" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#263238"/></marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#65727A"/></marker>
+    <marker id="arrow-orange" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#D97706"/></marker>
+    <style>
+      .label { font-family: Arial, Helvetica, sans-serif; fill:#1F2933; font-size:29px; }
+      .small { font-family: Arial, Helvetica, sans-serif; fill:#334155; font-size:27px; }
+      .tiny { font-family: Arial, Helvetica, sans-serif; fill:#475569; font-size:27px; }
+      .panel { font-family: Arial, Helvetica, sans-serif; fill:#111827; font-size:31px; font-weight:700; }
+      .box-title { font-family: Arial, Helvetica, sans-serif; fill:#1F2933; font-size:30px; font-weight:700; text-anchor:middle; dominant-baseline:middle; }
+      .box-sub { font-family: Arial, Helvetica, sans-serif; fill:#334155; font-size:27px; text-anchor:middle; dominant-baseline:middle; }
+      .center { text-anchor:middle; dominant-baseline:middle; }
+      .feature { stroke:#263238; stroke-width:4; fill:none; marker-end:url(#arrow-dark); }
+      .derived { stroke:#65727A; stroke-width:3; fill:none; marker-end:url(#arrow-gray); }
+      .behavior { stroke:#D97706; stroke-width:4; stroke-dasharray:14 10; fill:none; marker-end:url(#arrow-orange); }
+      .node { fill:#FFFFFF; stroke:#263238; stroke-width:3.5; }
+    </style>
+  </defs>
+  <rect width="1800" height="1050" fill="#FFFFFF"/>
+
+  <!-- (a) Dense mixture -->
+  <rect x="35" y="38" width="1730" height="675" rx="18" fill="#F7F9FC" stroke="#AAB8C5" stroke-width="3"/>
+  <text x="62" y="84" class="panel">(a) Role-differentiated dense mixture</text>
+  <rect x="68" y="307" width="108" height="66" rx="11" fill="#FFFFFF" stroke="#263238" stroke-width="3"/>
+  <text x="122" y="341" class="box-title">M</text>
+  <text x="122" y="398" class="tiny center">[B, C, H, W]</text>
+
+  <!-- GCR -->
+  <path d="M407 88 H817 L842 113 V246 L817 271 H407 L382 246 V113 Z" fill="#FFF0D9" stroke="#A85208" stroke-width="3.5"/>
+  <text x="612" y="127" class="box-title">GCR</text>
+  <text x="612" y="164" class="box-sub">GAP → 1×1 Conv C→Cᵣ → ReLU</text>
+  <text x="612" y="198" class="box-sub">→ 1×1 Conv Cᵣ→3 → Softmax</text>
+  <text x="612" y="235" class="small center" fill="#A85208">Dense Softmax, all experts executed</text>
+  <path d="M176 327 H302 V177 H382" class="feature"/>
+
+  <!-- Input fan-out -->
+  <path d="M176 340 H225 V359 H250" class="feature"/>
+  <path d="M176 340 H225 V489 H250" class="feature"/>
+  <path d="M176 340 H225 V619 H250" class="feature"/>
+
+  <!-- DDE -->
+  <rect x="250" y="300" width="560" height="118" rx="13" fill="#F0E9F8" stroke="#74538E" stroke-width="4"/>
+  <rect x="258" y="308" width="544" height="102" rx="9" fill="none" stroke="#A288B8" stroke-width="2.5"/>
+  <text x="287" y="334" class="label" font-weight="700">DDE</text>
+  <text x="390" y="334" class="small">1×1 C→Cₑ + GELU →</text>
+  <text x="600" y="367" class="tiny center">DW 1×7  ||  DW 7×1</text>
+  <text x="600" y="399" class="tiny center">Concat / Mix + GELU + z → 1×1 Cₑ→C</text>
+  <text x="838" y="364" class="small">E<tspan baseline-shift="sub" font-size="20">d</tspan>(M)</text>
+  <path d="M923 359 H948" class="feature"/>
+  <circle cx="980" cy="359" r="28" class="node"/><text x="980" y="361" class="box-title">×</text>
+
+  <!-- LRCE -->
+  <rect x="250" y="430" width="560" height="118" rx="13" fill="#E9EEF9" stroke="#4C78A8" stroke-width="4"/>
+  <text x="287" y="464" class="label" font-weight="700">LRCE</text>
+  <text x="405" y="464" class="small">1×1 C→Cₑ + GELU → z</text>
+  <text x="518" y="495" class="tiny center">GAP → Cₑ→Rₑ→Cₑ (GELU, Sigmoid)</text>
+  <path d="M381 477 V508 H685 V477" stroke="#4C78A8" stroke-width="2.5" fill="none"/>
+  <text x="566" y="527" class="tiny center">z × (1 + gate) → 1×1 Cₑ→C</text>
+  <text x="838" y="494" class="small">E<tspan baseline-shift="sub" font-size="20">c</tspan>(M)</text>
+  <path d="M923 489 H948" class="feature"/>
+  <circle cx="980" cy="489" r="28" class="node"/><text x="980" y="491" class="box-title">×</text>
+
+  <!-- MSSE -->
+  <rect x="250" y="560" width="560" height="118" rx="13" fill="#E5F5F3" stroke="#27877E" stroke-width="4"/>
+  <text x="287" y="594" class="label" font-weight="700">MSSE</text>
+  <text x="405" y="594" class="small">1×1 C→Cₑ + GELU →</text>
+  <text x="600" y="630" class="tiny center">DW 3×3: d=1  ||  d=2  ||  d=3</text>
+  <text x="600" y="660" class="tiny center">Concat / Mix + GELU + z → 1×1 Cₑ→C</text>
+  <text x="838" y="624" class="small">E<tspan baseline-shift="sub" font-size="20">s</tspan>(M)</text>
+  <path d="M923 619 H948" class="feature"/>
+  <circle cx="980" cy="619" r="28" class="node"/><text x="980" y="621" class="box-title">×</text>
+
+  <!-- Router-to-weight links -->
+  <path d="M665 271 H1050 V331 H980" class="behavior"/>
+  <text x="1014" y="319" class="small" fill="#B45309">π<tspan baseline-shift="sub" font-size="20">d</tspan></text>
+  <path d="M612 271 H920 V489 H948" class="behavior"/>
+  <text x="884" y="317" class="small" fill="#B45309">π<tspan baseline-shift="sub" font-size="20">c</tspan></text>
+  <path d="M559 271 H900 V619 H948" class="behavior"/>
+  <text x="866" y="575" class="small" fill="#B45309">π<tspan baseline-shift="sub" font-size="20">s</tspan></text>
+
+  <!-- dense fusion and residual injection -->
+  <path d="M1008 359 H1055 V489 H1082" class="feature"/>
+  <path d="M1008 489 H1082" class="feature"/>
+  <path d="M1008 619 H1055 V489 H1082" class="feature"/>
+  <circle cx="1115" cy="489" r="32" class="node"/><text x="1115" y="492" class="box-title">Σ</text>
+  <path d="M1147 489 H1200" class="feature"/>
+  <rect x="1200" y="455" width="74" height="68" rx="10" fill="#FFFFFF" stroke="#263238" stroke-width="3"/><text x="1237" y="489" class="box-title">U</text>
+  <path d="M1274 489 H1322" class="feature"/>
+  <circle cx="1355" cy="489" r="28" class="node"/><text x="1355" y="491" class="box-title">×</text>
+  <text x="1355" y="532" class="tiny center">α: trainable</text>
+  <text x="1355" y="560" class="tiny center">near-zero init</text>
+  <path d="M1383 489 H1452" class="feature"/>
+  <circle cx="1485" cy="489" r="31" class="node"/><text x="1485" y="491" class="box-title">+</text>
+  <path d="M1516 489 H1614" class="feature"/>
+  <rect x="1614" y="455" width="100" height="68" rx="11" fill="#FFFFFF" stroke="#263238" stroke-width="3"/><text x="1664" y="489" class="box-title">M′</text>
+  <path d="M176 340 H205 V700 H1485 V520" class="feature"/>
+  <text x="806" y="696" class="tiny center">residual feature skip</text>
+
+  <!-- (b) behavior -->
+  <rect x="35" y="748" width="1730" height="267" rx="18" fill="#FFF9F1" stroke="#E8B46A" stroke-width="3"/>
+  <text x="62" y="794" class="panel">(b) Expert-behavior output</text>
+  <rect x="96" y="843" width="282" height="64" rx="10" fill="#FFFFFF" stroke="#65727A" stroke-width="3"/>
+  <text x="237" y="876" class="box-sub">E<tspan baseline-shift="sub" font-size="19">d</tspan>(M), E<tspan baseline-shift="sub" font-size="19">c</tspan>(M), E<tspan baseline-shift="sub" font-size="19">s</tspan>(M)</text>
+  <path d="M378 875 H449" class="derived"/>
+  <rect x="449" y="839" width="260" height="72" rx="10" fill="#FFFFFF" stroke="#65727A" stroke-width="3"/>
+  <text x="579" y="876" class="box-sub">e<tspan baseline-shift="sub" font-size="19">k</tspan> = Mean(|E<tspan baseline-shift="sub" font-size="19">k</tspan>|)</text>
+  <path d="M709 875 H780" class="derived"/>
+  <circle cx="814" cy="875" r="29" class="node"/><text x="814" y="877" class="box-title">×</text>
+  <path d="M843 875 H902" class="behavior"/>
+  <rect x="902" y="839" width="230" height="72" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="3"/>
+  <text x="1017" y="876" class="box-sub">Normalize</text>
+  <path d="M1132 875 H1202" class="behavior"/>
+  <rect x="1202" y="839" width="80" height="72" rx="10" fill="#FFF0D9" stroke="#A85208" stroke-width="3"/><text x="1242" y="876" class="box-title">ρ</text>
+  <path d="M1282 875 H1350" class="behavior"/>
+  <rect x="1350" y="839" width="305" height="72" rx="10" fill="#FFF0D9" stroke="#A85208" stroke-width="3"/>
+  <text x="1502" y="876" class="box-sub">t = Concat(π, ρ) ∈ R²ᴱ, E=3</text>
+  <rect x="682" y="811" width="205" height="42" rx="8" fill="#FFF0D9" stroke="#D97706" stroke-width="2.5"/>
+  <text x="784" y="833" class="tiny center" fill="#B45309">π from GCR</text>
+  <path d="M887 832 H914 V846" class="behavior"/>
+  <text x="1017" y="960" class="small center" fill="#B45309">ρ = Normalize(π ⊙ e)</text>
+  <text x="1560" y="960" class="tiny center">orange dashed: behavior guidance</text>
+</svg>

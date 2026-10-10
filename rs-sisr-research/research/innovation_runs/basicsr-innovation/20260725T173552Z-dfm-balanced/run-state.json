@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260725T173552Z-dfm-balanced",
+  "created_at": "2026-07-25T17:35:52Z",
+  "updated_at": "2026-07-25T18:09:51Z",
+  "workspace": "C:\\Users\\64867\\Documents\\rs_work",
+  "run_dir": "C:\\Users\\64867\\Documents\\rs_work\\work\\basicsr-innovation\\20260725T173552Z-dfm-balanced",
+  "status": "complete",
+  "sources": [
+    {
+      "value": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok",
+      "fingerprint": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89"
+    },
+    {
+      "value": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\comparative experiment\\mambair,mambairv2\\options\\train_MambaIR_SR_x4.yml",
+      "fingerprint": "sha256:aa2e0f05d961c3cf8df09042a5d97adf22fbb42e82fce52a3b1aac4a8349f9d1"
+    },
+    {
+      "value": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\小论文-720版.docx",
+      "fingerprint": "sha256:fe70ee5742db6192a208d1b655704c46be215085f0a5db96be3d586dcbbf1ddb"
+    }
+  ],
+  "invalidated_stages": [],
+  "history": [
+    {
+      "at": "2026-07-25T17:35:52Z",
+      "event": "initialized",
+      "status": "intake"
+    },
+    {
+      "at": "2026-07-25T17:46:55Z",
+      "event": "transition",
+      "from": "intake",
+      "to": "awaiting-design-approval",
+      "reason": "Design artifacts validated; waiting for explicit user approval of S1+S2 dual-track strategy."
+    },
+    {
+      "at": "2026-07-25T17:49:52Z",
+      "event": "transition",
+      "from": "awaiting-design-approval",
+      "to": "design-approved",
+      "reason": "User explicitly approved S1+S2 dual-track design."
+    },
+    {
+      "at": "2026-07-25T17:49:52Z",
+      "event": "transition",
+      "from": "design-approved",
+      "to": "screening",
+      "reason": "Invoking find-basicsr-innovation-gaps after validated approval."
+    },
+    {
+      "at": "2026-07-25T17:59:03Z",
+      "event": "transition",
+      "from": "screening",
+      "to": "screening-complete",
+      "reason": "Validated 12-candidate ledger; C02 and C01 survived with scores 74.885 and 74.12."
+    },
+    {
+      "at": "2026-07-25T17:59:04Z",
+      "event": "transition",
+      "from": "screening-complete",
+      "to": "planning",
+      "reason": "Invoking plan-basicsr-innovation for the two validated survivors."
+    },
+    {
+      "at": "2026-07-25T18:09:51Z",
+      "event": "transition",
+      "from": "planning",
+      "to": "complete",
+      "reason": "Validated screening artifacts and completed decision-complete implementation, experiment, and acceptance plans; C02 planning-only structural evidence recorded."
+    }
+  ],
+  "warnings": []
+}

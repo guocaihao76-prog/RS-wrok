@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260729T163052Z-634761a5",
+  "created_at": "2026-07-29T16:52:00Z",
+  "source_fingerprints": {
+    "repository": "git:9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5:worktree:cbbdd270a15fe296",
+    "baseline_config": "sha256:0b429d3119cf13080185dfa277c158f2d35768dbd1046ab9acd20a489d156ef8",
+    "paper": "sha256:6ded849b6a056507726a4e3715a986cfefcc24ca8ca9cbec1a2083f5c32a4629"
+  },
+  "input_artifacts": ["candidate-ledger.json"],
+  "output_artifacts": ["evidence-index.json"],
+  "status": "verified",
+  "warnings": ["The two external GitHub repositories expose no root license file; no code will be copied."],
+  "evidence": [
+    {"id": "E01", "type": "local_idea_brief", "path": "C:/Users/64867/Documents/Codex/2026-07-29/ban/outputs/swinir-directional-frequency-rfa-idea-brief.md", "fingerprint": "sha256:6ded849b6a056507726a4e3715a986cfefcc24ca8ca9cbec1a2083f5c32a4629", "accessed": "2026-07-30", "claim_supported": "Residual-increment aggregation and directional-frequency depth routing hypothesis."},
+    {"id": "E02", "type": "official_code_repository", "url": "https://github.com/pcestola/DWTSRNet", "commit": "9ee2df5827fb3ed9a55ff412bf46068705a3deca", "accessed": "2026-07-29", "claim_supported": "Haar DWT exposes directional low/high subbands in PyTorch SR code.", "license_status": "No root license found; algorithmic reference only."},
+    {"id": "E03", "type": "local_source_code", "path": "basicsr/archs/efmsr_arch.py", "fingerprint": "git:9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5", "accessed": "2026-07-30", "claim_supported": "Six sequential residual AllMEPAGroup blocks with depths4/4/4/6/6/6 and no cross-group fusion."},
+    {"id": "E04", "type": "official_code_repository", "url": "https://github.com/SamJ404/SymSwin_master", "commit": "d81164c602aff9029e8bed2974c24d201b6de467", "accessed": "2026-07-29", "claim_supported": "SWT/UWT is used as an auxiliary loss, which would change the frozen L1-only protocol.", "license_status": "No root license found; algorithmic reference only."},
+    {"id": "E05", "type": "user_reported_experiment", "url": null, "accessed": "2026-07-30", "claim_supported": "User reports SFB effective and Spatial-MoE ineffective.", "verification": "No repository log supplied; excluded from paper results and novelty claims."}
+  ]
+}

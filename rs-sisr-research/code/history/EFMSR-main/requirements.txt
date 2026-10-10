@@ -1,0 +1,15 @@
+scipy
+tqdm
+pyyaml
+numpy
+opencv-python
+requests
+einops
+timm
+lmdb
+seaborn
+ultralytics-thop
+fvcore
+tb-nightly
+torch==2.1.1+cu118
+torchvision

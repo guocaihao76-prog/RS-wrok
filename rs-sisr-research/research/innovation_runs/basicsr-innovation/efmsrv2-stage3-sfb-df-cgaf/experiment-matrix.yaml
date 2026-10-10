@@ -1,0 +1,50 @@
+schema_version: "1.0"
+run_id: "20260729T163052Z-634761a5"
+baseline_commit: "9c1fa616bf2b33d50f3426e17f3e90865f2aa7f5"
+fixed_protocol:
+  scale: 4
+  dataset: AID
+  gt_crop: 192
+  lr_crop: 48
+  loss: L1Loss
+  total_iter: 420000
+  ema_decay: 0.999
+  batch_per_gpu: 6
+  crop_border: 4
+  test_y_channel: true
+  checkpoint_key: params_ema
+experiments:
+  - id: structural_none
+    factor: cross_group_aggregation=none
+    seed: 10
+    purpose: checkpoint and forward compatibility with SFB-only
+    stop: any state-dict key mismatch or output mismatch
+  - id: formal_sfb_baseline
+    config: options/train/train_EFMSRv2_SFB_AID_x4.yml
+    factor: no CGAF
+    seed: 10
+    purpose: matched baseline from iter0
+  - id: cgaf_uniform
+    config: options/train/train_EFMSRv2_SFB_DFCGAF_Uniform_AID_x4.yml
+    factor: uniform gate
+    seed: 10
+    go: mean validation PSNR or SSIM exceeds matched SFB baseline without non-finite training
+    stop: no baseline advantage at final matched checkpoint
+  - id: cgaf_channel
+    config: options/train/train_EFMSRv2_SFB_DFCGAF_Channel_AID_x4.yml
+    factor: channel gate
+    seed: 10
+    go: exceeds uniform on PSNR or SSIM with resource overhead within advisory budget
+    stop: does not exceed uniform
+  - id: cgaf_dwt
+    config: options/train/train_EFMSRv2_SFB_DFCGAF_DWT_AID_x4.yml
+    factor: dwt gate
+    seed: 10
+    go: exceeds uniform on PSNR or SSIM and LPIPS relative regression is at most 1 percent
+    stop: does not exceed uniform or violates numerical/resource limits
+confirmatory:
+  enabled_after_seed10_go: true
+  seeds: [42, 43, 44]
+  variants: [formal_sfb_baseline, cgaf_uniform, cgaf_dwt]
+  controls: all fixed_protocol fields and identical hardware
+metrics: [PSNR, SSIM, LPIPS, Params, FLOPs, peak_VRAM, throughput, median_latency, p95_latency]

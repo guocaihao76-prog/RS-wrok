@@ -1,0 +1,1338 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260725T173552Z-dfm-balanced",
+  "created_at": "2026-07-25T18:00:32Z",
+  "source_fingerprints": {
+    "repository": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89",
+    "baseline_config": "sha256:aa2e0f05d961c3cf8df09042a5d97adf22fbb42e82fce52a3b1aac4a8349f9d1",
+    "paper": "sha256:fe70ee5742db6192a208d1b655704c46be215085f0a5db96be3d586dcbbf1ddb"
+  },
+  "input_artifacts": [
+    "C:\\Users\\64867\\Documents\\rs_work\\work\\basicsr-innovation\\20260725T173552Z-dfm-balanced\\candidate-ledger.json"
+  ],
+  "output_artifacts": [
+    "C:\\Users\\64867\\Documents\\rs_work\\work\\basicsr-innovation\\20260725T173552Z-dfm-balanced\\ranked-survivors.json"
+  ],
+  "status": "screening-complete",
+  "warnings": [
+    "所有质量变化均为待验证假设，不能写入论文结果表。",
+    "S1 的延迟硬门槛必须在 Linux RTX 4090 上按 matched MambaIR 协议确认；本地 RTX 4060 只能做结构与相对趋势检查。",
+    "S2 的 31.15 dB 是目标门槛，不是预测结果。"
+  ],
+  "weights": {
+    "quality": 0.4,
+    "novelty": 0.2,
+    "feasibility": 0.15,
+    "compute": 0.15,
+    "inference": 0.1
+  },
+  "budgets": {
+    "params_pct": 15.0,
+    "flops_pct": 15.0,
+    "vram_pct": 15.0,
+    "latency_pct": 15.0
+  },
+  "hard_limits": {},
+  "threshold": 65.0,
+  "ranked_candidates": [
+    {
+      "id": "C02",
+      "title": "Partial Large-Kernel Recurrent Detail-State SR",
+      "direction": "architecture",
+      "strategy_track": "S2",
+      "novelty_label": "known_combination",
+      "hypothesis": "纯 CNN 主干若只在 1/4 通道上执行大核空间混合，并把跨块高频新增量压缩成显式 detail state 递推，可在 5M 参数和 0.4× MambaIR 延迟内保留遥感小目标与边缘恢复能力。",
+      "mechanism": "每个 PDLK block 接收 feature 和 16 通道 detail state；partial depthwise 17×17 建模较大局部上下文，3×3 depthwise high-pass 提取本块新增细节，sigmoid 有界的 alpha/beta 更新 state，1×1 投影写回 feature。十六个块后只使用一次 Conv2d(64,48,3)+PixelShuffle(4)。",
+      "bottleneck_ids": [
+        "B01",
+        "B05",
+        "B10",
+        "B12"
+      ],
+      "evidence": [
+        {
+          "ref": "E05",
+          "claim": "PLKSR 证明 partial large-kernel 是高效 SR 的可行算子基线。"
+        },
+        {
+          "ref": "E06",
+          "claim": "PLKSR 官方 MIT 代码提供可核验的工程参考，但本候选不复制代码。"
+        },
+        {
+          "ref": "local:paper-code-map.json#C02",
+          "claim": "当前论文的 detail residual 定义可重构为跨块状态，而不是外挂频率模块。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/detail_state_plksr_arch.py",
+          "symbol": "PartialLargeKernelMixer.forward",
+          "insertion": "新建 partial 17×17 depthwise mixer；输入输出均为 B×64×H×W。"
+        },
+        {
+          "path": "mambair_6_my/basicsr/archs/detail_state_plksr_arch.py",
+          "symbol": "DetailStateBlock.forward",
+          "insertion": "实现 (feature,state)->(feature,state) 的十六块递推。"
+        },
+        {
+          "path": "mambair_6_my/basicsr/archs/detail_state_plksr_arch.py",
+          "symbol": "ARCH_REGISTRY['DetailStatePLKSR']",
+          "insertion": "新建 x4 纯 CNN 网络入口。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "float32 B×3×H×W -> float32 B×3×4H×4W",
+        "feature": "每块 B×64×H×W -> B×64×H×W",
+        "state": "首块零状态 B×16×H×W；每块输出同形状和 dtype/device",
+        "update": "state_next = sigmoid(beta)·state + sigmoid(alpha)·highpass(feature_partial)",
+        "reconstruction": "单一 Conv2d(64,48,3,1,1)+PixelShuffle(4)，与 bicubic residual 的 matched control 分开消融",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "AID 目标 >=31.15 dB；未测。",
+        "SSIM": "相对选定轻量 CNN matched baseline 不下降；未测。",
+        "LPIPS": "相对选定轻量 CNN matched baseline 不劣于 0.002；未测。",
+        "Params": "绝对值 2.0M-4.8M，必须 <=5.0M。",
+        "latency": "RTX 4090 median 相对 MambaIR 0.15-0.40，必须 <=0.40。"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": -90.0,
+          "max": -76.7
+        },
+        "flops_pct": {
+          "min": -90.0,
+          "max": -70.0
+        },
+        "vram_pct": {
+          "min": -85.0,
+          "max": -55.0
+        },
+        "latency_pct": {
+          "min": -85.0,
+          "max": -60.0
+        },
+        "basis": "相对 20.57M MambaIR；64 通道、16 blocks、partial_ratio=0.25、state_channels=16、单 PixelShuffle x4，最终以统一 profiler 实测。"
+      },
+      "implementation_risks": [
+        "17×17 depthwise 在不同 CUDA/cuDNN 版本上的真实延迟可能非单调。",
+        "显式 tuple state 不应传入 nn.Sequential，需在网络 loop 中管理。",
+        "必须验证 ONNX 导出只含标准 Conv/Pool/Sigmoid/PixelShuffle 算子。"
+      ],
+      "training_risks": [
+        "从头训练 50k 的早期排名方差高。",
+        "state 更新若长期饱和会退化成普通残差 CNN。"
+      ],
+      "falsifying_experiment": {
+        "factor": "在同一个 64通道/16块 CNN matched baseline 上，只加入 recurrent detail state；partial large-kernel 先固定。",
+        "proxy": "seed=42，固定 AID 子集，baseline/candidate 各 50k iterations。",
+        "kill_if": "AID PSNR <31.15 dB，Params >5.0M，RTX 4090 median latency >0.40× MambaIR，或 50k 内出现 state 饱和比例 >90%。"
+      },
+      "scores": {
+        "quality": 4.3,
+        "novelty": 4.2,
+        "feasibility": 4.4,
+        "compute": 4.7,
+        "inference": 4.8
+      },
+      "confidence": "medium",
+      "status": "active",
+      "kill_reason": "",
+      "base_score": 88.1,
+      "confidence_factor": 0.85,
+      "final_score": 74.885,
+      "budget_warnings": []
+    },
+    {
+      "id": "C01",
+      "title": "Frozen-Route Shared Haar Adapter MambaIR",
+      "direction": "architecture",
+      "strategy_track": "S1",
+      "novelty_label": "known_combination",
+      "hypothesis": "在六个残差组之间学习固定 top-2 频率写回位置，并共享一个低秩 Haar 细节适配器，同时把两个被选组各削减一个 VSSBlock，可在不高于原 MambaIR 参数和延迟的前提下把频率容量集中到最有效的深层状态更新。",
+      "mechanism": "训练阶段以 straight-through top-k 组掩码评估共享适配器，评估和部署阶段冻结两个组索引；适配器仅处理 group state update 的 detail residual，使用 3C→48→3C 的低秩子带混合并近零写回。深度从 [6,6,6,6,6,6] 改为 [6,6,6,6,5,5] 形成固定预算。",
+      "bottleneck_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B05",
+        "B10"
+      ],
+      "evidence": [
+        {
+          "ref": "E01",
+          "claim": "MambaIR 的状态空间主干与局部增强基线。"
+        },
+        {
+          "ref": "E03",
+          "claim": "已有 FMSR 覆盖一般性的 Mamba+频率选择，因此本候选必须以固定预算、跨组共享和冻结路由形成差异。"
+        },
+        {
+          "ref": "local:bottleneck-report.md#B02-B03",
+          "claim": "六组独立 3C→3C 混合是参数和部署过密的直接瓶颈。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/routed_frequency_mambair_arch.py",
+          "symbol": "SharedHaarDetailAdapter.__init__/forward",
+          "insertion": "新建共享低秩 Haar 适配器；由 RoutedFrequencyMambaIR 持有唯一实例。"
+        },
+        {
+          "path": "mambair_6_my/basicsr/archs/routed_frequency_mambair_arch.py",
+          "symbol": "RoutedResidualGroup.forward",
+          "insertion": "复用 mambair_arch.py:614-637 的 group state update 位置，在 self.conv 前写回 detail adapter 输出。"
+        },
+        {
+          "path": "mambair_6_my/basicsr/archs/routed_frequency_mambair_arch.py",
+          "symbol": "ARCH_REGISTRY['RoutedFrequencyMambaIR']",
+          "insertion": "新架构入口，加载 net_g_295000.pth 时执行显式迁移。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "float32 B×3×H×W -> float32 B×3×4H×4W",
+        "group": "B×(H·W)×180 -> B×(H·W)×180",
+        "adapter": "detail B×180×H×W -> delta B×180×H×W；奇数 H/W 反射补齐后精确裁回",
+        "residual": "delta 近零初始化；未路由组严格等价于无频率支路",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "AID 相对 matched MambaIR 的目标为 >= +0.03 dB；未测。",
+        "SSIM": "不低于 matched MambaIR 的三种子均值；未测。",
+        "LPIPS": "不劣于 matched MambaIR 超过 0.002；未测。",
+        "Params": "绝对值 18.9M-20.3M，必须 <=20.57M。",
+        "latency": "RTX 4090 median 相对值 0.90-1.00，必须 <=1.00。"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": -8.0,
+          "max": -1.3
+        },
+        "flops_pct": {
+          "min": -8.0,
+          "max": -1.0
+        },
+        "vram_pct": {
+          "min": -8.0,
+          "max": 0.0
+        },
+        "latency_pct": {
+          "min": -10.0,
+          "max": 0.0
+        },
+        "basis": "删除 2/36 个 VSSBlock，新增一个共享 3C→48→3C 低秩适配器和 6 个标量路由 logit；最终以 profile_network.py 实测为准。"
+      },
+      "implementation_risks": [
+        "训练态 soft/straight-through 路由与冻结部署图必须输出一致的 top-2 索引。",
+        "原 checkpoint 的两个尾部 VSSBlock 需要显式丢弃清单，不能用未记录的 strict=False。",
+        "mamba_ssm 在本机不可用，完整结构构造和测速需服务器再次授权后执行。"
+      ],
+      "training_risks": [
+        "静态路由 logit 可能早期塌缩到同一深层模式。",
+        "削减两块可能抵消频率适配器带来的质量收益。"
+      ],
+      "falsifying_experiment": {
+        "factor": "仅改变 fixed-budget routed shared adapter；损失、数据、重建方式和预算保持一致。",
+        "proxy": "seed=42，固定 AID 子集，baseline/candidate 各 50k iterations。",
+        "kill_if": "AID PSNR 增量 <+0.03 dB，Params >20.57M，或 RTX 4090 median latency >1.00× matched MambaIR；任一即淘汰。"
+      },
+      "scores": {
+        "quality": 4.5,
+        "novelty": 4.2,
+        "feasibility": 3.8,
+        "compute": 4.8,
+        "inference": 4.3
+      },
+      "confidence": "medium",
+      "status": "active",
+      "kill_reason": "",
+      "base_score": 87.2,
+      "confidence_factor": 0.85,
+      "final_score": 74.12,
+      "budget_warnings": []
+    },
+    {
+      "id": "C10",
+      "title": "Trainable Frequency Loss Revival",
+      "direction": "frequency",
+      "strategy_track": "S1",
+      "novelty_label": "project_new",
+      "hypothesis": "启用 YAML 中的 freq_opt 可直接提高高频质量。",
+      "mechanism": "让 SRModel 读取 freq_opt 并把 FrequencyLoss 加到总损失。",
+      "bottleneck_ids": [
+        "B01",
+        "B06"
+      ],
+      "evidence": [
+        {
+          "ref": "local:paper-code-map.json#C08",
+          "claim": "当前 freq_opt 是死配置，实际训练为 L1-only。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/models/sr_model.py",
+          "symbol": "SRModel.init_training_settings/optimize_parameters",
+          "insertion": "读取并累加 freq_opt。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "输出形状不变",
+        "module": "loss scalar",
+        "residual": "不适用",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "不确定",
+        "SSIM": "不确定",
+        "LPIPS": "不确定",
+        "Params": "不变",
+        "latency": "推理不变"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "flops_pct": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "vram_pct": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "latency_pct": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "basis": "仅训练损失改变，推理图不变。"
+      },
+      "implementation_risks": [
+        "会把历史死配置误当成既有实验。"
+      ],
+      "training_risks": [
+        "结构与训练变量混杂。"
+      ],
+      "falsifying_experiment": {
+        "factor": "FrequencyLoss",
+        "proxy": "只可作为独立附加实验",
+        "kill_if": "进入正式结构比较"
+      },
+      "scores": {
+        "quality": 2.5,
+        "novelty": 0.5,
+        "feasibility": 4.5,
+        "compute": 5.0,
+        "inference": 5.0
+      },
+      "confidence": "high",
+      "status": "killed",
+      "kill_reason": "首个致命原因是正式协议冲突：启用 FrequencyLoss 会把训练配方与结构变量同时改变，不符合 L1-only 结构比较。",
+      "base_score": 60.5,
+      "confidence_factor": 1.0,
+      "final_score": 60.5,
+      "budget_warnings": []
+    },
+    {
+      "id": "C11",
+      "title": "Bicubic Residual Reparameterization Only",
+      "direction": "module_refinement",
+      "strategy_track": "S1",
+      "novelty_label": "project_new",
+      "hypothesis": "只把原 MambaIR 改成预测 bicubic residual 即可提高 PSNR。",
+      "mechanism": "网络输出加 bicubic(x)，其余主干完全不变。",
+      "bottleneck_ids": [
+        "B09"
+      ],
+      "evidence": [
+        {
+          "ref": "local:mambair_arch.py:922-955",
+          "claim": "当前 DFM-Mamba 已包含该重建方式。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "MambaIR.forward",
+          "insertion": "沿用 mambair_arch.py:923-951。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "B×3×H×W -> B×3×4H×4W",
+        "module": "RGB residual",
+        "residual": "out + bicubic(x)",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "可能小幅变化",
+        "SSIM": "可能小幅变化",
+        "LPIPS": "不确定",
+        "Params": "不变",
+        "latency": "小幅增加"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": 0.0,
+          "max": 0.0
+        },
+        "flops_pct": {
+          "min": 0.0,
+          "max": 0.5
+        },
+        "vram_pct": {
+          "min": 0.0,
+          "max": 2.0
+        },
+        "latency_pct": {
+          "min": 0.0,
+          "max": 3.0
+        },
+        "basis": "只增加一次 bicubic 插值和加法。"
+      },
+      "implementation_risks": [
+        "若未设 matched control 会继续污染归因。"
+      ],
+      "training_risks": [
+        "checkpoint 直接迁移时输出分布改变。"
+      ],
+      "falsifying_experiment": {
+        "factor": "仅重建参数化",
+        "proxy": "matched control",
+        "kill_if": "机制已存在于当前代码"
+      },
+      "scores": {
+        "quality": 2.5,
+        "novelty": 0.0,
+        "feasibility": 5.0,
+        "compute": 5.0,
+        "inference": 4.5
+      },
+      "confidence": "high",
+      "status": "killed",
+      "kill_reason": "首个致命原因是基线重复：bicubic residual 已存在于当前 mambair_arch.py:922-955，单独采用它不是新候选，只能作为 matched reconstruction control。",
+      "base_score": 59.0,
+      "confidence_factor": 1.0,
+      "final_score": 59.0,
+      "budget_warnings": []
+    },
+    {
+      "id": "C07",
+      "title": "SAFMN Plus Wavelet Texture Gate",
+      "direction": "detail_texture",
+      "strategy_track": "S3",
+      "novelty_label": "known_combination",
+      "hypothesis": "SAFMN 的多尺度调制叠加 DWT 纹理门控可提升细节。",
+      "mechanism": "在 SAFMN block 后加入与当前 DFM 同类的三门控 Haar 高频写回。",
+      "bottleneck_ids": [
+        "B01",
+        "B12"
+      ],
+      "evidence": [
+        {
+          "ref": "E07",
+          "claim": "SAFMN 已实现高效多尺度特征调制。"
+        },
+        {
+          "ref": "E08",
+          "claim": "官方实现可用作工程参考。"
+        },
+        {
+          "ref": "local:mambair_arch.py:209-245",
+          "claim": "当前项目已有 DWT 三门控写回。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/safmn_wavelet_arch.py",
+          "symbol": "SAFMNWaveletBlock.forward",
+          "insertion": "新建 SAFMN 后置 DWT 门控。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "B×3×H×W -> B×3×4H×4W",
+        "module": "B×C×H×W -> B×C×H×W",
+        "residual": "SAFMN输出加DWT增量",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "可能小幅上升",
+        "SSIM": "可能上升",
+        "LPIPS": "不确定",
+        "Params": "上升",
+        "latency": "上升"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": -90.0,
+          "max": -60.0
+        },
+        "flops_pct": {
+          "min": -90.0,
+          "max": -50.0
+        },
+        "vram_pct": {
+          "min": -85.0,
+          "max": -40.0
+        },
+        "latency_pct": {
+          "min": -80.0,
+          "max": -40.0
+        },
+        "basis": "相对 full MambaIR，但相对 SAFMN 基线是正开销。"
+      },
+      "implementation_risks": [
+        "容易退化成模块堆叠。"
+      ],
+      "training_risks": [
+        "多尺度调制和波门控功能重叠。"
+      ],
+      "falsifying_experiment": {
+        "factor": "SAFMN后加DWT",
+        "proxy": "50k",
+        "kill_if": "无法隔离出区别于当前DFM的机制"
+      },
+      "scores": {
+        "quality": 3.3,
+        "novelty": 1.5,
+        "feasibility": 4.0,
+        "compute": 4.0,
+        "inference": 4.0
+      },
+      "confidence": "medium",
+      "status": "killed",
+      "kill_reason": "首个致命原因是基线机制重复：候选只是把已公开 SAFMN 与本项目现有 DWT 三门控串联，没有新的数据流或交互假设，属于原问题中的模块堆叠。",
+      "base_score": 64.4,
+      "confidence_factor": 0.85,
+      "final_score": 54.74,
+      "budget_warnings": []
+    },
+    {
+      "id": "C06",
+      "title": "Width-Reduced MambaIRv2-Light Substitution",
+      "direction": "module_refinement",
+      "strategy_track": "S2",
+      "novelty_label": "project_new",
+      "hypothesis": "直接把主干换成 MambaIRv2-Light 并缩窄通道可降低参数。",
+      "mechanism": "使用现有 ARCH_REGISTRY['MambaIRv2Light']，embed_dim=48、depths=[5,5,5,5]。",
+      "bottleneck_ids": [
+        "B05",
+        "B12"
+      ],
+      "evidence": [
+        {
+          "ref": "local:options/train/mambairv2/train_MambaIRv2_lightSR_x4.yml",
+          "claim": "仓库已有该配置和架构。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambairv2light_arch.py",
+          "symbol": "ARCH_REGISTRY['MambaIRv2Light']",
+          "insertion": "直接复用现有入口。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "B×3×H×W -> B×3×4H×4W",
+        "module": "保持现有 MambaIRv2Light 合同",
+        "residual": "现有实现",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "未知",
+        "SSIM": "未知",
+        "LPIPS": "未知",
+        "Params": "下降",
+        "latency": "仍依赖Mamba核"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": -90.0,
+          "max": -50.0
+        },
+        "flops_pct": {
+          "min": -90.0,
+          "max": -40.0
+        },
+        "vram_pct": {
+          "min": -80.0,
+          "max": -30.0
+        },
+        "latency_pct": {
+          "min": -70.0,
+          "max": -10.0
+        },
+        "basis": "现有 light 配置相对 full MambaIR 的宽深缩减。"
+      },
+      "implementation_risks": [
+        "仍依赖 mamba_ssm/scan 路径。"
+      ],
+      "training_risks": [
+        "缩宽可能带来显著质量下降。"
+      ],
+      "falsifying_experiment": {
+        "factor": "只换现有轻量基线",
+        "proxy": "50k",
+        "kill_if": "仍依赖专用Mamba算子"
+      },
+      "scores": {
+        "quality": 2.8,
+        "novelty": 0.5,
+        "feasibility": 4.0,
+        "compute": 4.0,
+        "inference": 2.5
+      },
+      "confidence": "high",
+      "status": "killed",
+      "kill_reason": "首个致命原因是基线重复：仓库已包含同名 MambaIRv2Light 架构与 x4 配置，直接缩宽没有项目创新，且仍未解决专用 Mamba 算子依赖。",
+      "base_score": 53.4,
+      "confidence_factor": 1.0,
+      "final_score": 53.4,
+      "budget_warnings": []
+    },
+    {
+      "id": "C04",
+      "title": "Parallel Frequency-Selection Mamba Branch",
+      "direction": "frequency",
+      "strategy_track": "S1",
+      "novelty_label": "domain_adaptation",
+      "hypothesis": "并行频率选择分支与 VSSM 融合可增强遥感纹理。",
+      "mechanism": "在每个 stage 并行执行 frequency selection、VSSM 和 hybrid gate 后融合。",
+      "bottleneck_ids": [
+        "B01",
+        "B10"
+      ],
+      "evidence": [
+        {
+          "ref": "E03",
+          "claim": "FMSR 已在 RSISR 实现 Frequency Selection、VSSM、Hybrid Gate 和多级融合。"
+        },
+        {
+          "ref": "E04",
+          "claim": "官方代码公开了对应实现。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "ResidualGroup.forward",
+          "insertion": "在 mambair_arch.py:618-631 添加并行频率路径。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "B×3×H×W -> B×3×4H×4W",
+        "module": "B×180×H×W -> B×180×H×W",
+        "residual": "并行融合后组残差",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "可能上升",
+        "SSIM": "可能上升",
+        "LPIPS": "不确定",
+        "Params": "上升",
+        "latency": "上升"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": 8.0,
+          "max": 25.0
+        },
+        "flops_pct": {
+          "min": 10.0,
+          "max": 35.0
+        },
+        "vram_pct": {
+          "min": 8.0,
+          "max": 25.0
+        },
+        "latency_pct": {
+          "min": 10.0,
+          "max": 40.0
+        },
+        "basis": "并行分支和多级融合的结构下界。"
+      },
+      "implementation_risks": [
+        "与现有 FMSR 结构边界难以区分。"
+      ],
+      "training_risks": [
+        "分支竞争导致门控塌缩。"
+      ],
+      "falsifying_experiment": {
+        "factor": "单组频率并行分支",
+        "proxy": "20k exploratory",
+        "kill_if": "无法形成不同于 FMSR 的机制与消融"
+      },
+      "scores": {
+        "quality": 3.5,
+        "novelty": 0.8,
+        "feasibility": 3.0,
+        "compute": 1.5,
+        "inference": 1.0
+      },
+      "confidence": "high",
+      "status": "killed",
+      "kill_reason": "首个致命原因是文献重复：FMSR 已在同一 RSISR 场景组合 Frequency Selection、VSSM、Hybrid Gate 与多级融合，本候选没有实质机制差异。",
+      "base_score": 46.7,
+      "confidence_factor": 1.0,
+      "final_score": 46.7,
+      "budget_warnings": [
+        "flops_pct upper-bound overhead 35.00% exceeds advisory budget 15.00%",
+        "latency_pct upper-bound overhead 40.00% exceeds advisory budget 15.00%",
+        "params_pct upper-bound overhead 25.00% exceeds advisory budget 15.00%",
+        "vram_pct upper-bound overhead 25.00% exceeds advisory budget 15.00%"
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Corrected Six-Group Dense DWT-DFM",
+      "direction": "frequency",
+      "strategy_track": "S1",
+      "novelty_label": "project_new",
+      "hypothesis": "保留六组 DWT-DFM，仅修正 FLOPs 公式和监控同步即可维持当前质量。",
+      "mechanism": "继续在每个 ResidualGroup 使用独立 3C→3C pointwise 子带混合，只关闭 .item() 监控。",
+      "bottleneck_ids": [
+        "B04",
+        "B08"
+      ],
+      "evidence": [
+        {
+          "ref": "local:mambair_arch.py:93-95",
+          "claim": "当前实现确实为每组 3C→3C。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "DetailFrequencyEnhance.forward/ResidualGroup.flops",
+          "insertion": "修正监控和 FLOPs 公式。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "B×3×H×W -> B×3×4H×4W",
+        "module": "B×180×H×W -> B×180×H×W",
+        "residual": "沿用当前写回",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "近似当前 DFM-Mamba",
+        "SSIM": "近似不变",
+        "LPIPS": "近似不变",
+        "Params": "约22.67M",
+        "latency": "关闭同步后下降"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": 9.5,
+          "max": 10.5
+        },
+        "flops_pct": {
+          "min": 3.0,
+          "max": 8.0
+        },
+        "vram_pct": {
+          "min": 2.0,
+          "max": 10.0
+        },
+        "latency_pct": {
+          "min": 0.0,
+          "max": 10.0
+        },
+        "basis": "当前论文表值和代码参数解析。"
+      },
+      "implementation_risks": [
+        "只能修复测量污染，不能消除模型本身重复容量。"
+      ],
+      "training_risks": [
+        "质量收益仍可能只有约+0.015 dB。"
+      ],
+      "falsifying_experiment": {
+        "factor": "只关闭监控同步",
+        "proxy": "统一 profiler",
+        "kill_if": "参数仍高于20.57M"
+      },
+      "scores": {
+        "quality": 2.0,
+        "novelty": 1.0,
+        "feasibility": 5.0,
+        "compute": 1.5,
+        "inference": 2.5
+      },
+      "confidence": "high",
+      "status": "killed",
+      "kill_reason": "首个致命原因是硬预算失败：代码解析下限约22.52M，已高于 S1 的20.57M参数上限；关闭监控只能降延迟，不能降参数。",
+      "base_score": 44.5,
+      "confidence_factor": 1.0,
+      "final_score": 44.5,
+      "budget_warnings": []
+    },
+    {
+      "id": "C08",
+      "title": "Global Cross-Scale Transformer SR",
+      "direction": "architecture",
+      "strategy_track": "S2",
+      "novelty_label": "domain_adaptation",
+      "hypothesis": "全局跨尺度注意力能改善大场景一致性。",
+      "mechanism": "在全分辨率 LR 特征上执行全局 self-attention 和跨尺度 token fusion。",
+      "bottleneck_ids": [
+        "B01",
+        "B12"
+      ],
+      "evidence": [
+        {
+          "ref": "local:design-brief.json",
+          "claim": "S2 明确禁止全局二次注意力。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/global_transformer_sr_arch.py",
+          "symbol": "GlobalCrossScaleAttention.forward",
+          "insertion": "拟新增全局注意力主干。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "B×3×H×W -> B×3×4H×4W",
+        "module": "B×HW×C -> B×HW×C",
+        "residual": "token residual",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "可能上升",
+        "SSIM": "可能上升",
+        "LPIPS": "不确定",
+        "Params": "可控",
+        "latency": "随HW二次增长"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": -85.0,
+          "max": -50.0
+        },
+        "flops_pct": {
+          "min": -20.0,
+          "max": 200.0
+        },
+        "vram_pct": {
+          "min": 10.0,
+          "max": 300.0
+        },
+        "latency_pct": {
+          "min": -20.0,
+          "max": 200.0
+        },
+        "basis": "注意力矩阵为 (HW)²。"
+      },
+      "implementation_risks": [
+        "120×120输入已产生大注意力矩阵。"
+      ],
+      "training_risks": [
+        "8GB 本地显存易 OOM。"
+      ],
+      "falsifying_experiment": {
+        "factor": "全局注意力",
+        "proxy": "shape/VRAM",
+        "kill_if": "出现二次复杂度"
+      },
+      "scores": {
+        "quality": 3.5,
+        "novelty": 2.0,
+        "feasibility": 1.5,
+        "compute": 0.5,
+        "inference": 0.5
+      },
+      "confidence": "high",
+      "status": "killed",
+      "kill_reason": "首个致命原因是硬约束失败：全局注意力的 (HW)² 复杂度直接违反 S2 禁止 quadratic global attention 的部署要求。",
+      "base_score": 43.0,
+      "confidence_factor": 1.0,
+      "final_score": 43.0,
+      "budget_warnings": [
+        "flops_pct upper-bound overhead 200.00% exceeds advisory budget 15.00%",
+        "latency_pct upper-bound overhead 200.00% exceeds advisory budget 15.00%",
+        "vram_pct upper-bound overhead 300.00% exceeds advisory budget 15.00%"
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Deformable Sparse Frequency Sampler",
+      "direction": "new_module",
+      "strategy_track": "S1",
+      "novelty_label": "possible_literature_novelty",
+      "hypothesis": "可变形采样只计算显著高频位置能减少频率分支算力。",
+      "mechanism": "预测 offset 和 mask 后调用 DCNv4 风格稀疏采样处理 detail residual。",
+      "bottleneck_ids": [
+        "B02",
+        "B03",
+        "B05"
+      ],
+      "evidence": [
+        {
+          "ref": "local:design-brief.json",
+          "claim": "部署版不得依赖额外 custom CUDA operator。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "ResidualGroup.forward",
+          "insertion": "替换 mambair_arch.py:628 的 freq_enhance 调用。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "B×3×H×W -> B×3×4H×4W",
+        "module": "B×180×H×W -> B×180×H×W",
+        "residual": "稀疏采样后散射回原网格",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "不确定",
+        "SSIM": "不确定",
+        "LPIPS": "可能改善",
+        "Params": "小幅增加",
+        "latency": "依赖自定义核"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": 1.0,
+          "max": 5.0
+        },
+        "flops_pct": {
+          "min": -5.0,
+          "max": 5.0
+        },
+        "vram_pct": {
+          "min": 5.0,
+          "max": 20.0
+        },
+        "latency_pct": {
+          "min": -5.0,
+          "max": 30.0
+        },
+        "basis": "offset/mask 网络加稀疏采样；无当前硬件实测。"
+      },
+      "implementation_risks": [
+        "Windows、本地 ONNX 和 TensorRT 需要额外扩展。"
+      ],
+      "training_risks": [
+        "offset 早期不稳定。"
+      ],
+      "falsifying_experiment": {
+        "factor": "DCN稀疏采样",
+        "proxy": "结构与导出测试",
+        "kill_if": "依赖 custom CUDA extension"
+      },
+      "scores": {
+        "quality": 3.0,
+        "novelty": 3.5,
+        "feasibility": 1.0,
+        "compute": 2.5,
+        "inference": 1.0
+      },
+      "confidence": "low",
+      "status": "killed",
+      "kill_reason": "首个致命原因是依赖不可用：候选需要额外可变形采样 CUDA 扩展，违反 S2 的标准算子部署约束，也无法在当前 Windows 环境直接验证。",
+      "base_score": 50.5,
+      "confidence_factor": 0.7,
+      "final_score": 35.35,
+      "budget_warnings": [
+        "latency_pct upper-bound overhead 30.00% exceeds advisory budget 15.00%",
+        "vram_pct upper-bound overhead 20.00% exceeds advisory budget 15.00%"
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "GAN Texture Hallucination Head",
+      "direction": "detail_texture",
+      "strategy_track": "S2",
+      "novelty_label": "project_new",
+      "hypothesis": "对抗纹理头能改善视觉纹理和 LPIPS。",
+      "mechanism": "增加判别器、VGG perceptual loss 和纹理生成头。",
+      "bottleneck_ids": [
+        "B01",
+        "B07"
+      ],
+      "evidence": [
+        {
+          "ref": "local:design-brief.json",
+          "claim": "正式结构比较固定 L1-only。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/models/sr_model.py",
+          "symbol": "SRModel.init_training_settings/optimize_parameters",
+          "insertion": "增加判别器和 perceptual/GAN loss。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "B×3×H×W -> B×3×4H×4W",
+        "module": "RGB纹理残差",
+        "residual": "生成头写回RGB",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "可能下降",
+        "SSIM": "可能下降",
+        "LPIPS": "可能改善",
+        "Params": "增加",
+        "latency": "增加"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": 1.0,
+          "max": 30.0
+        },
+        "flops_pct": {
+          "min": 1.0,
+          "max": 30.0
+        },
+        "vram_pct": {
+          "min": 20.0,
+          "max": 100.0
+        },
+        "latency_pct": {
+          "min": 1.0,
+          "max": 20.0
+        },
+        "basis": "生成头与训练判别器。"
+      },
+      "implementation_risks": [
+        "需要新增模型和损失注册。"
+      ],
+      "training_risks": [
+        "遥感小目标可能产生幻觉。"
+      ],
+      "falsifying_experiment": {
+        "factor": "GAN/perceptual loss",
+        "proxy": "不执行",
+        "kill_if": "改变L1-only协议"
+      },
+      "scores": {
+        "quality": 1.5,
+        "novelty": 1.0,
+        "feasibility": 2.0,
+        "compute": 1.5,
+        "inference": 2.5
+      },
+      "confidence": "high",
+      "status": "killed",
+      "kill_reason": "首个致命原因是实验协议冲突：候选必须加入 perceptual/GAN loss，违反用户已确认的正式结构比较 L1-only。",
+      "base_score": 31.5,
+      "confidence_factor": 1.0,
+      "final_score": 31.5,
+      "budget_warnings": [
+        "flops_pct upper-bound overhead 30.00% exceeds advisory budget 15.00%",
+        "latency_pct upper-bound overhead 20.00% exceeds advisory budget 15.00%",
+        "params_pct upper-bound overhead 30.00% exceeds advisory budget 15.00%",
+        "vram_pct upper-bound overhead 100.00% exceeds advisory budget 15.00%"
+      ]
+    },
+    {
+      "id": "C12",
+      "title": "Rep-Mamba Reparameterized Scan Replacement",
+      "direction": "module_refinement",
+      "strategy_track": "S1",
+      "novelty_label": "possible_literature_novelty",
+      "hypothesis": "训练时多分支、部署时折叠的 Mamba block 可同时改善精度与延迟。",
+      "mechanism": "参考 Rep-Mamba 仓库把 VSSBlock 改成训练多分支并在部署前重参数化。",
+      "bottleneck_ids": [
+        "B05",
+        "B11"
+      ],
+      "evidence": [
+        {
+          "ref": "E09",
+          "claim": "公开仓库可访问，但论文与许可证未核验。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/mambair_arch.py",
+          "symbol": "VSSBlock.forward",
+          "insertion": "替换 mambair_arch.py:492 的 block 数据流。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "B×3×H×W -> B×3×4H×4W",
+        "module": "B×HW×180 -> B×HW×180",
+        "residual": "训练/部署输出需数值等价",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "未知",
+        "SSIM": "未知",
+        "LPIPS": "未知",
+        "Params": "部署态未知",
+        "latency": "未知"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": 0.0,
+          "max": 30.0
+        },
+        "flops_pct": {
+          "min": 0.0,
+          "max": 30.0
+        },
+        "vram_pct": {
+          "min": 0.0,
+          "max": 40.0
+        },
+        "latency_pct": {
+          "min": -10.0,
+          "max": 20.0
+        },
+        "basis": "缺少经核验论文、许可证和统一 profiler，区间可信度低。"
+      },
+      "implementation_risks": [
+        "无可核验 LICENSE，不得复制代码。"
+      ],
+      "training_risks": [
+        "折叠等价性和 selective scan 兼容性未知。"
+      ],
+      "falsifying_experiment": {
+        "factor": "重参数化block",
+        "proxy": "不执行代码复制",
+        "kill_if": "论文或许可证无法核验"
+      },
+      "scores": {
+        "quality": 2.5,
+        "novelty": 2.0,
+        "feasibility": 1.0,
+        "compute": 2.0,
+        "inference": 2.0
+      },
+      "confidence": "low",
+      "status": "killed",
+      "kill_reason": "首个致命原因是可用证据与许可缺失：Rep-Mamba 仓库未核验到论文 URL/DOI 和 LICENSE，不能据此证明创新性，也不能安全复制实现。",
+      "base_score": 41.0,
+      "confidence_factor": 0.7,
+      "final_score": 28.7,
+      "budget_warnings": [
+        "flops_pct upper-bound overhead 30.00% exceeds advisory budget 15.00%",
+        "latency_pct upper-bound overhead 20.00% exceeds advisory budget 15.00%",
+        "params_pct upper-bound overhead 30.00% exceeds advisory budget 15.00%",
+        "vram_pct upper-bound overhead 40.00% exceeds advisory budget 15.00%"
+      ]
+    }
+  ],
+  "survivors": [
+    {
+      "id": "C02",
+      "title": "Partial Large-Kernel Recurrent Detail-State SR",
+      "direction": "architecture",
+      "strategy_track": "S2",
+      "novelty_label": "known_combination",
+      "hypothesis": "纯 CNN 主干若只在 1/4 通道上执行大核空间混合，并把跨块高频新增量压缩成显式 detail state 递推，可在 5M 参数和 0.4× MambaIR 延迟内保留遥感小目标与边缘恢复能力。",
+      "mechanism": "每个 PDLK block 接收 feature 和 16 通道 detail state；partial depthwise 17×17 建模较大局部上下文，3×3 depthwise high-pass 提取本块新增细节，sigmoid 有界的 alpha/beta 更新 state，1×1 投影写回 feature。十六个块后只使用一次 Conv2d(64,48,3)+PixelShuffle(4)。",
+      "bottleneck_ids": [
+        "B01",
+        "B05",
+        "B10",
+        "B12"
+      ],
+      "evidence": [
+        {
+          "ref": "E05",
+          "claim": "PLKSR 证明 partial large-kernel 是高效 SR 的可行算子基线。"
+        },
+        {
+          "ref": "E06",
+          "claim": "PLKSR 官方 MIT 代码提供可核验的工程参考，但本候选不复制代码。"
+        },
+        {
+          "ref": "local:paper-code-map.json#C02",
+          "claim": "当前论文的 detail residual 定义可重构为跨块状态，而不是外挂频率模块。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/detail_state_plksr_arch.py",
+          "symbol": "PartialLargeKernelMixer.forward",
+          "insertion": "新建 partial 17×17 depthwise mixer；输入输出均为 B×64×H×W。"
+        },
+        {
+          "path": "mambair_6_my/basicsr/archs/detail_state_plksr_arch.py",
+          "symbol": "DetailStateBlock.forward",
+          "insertion": "实现 (feature,state)->(feature,state) 的十六块递推。"
+        },
+        {
+          "path": "mambair_6_my/basicsr/archs/detail_state_plksr_arch.py",
+          "symbol": "ARCH_REGISTRY['DetailStatePLKSR']",
+          "insertion": "新建 x4 纯 CNN 网络入口。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "float32 B×3×H×W -> float32 B×3×4H×4W",
+        "feature": "每块 B×64×H×W -> B×64×H×W",
+        "state": "首块零状态 B×16×H×W；每块输出同形状和 dtype/device",
+        "update": "state_next = sigmoid(beta)·state + sigmoid(alpha)·highpass(feature_partial)",
+        "reconstruction": "单一 Conv2d(64,48,3,1,1)+PixelShuffle(4)，与 bicubic residual 的 matched control 分开消融",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "AID 目标 >=31.15 dB；未测。",
+        "SSIM": "相对选定轻量 CNN matched baseline 不下降；未测。",
+        "LPIPS": "相对选定轻量 CNN matched baseline 不劣于 0.002；未测。",
+        "Params": "绝对值 2.0M-4.8M，必须 <=5.0M。",
+        "latency": "RTX 4090 median 相对 MambaIR 0.15-0.40，必须 <=0.40。"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": -90.0,
+          "max": -76.7
+        },
+        "flops_pct": {
+          "min": -90.0,
+          "max": -70.0
+        },
+        "vram_pct": {
+          "min": -85.0,
+          "max": -55.0
+        },
+        "latency_pct": {
+          "min": -85.0,
+          "max": -60.0
+        },
+        "basis": "相对 20.57M MambaIR；64 通道、16 blocks、partial_ratio=0.25、state_channels=16、单 PixelShuffle x4，最终以统一 profiler 实测。"
+      },
+      "implementation_risks": [
+        "17×17 depthwise 在不同 CUDA/cuDNN 版本上的真实延迟可能非单调。",
+        "显式 tuple state 不应传入 nn.Sequential，需在网络 loop 中管理。",
+        "必须验证 ONNX 导出只含标准 Conv/Pool/Sigmoid/PixelShuffle 算子。"
+      ],
+      "training_risks": [
+        "从头训练 50k 的早期排名方差高。",
+        "state 更新若长期饱和会退化成普通残差 CNN。"
+      ],
+      "falsifying_experiment": {
+        "factor": "在同一个 64通道/16块 CNN matched baseline 上，只加入 recurrent detail state；partial large-kernel 先固定。",
+        "proxy": "seed=42，固定 AID 子集，baseline/candidate 各 50k iterations。",
+        "kill_if": "AID PSNR <31.15 dB，Params >5.0M，RTX 4090 median latency >0.40× MambaIR，或 50k 内出现 state 饱和比例 >90%。"
+      },
+      "scores": {
+        "quality": 4.3,
+        "novelty": 4.2,
+        "feasibility": 4.4,
+        "compute": 4.7,
+        "inference": 4.8
+      },
+      "confidence": "medium",
+      "status": "active",
+      "kill_reason": "",
+      "base_score": 88.1,
+      "confidence_factor": 0.85,
+      "final_score": 74.885,
+      "budget_warnings": []
+    },
+    {
+      "id": "C01",
+      "title": "Frozen-Route Shared Haar Adapter MambaIR",
+      "direction": "architecture",
+      "strategy_track": "S1",
+      "novelty_label": "known_combination",
+      "hypothesis": "在六个残差组之间学习固定 top-2 频率写回位置，并共享一个低秩 Haar 细节适配器，同时把两个被选组各削减一个 VSSBlock，可在不高于原 MambaIR 参数和延迟的前提下把频率容量集中到最有效的深层状态更新。",
+      "mechanism": "训练阶段以 straight-through top-k 组掩码评估共享适配器，评估和部署阶段冻结两个组索引；适配器仅处理 group state update 的 detail residual，使用 3C→48→3C 的低秩子带混合并近零写回。深度从 [6,6,6,6,6,6] 改为 [6,6,6,6,5,5] 形成固定预算。",
+      "bottleneck_ids": [
+        "B01",
+        "B02",
+        "B03",
+        "B05",
+        "B10"
+      ],
+      "evidence": [
+        {
+          "ref": "E01",
+          "claim": "MambaIR 的状态空间主干与局部增强基线。"
+        },
+        {
+          "ref": "E03",
+          "claim": "已有 FMSR 覆盖一般性的 Mamba+频率选择，因此本候选必须以固定预算、跨组共享和冻结路由形成差异。"
+        },
+        {
+          "ref": "local:bottleneck-report.md#B02-B03",
+          "claim": "六组独立 3C→3C 混合是参数和部署过密的直接瓶颈。"
+        }
+      ],
+      "code_locations": [
+        {
+          "path": "mambair_6_my/basicsr/archs/routed_frequency_mambair_arch.py",
+          "symbol": "SharedHaarDetailAdapter.__init__/forward",
+          "insertion": "新建共享低秩 Haar 适配器；由 RoutedFrequencyMambaIR 持有唯一实例。"
+        },
+        {
+          "path": "mambair_6_my/basicsr/archs/routed_frequency_mambair_arch.py",
+          "symbol": "RoutedResidualGroup.forward",
+          "insertion": "复用 mambair_arch.py:614-637 的 group state update 位置，在 self.conv 前写回 detail adapter 输出。"
+        },
+        {
+          "path": "mambair_6_my/basicsr/archs/routed_frequency_mambair_arch.py",
+          "symbol": "ARCH_REGISTRY['RoutedFrequencyMambaIR']",
+          "insertion": "新架构入口，加载 net_g_295000.pth 时执行显式迁移。"
+        }
+      ],
+      "tensor_contract": {
+        "network": "float32 B×3×H×W -> float32 B×3×4H×4W",
+        "group": "B×(H·W)×180 -> B×(H·W)×180",
+        "adapter": "detail B×180×H×W -> delta B×180×H×W；奇数 H/W 反射补齐后精确裁回",
+        "residual": "delta 近零初始化；未路由组严格等价于无频率支路",
+        "scale": 4
+      },
+      "metric_hypotheses": {
+        "PSNR": "AID 相对 matched MambaIR 的目标为 >= +0.03 dB；未测。",
+        "SSIM": "不低于 matched MambaIR 的三种子均值；未测。",
+        "LPIPS": "不劣于 matched MambaIR 超过 0.002；未测。",
+        "Params": "绝对值 18.9M-20.3M，必须 <=20.57M。",
+        "latency": "RTX 4090 median 相对值 0.90-1.00，必须 <=1.00。"
+      },
+      "cost_estimates": {
+        "params_pct": {
+          "min": -8.0,
+          "max": -1.3
+        },
+        "flops_pct": {
+          "min": -8.0,
+          "max": -1.0
+        },
+        "vram_pct": {
+          "min": -8.0,
+          "max": 0.0
+        },
+        "latency_pct": {
+          "min": -10.0,
+          "max": 0.0
+        },
+        "basis": "删除 2/36 个 VSSBlock，新增一个共享 3C→48→3C 低秩适配器和 6 个标量路由 logit；最终以 profile_network.py 实测为准。"
+      },
+      "implementation_risks": [
+        "训练态 soft/straight-through 路由与冻结部署图必须输出一致的 top-2 索引。",
+        "原 checkpoint 的两个尾部 VSSBlock 需要显式丢弃清单，不能用未记录的 strict=False。",
+        "mamba_ssm 在本机不可用，完整结构构造和测速需服务器再次授权后执行。"
+      ],
+      "training_risks": [
+        "静态路由 logit 可能早期塌缩到同一深层模式。",
+        "削减两块可能抵消频率适配器带来的质量收益。"
+      ],
+      "falsifying_experiment": {
+        "factor": "仅改变 fixed-budget routed shared adapter；损失、数据、重建方式和预算保持一致。",
+        "proxy": "seed=42，固定 AID 子集，baseline/candidate 各 50k iterations。",
+        "kill_if": "AID PSNR 增量 <+0.03 dB，Params >20.57M，或 RTX 4090 median latency >1.00× matched MambaIR；任一即淘汰。"
+      },
+      "scores": {
+        "quality": 4.5,
+        "novelty": 4.2,
+        "feasibility": 3.8,
+        "compute": 4.8,
+        "inference": 4.3
+      },
+      "confidence": "medium",
+      "status": "active",
+      "kill_reason": "",
+      "base_score": 87.2,
+      "confidence_factor": 0.85,
+      "final_score": 74.12,
+      "budget_warnings": []
+    }
+  ],
+  "preferred_experiment_id": "C02"
+}

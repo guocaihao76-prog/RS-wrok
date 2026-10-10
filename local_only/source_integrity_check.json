@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "source_and_archive_hashes_checked": 2856,
+  "paper_figure_references_checked": 8,
+  "missing_paper_assets": [],
+  "current_vs_history": {
+    "added": 5,
+    "removed": 24,
+    "changed": 4
+  },
+  "upstream_ignore_files_renamed": 19
+}

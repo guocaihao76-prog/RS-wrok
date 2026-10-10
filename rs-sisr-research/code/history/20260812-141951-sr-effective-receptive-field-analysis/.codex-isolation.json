@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "strategy": "git-worktree",
+  "source_path": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808",
+  "source_repo_root": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808",
+  "source_branch": "codex/20260808-paper-staging",
+  "workspace_path": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808-worktrees\\20260812-141951-sr-effective-receptive-field-analysis",
+  "project_path": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808-worktrees\\20260812-141951-sr-effective-receptive-field-analysis",
+  "task_slug": "sr-effective-receptive-field-analysis",
+  "created_at_utc": "2026-08-12T14:19:51Z",
+  "branch": "codex/20260812-141951-sr-effective-receptive-field-analysis",
+  "base_commit": "490147d31bf6cfc3906247bc73d3816da6d22fb6",
+  "rollback": {
+    "return_to_source": "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808",
+    "inspect_worktrees": [
+      "git",
+      "-C",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808",
+      "worktree",
+      "list"
+    ],
+    "remove_worktree_requires_explicit_approval": [
+      "git",
+      "-C",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808",
+      "worktree",
+      "remove",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808-worktrees\\20260812-141951-sr-effective-receptive-field-analysis"
+    ],
+    "delete_branch_requires_explicit_approval": [
+      "git",
+      "-C",
+      "C:\\Users\\64867\\Documents\\GitHub\\RS-wrok\\research\\EFMSR-paper-staging-20260808",
+      "branch",
+      "-d",
+      "codex/20260812-141951-sr-effective-receptive-field-analysis"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260725T173552Z-dfm-balanced",
+  "created_at": "2026-07-25T17:54:31Z",
+  "source_fingerprints": {
+    "repository": "git:2e656cec3438dabaaa84e6668b8f71d80b9f4bf1:worktree:5d3c74b362042f89",
+    "baseline_config": "sha256:aa2e0f05d961c3cf8df09042a5d97adf22fbb42e82fce52a3b1aac4a8349f9d1",
+    "paper": "sha256:fe70ee5742db6192a208d1b655704c46be215085f0a5db96be3d586dcbbf1ddb"
+  },
+  "input_artifacts": [
+    "design-brief.json",
+    "baseline-architecture.md",
+    "paper-code-map.json",
+    "bottleneck-report.md"
+  ],
+  "output_artifacts": [
+    "evidence-index.json"
+  ],
+  "status": "screening",
+  "warnings": [
+    "E09 只证明仓库可访问，不证明论文发表、方法有效或代码许可；该来源不得用于创新性主张。"
+  ],
+  "access_date": "2026-07-26",
+  "evidence": [
+    {
+      "id": "E01",
+      "title": "MambaIR: A Simple Baseline for Image Restoration with State-Space Model",
+      "url": "https://arxiv.org/abs/2402.15648",
+      "source_type": "primary_paper_record",
+      "verified": true,
+      "http_status": 200,
+      "supports": "MambaIR 是将 state-space model 用于图像恢复的公开基线，并提供本研究 S1 的上游方法边界。"
+    },
+    {
+      "id": "E02",
+      "title": "MambaIR official repository",
+      "url": "https://github.com/csguoh/MambaIR",
+      "source_type": "official_code",
+      "verified": true,
+      "http_status": 200,
+      "supports": "MambaIR 的官方实现与配置可核验。"
+    },
+    {
+      "id": "E03",
+      "title": "FMSR publisher record",
+      "doi": "10.1109/TMM.2024.3521798",
+      "url": "https://doi.org/10.1109/TMM.2024.3521798",
+      "source_type": "publisher_doi",
+      "verified": true,
+      "http_status": 202,
+      "supports": "FMSR 已在遥感图像超分辨率中组合 Frequency Selection、VSSM、Hybrid Gate 与多级频率-空间融合；一般性的 Mamba+频率分支不能作为本项目的独立创新。"
+    },
+    {
+      "id": "E04",
+      "title": "FreMamba official repository",
+      "url": "https://github.com/XY-boy/FreMamba",
+      "source_type": "official_code",
+      "verified": true,
+      "http_status": 200,
+      "supports": "FMSR/FreMamba 的公开实现可用于核验机制重复，不能直接复制为本项目创新。"
+    },
+    {
+      "id": "E05",
+      "title": "PLKSR: Efficient Super-Resolution with Partial Large Kernel CNNs",
+      "url": "https://arxiv.org/abs/2404.11848",
+      "source_type": "primary_paper_record",
+      "verified": true,
+      "http_status": 200,
+      "supports": "partial large-kernel CNN 是高效超分辨率的已验证工程方向；S2 的创新边界必须落在跨块 detail-state 数据流和遥感适配，而不是 partial large kernel 本身。"
+    },
+    {
+      "id": "E06",
+      "title": "PLKSR official repository",
+      "url": "https://github.com/dslisleedh/PLKSR",
+      "source_type": "official_code",
+      "verified": true,
+      "http_status": 200,
+      "supports": "PLKSR 官方代码公开且仓库声明 MIT License，可作为接口和算子选择的工程参考。"
+    },
+    {
+      "id": "E07",
+      "title": "SAFMN: Spatially-Adaptive Feature Modulation Network for Efficient Image Super-Resolution",
+      "url": "https://arxiv.org/abs/2302.13800",
+      "source_type": "primary_paper_record",
+      "verified": true,
+      "http_status": 200,
+      "supports": "SAFMN 已覆盖轻量多尺度空间调制；简单叠加现有 DWT gate 的创新性不足。"
+    },
+    {
+      "id": "E08",
+      "title": "SAFMN official repository",
+      "url": "https://github.com/sunny2109/SAFMN",
+      "source_type": "official_code",
+      "verified": true,
+      "http_status": 200,
+      "supports": "SAFMN 的公开实现可用于保底基线核验。"
+    },
+    {
+      "id": "E09",
+      "title": "Rep-Mamba repository [unverified]",
+      "url": "https://github.com/meigeni0929/Rep-Mamba",
+      "source_type": "unverified_repository",
+      "verified": false,
+      "http_status": 200,
+      "supports": "只支持“存在一个同名公开仓库”的风险提示；未核验论文 URL/DOI 与 LICENSE，不支持性能或创新性主张。"
+    }
+  ]
+}

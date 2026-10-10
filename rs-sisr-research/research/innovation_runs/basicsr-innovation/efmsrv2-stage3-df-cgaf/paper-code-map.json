@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20260729T132608Z-6ce3343f",
+  "created_at": "2026-07-29T13:27:34Z",
+  "source_fingerprints": {
+    "repository": "git:50b404347934f2ee1d9c852debf59f95066941d4:worktree:cbbdd270a15fe296",
+    "baseline_config": "sha256:8321ab047ce6403984c5eaac7b582d18c47f015f52c560b14f36c2bb2b8cbe47",
+    "paper": "sha256:6ded849b6a056507726a4e3715a986cfefcc24ca8ca9cbec1a2083f5c32a4629"
+  },
+  "input_artifacts": [
+    "C:/Users/64867/Documents/Codex/2026-07-29/ban/outputs/swinir-directional-frequency-rfa-idea-brief.md",
+    "options/train/train_EFMSRv2_SFB_SpatialMoE_Last3_AID_x4.yml",
+    "basicsr/archs/efmsr_arch.py",
+    "basicsr/archs/sfb.py",
+    "basicsr/archs/spatial_moe.py"
+  ],
+  "output_artifacts": ["paper-code-map.json"],
+  "status": "draft",
+  "warnings": [
+    "参考文档针对 SwinIR RSTB；EFMSRv2 的适配结论来自当前代码映射，不是文献实测结果。",
+    "本阶段没有独立完成 2026 年系统性新颖性检索。"
+  ],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "paper_anchor": "idea brief Section 2 and 4.2",
+      "claim": "应聚合连续 stage 的 residual increment，而不是完整 stage 输出。",
+      "evidence_class": "paper_claim",
+      "code_locations": [{"path": "basicsr/archs/efmsr_arch.py", "symbol": "AllMEPAGroup.forward", "lines": "1181-1199"}],
+      "config_locations": [],
+      "match_status": "exact",
+      "difference": "EFMSRv2 group output 同样具有明确 identity residual，可用 X_i-X_{i-1} 直接得到组残差分支。",
+      "metric_link": ["PSNR", "SSIM"],
+      "source": {"type": "local_idea_brief", "fingerprint": "sha256:6ded849b6a056507726a4e3715a986cfefcc24ca8ca9cbec1a2083f5c32a4629"}
+    },
+    {
+      "claim_id": "C02",
+      "paper_anchor": "idea brief Section 4.3-4.5",
+      "claim": "固定 Haar DWT 的方向频带能量可用于跨深度竞争式门控。",
+      "evidence_class": "paper_claim",
+      "code_locations": [{"path": "basicsr/archs/cross_group_aggregation.py", "symbol": "proposed: DirectionalFrequencyCrossGroupAggregation", "lines": "absent"}],
+      "config_locations": [],
+      "match_status": "absent",
+      "difference": "当前 EFMSRv2 没有跨组 DWT gate；SFB 的 FFT 是组内特征增强，职责不同。",
+      "metric_link": ["PSNR", "SSIM", "LPIPS"],
+      "source": {"type": "local_idea_brief", "fingerprint": "sha256:6ded849b6a056507726a4e3715a986cfefcc24ca8ca9cbec1a2083f5c32a4629"}
+    },
+    {
+      "claim_id": "C03",
+      "paper_anchor": "idea brief Section 5.1",
+      "claim": "六个顺序 stage 可按 3+3 设置两个聚合边界。",
+      "evidence_class": "analysis_hypothesis",
+      "code_locations": [{"path": "basicsr/archs/efmsr_arch.py", "symbol": "EFMSR.__init__/forward_features", "lines": "1321-1352,1447-1475"}],
+      "config_locations": ["options/train/train_EFMSRv2_SFB_SpatialMoE_Last3_AID_x4.yml:44-47"],
+      "match_status": "partial",
+      "difference": "EFMSRv2 的 3+3 边界还对应 global gate 与 Spatial-MoE 的明确切换，因此比 SwinIR 的均质 RSTB 分组更有结构依据。",
+      "metric_link": ["PSNR", "SSIM", "Params", "latency"],
+      "source": {"type": "local_code", "fingerprint": "git:50b404347934f2ee1d9c852debf59f95066941d4:worktree:cbbdd270a15fe296"}
+    },
+    {
+      "claim_id": "C04",
+      "paper_anchor": "idea brief Section 5.2 and 9",
+      "claim": "首轮结构实验不能同时修改 attention、reconstruction head 或 L1-only loss。",
+      "evidence_class": "paper_claim",
+      "code_locations": [{"path": "basicsr/archs/efmsr_arch.py", "symbol": "EFMSR.forward", "lines": "1477-1506"}],
+      "config_locations": ["options/train/train_EFMSRv2_SFB_SpatialMoE_Last3_AID_x4.yml:71-100"],
+      "match_status": "exact",
+      "difference": "第三阶段设计只改 group loop 和新增聚合模块，保持 reconstruction 与 L1-only。",
+      "metric_link": ["PSNR", "SSIM", "LPIPS"],
+      "source": {"type": "local_idea_brief", "fingerprint": "sha256:6ded849b6a056507726a4e3715a986cfefcc24ca8ca9cbec1a2083f5c32a4629"}
+    }
+  ]
+}
